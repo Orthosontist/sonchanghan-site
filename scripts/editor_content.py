@@ -31,10 +31,13 @@ def render(data, category):
             out.append('<'+tag+'>'+html.escape(block['text'])+'</'+tag+'>')
         elif kind=='image':out.append(image(block))
         elif kind=='ordered_list':
-            out.append('<ol>'+''.join(
-                '<li><strong>'+html.escape(item['heading'])+'</strong><p>'
-                +html.escape(item['text'])+'</p></li>' for item in block['items']
-            )+'</ol>')
+            items=[]
+            for item in block['items']:
+                text=html.escape(item['text'])
+                if 'heading' in item:
+                    text='<strong>'+html.escape(item['heading'])+'</strong><p>'+text+'</p>'
+                items.append('<li>'+text+'</li>')
+            out.append('<ol>'+''.join(items)+'</ol>')
         elif kind=='link':
             url=urlsplit(block['href'])
             if url.scheme!='https' or url.hostname!='blog.naver.com':
