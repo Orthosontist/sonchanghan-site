@@ -28,6 +28,8 @@ def render(data, category):
         kind=block['type']
         if kind == 'heading':
             out.append('<h2>'+html.escape(block['text'])+'</h2>')
+        elif kind == 'subheading':
+            out.append('<h3>'+html.escape(block['text'])+'</h3>')
         elif kind == 'paragraph':
             text=html.escape(block['text'])
             if 'heading' in block:
@@ -56,4 +58,5 @@ def render(data, category):
             out.append('<div class="'+css+'">'+''.join(image(i) for i in block['images'])+'</div>')
         else:raise ValueError('Unknown content block: '+kind)
     note='치료 결과와 기간, 부작용의 가능성은 개인의 상태와 치료 조건에 따라 달라질 수 있습니다.' if category=='case' else '이 글은 일반적인 정보이며 개인별 진단과 치료계획은 달라질 수 있습니다.'
-    return ''.join(out)+'<aside class="medical-note"><strong>안내</strong><p>'+html.escape(data.get('note',note))+'</p></aside>'
+    note_heading = html.escape(data.get('note_heading', '안내'))
+    return ''.join(out)+'<aside class="medical-note"><strong>'+note_heading+'</strong><p>'+html.escape(data.get('note',note))+'</p></aside>'
