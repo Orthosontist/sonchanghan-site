@@ -30,6 +30,17 @@ def render(data, category):
             tag='h2' if kind=='heading' else 'p'
             out.append('<'+tag+'>'+html.escape(block['text'])+'</'+tag+'>')
         elif kind=='image':out.append(image(block))
+        elif kind=='ordered_list':
+            out.append('<ol>'+''.join(
+                '<li><strong>'+html.escape(item['heading'])+'</strong><p>'
+                +html.escape(item['text'])+'</p></li>' for item in block['items']
+            )+'</ol>')
+        elif kind=='link':
+            url=urlsplit(block['href'])
+            if url.scheme!='https' or url.hostname!='blog.naver.com':
+                raise ValueError('Article links must point to Naver Blog over HTTPS')
+            out.append('<p><a href="'+html.escape(block['href'],quote=True)+'">'
+                       +html.escape(block['text'])+'</a></p>')
         elif kind=='sequence':
             layout=block.get('layout','timeline')
             if layout not in {'timeline','comparison','triptych'}:raise ValueError('Unknown image group layout')
@@ -37,4 +48,4 @@ def render(data, category):
             out.append('<div class="'+css+'">'+''.join(image(i) for i in block['images'])+'</div>')
         else:raise ValueError('Unknown content block: '+kind)
     note='치료 결과와 기간, 부작용의 가능성은 개인의 상태와 치료 조건에 따라 달라질 수 있습니다.' if category=='case' else '이 글은 일반적인 정보이며 개인별 진단과 치료계획은 달라질 수 있습니다.'
-    return ''.join(out)+'<aside class="medical-note"><strong>안내</strong><p>'+note+'</p></aside>'
+    return ''.join(out)+'<aside class="medical-note"><strong>안내</strong><p>'+html.escape(data.get('note',note))+'</p></aside>'
