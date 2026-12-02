@@ -26,9 +26,13 @@ def render(data, category):
     out=[]
     for block in data['blocks']:
         kind=block['type']
-        if kind in ('heading','paragraph'):
-            tag='h2' if kind=='heading' else 'p'
-            out.append('<'+tag+'>'+html.escape(block['text'])+'</'+tag+'>')
+        if kind == 'heading':
+            out.append('<h2>'+html.escape(block['text'])+'</h2>')
+        elif kind == 'paragraph':
+            text=html.escape(block['text'])
+            if 'heading' in block:
+                text='<strong>'+html.escape(block['heading'])+'</strong> '+text
+            out.append('<p>'+text+'</p>')
         elif kind=='image':out.append(image(block))
         elif kind=='ordered_list':
             items=[]
@@ -40,8 +44,9 @@ def render(data, category):
             out.append('<ol>'+''.join(items)+'</ol>')
         elif kind=='link':
             url=urlsplit(block['href'])
-            if url.scheme!='https' or url.hostname!='blog.naver.com':
-                raise ValueError('Article links must point to Naver Blog over HTTPS')
+            is_pubmed_record = url.netloc == 'pubmed.ncbi.nlm.nih.gov' and url.path.strip('/').isdigit()
+            if url.scheme != 'https' or (url.hostname != 'blog.naver.com' and not is_pubmed_record):
+                raise ValueError('Article links must point to Naver Blog or a PubMed record over HTTPS')
             out.append('<p><a href="'+html.escape(block['href'],quote=True)+'">'
                        +html.escape(block['text'])+'</a></p>')
         elif kind=='sequence':
