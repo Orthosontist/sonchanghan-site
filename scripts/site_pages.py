@@ -30,7 +30,7 @@ KAKAO_MAP = {'timestamp': '1796307885299', 'key': '648zypwyhvb'}
 
 
 CONSULT_GROUPS = [('kids', '어린이 교정'), ('before', '교정 시작 전'), ('surgery', '수술교정'), ('during', '교정 중 궁금증'), ('after', '교정 후 유지')]
-CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정')]
+CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정'), ('impacted', '매복치 견인')]
 SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
     '/consultation/': [(f'/consultation/#{k}', v) for k, v in CONSULT_GROUPS],
@@ -86,7 +86,7 @@ def consultation_list(rows):
     names = dict(CONSULT_GROUPS)
     chips = '<button type="button" data-g="all" class="on">전체</button>' + ''.join(f'<button type="button" data-g="{k}">{v}</button>' for k, v in CONSULT_GROUPS)
     items = ''.join(f'<li data-g="{groups.get(r["id"], "other")}"><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><span class="consult-meta">{E(names.get(groups.get(r["id"], ""), ""))}<time datetime="{E(r["date"])}">{E(r["date"][:10].replace("-", "."))}</time></span></a></li>' for r in rows)
-    return f'''<section class="gal-head"><div class="content-width"><h1>상담 일기</h1><p>진료실에서 자주 받는 질문에 먼저 짧게 답하고, 그 이유를 차근히 설명합니다.</p><div class="gal-chips" role="group" aria-label="상담 일기 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">상담 일기 <span class="gal-count">{len(rows)}</span></p><ol class="big-list consult-list">{items}</ol></section>'''+'<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||i.dataset.g===g;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
+    return f'''<section class="gal-head"><div class="content-width"><h1>상담 일기</h1><p>진료실에서 자주 받는 질문에 먼저 짧게 답하고, 그 이유를 차근히 설명합니다.</p><div class="gal-chips" role="group" aria-label="상담 일기 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">상담 일기 <span class="gal-count">{len(rows)}</span></p><ol class="big-list consult-list">{items}</ol></section>'''+'<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||(" "+i.dataset.g+" ").indexOf(" "+g+" ")>=0;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
 
 
 def case_gallery(rows, case_titles):
@@ -94,9 +94,13 @@ def case_gallery(rows, case_titles):
     from pathlib import Path as _P
     root = _P(__file__).resolve().parents[1]
     def group(label):
+        groups = []
         for key, slug in (('수술교정', 'surgery'), ('부분교정', 'partial'), ('성장기', 'growth')):
-            if key in label: return slug
-        return 'full'
+            if key in label: groups.append(slug); break
+        else:
+            groups.append('full')
+        if '매복' in label: groups.append('impacted')
+        return ' '.join(groups)
     chips = '<button type="button" data-g="all" class="on">전체</button>' + ''.join(f'<button type="button" data-g="{k}">{v}</button>' for k, v in CASE_GROUPS)
     items = ''
     for row in rows:
@@ -111,7 +115,7 @@ def case_gallery(rows, case_titles):
             dur = ('약 ' if row.get('duration_approximate') else '') + (f'{y}년 ' if y else '') + (f'{m}개월' if m else '')
         meta = ' · '.join(x for x in [label if SHOW_CASE_PHOTOS else '', ('치료 기간 ' + dur.strip()) if dur.strip() else ''] if x)
         items += f'<a class="gal-item" data-g="{group(label)}" href="/{E(row["path"])}"><div class="gal-img">{pic}</div><h2>{E(short)}</h2><p>{E(meta)}</p></a>'
-    script = '<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||i.dataset.g===g;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
+    script = '<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||(" "+i.dataset.g+" ").indexOf(" "+g+" ")>=0;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
     return f'''<section class="gal-head"><div class="content-width"><h1>치료 증례</h1><p>치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p><div class="gal-chips" role="group" aria-label="증례 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">전체 증례 <span class="gal-count">{len(rows)}</span></p><div class="gal-grid">{items}</div></section>{script}'''
 
 
