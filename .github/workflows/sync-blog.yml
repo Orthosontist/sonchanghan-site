@@ -37,7 +37,7 @@ jobs:
       - run: python scripts/seed_editor_content.py
       - name: Commit updated articles
         run: |
-          git add index.html doctor opening consult consultation cases journal content/articles images/cases sitemap.xml
+          git add index.html doctor opening consultation cases journal content/articles images/cases sitemap.xml
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
