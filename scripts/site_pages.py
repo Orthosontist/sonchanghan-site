@@ -99,10 +99,10 @@ def home(consultations, cases, case_titles):
     from case_duration import markup as _dur
     cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
     rows = ''.join(f'<li><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><time datetime="{E(r["date"])}">{E(r["date"][:10].replace("-", "."))}</time></a></li>' for r in consultations[:4])
-    content += f'''<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="big-case-grid">{cards}</div></section>
+    content += f'''<section class="big-statement"><div class="content-width"><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><a class="big-more" href="/doctor/">의사 소개 →</a></div></section>
+<section class="content-width big-section location-section" id="location">{location_block()}</section>
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol></section>
-<section class="big-statement"><div class="content-width"><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><a class="big-more" href="/doctor/">의사 소개 →</a></div></section>
-<section class="content-width big-section location-section" id="location">{location_block()}</section>'''
+<section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="big-case-grid">{cards}</div></section>'''
     return page('/','손창한 · 교정과 전문의',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 개원 예정. 진료 철학과 약력, 상담 일기와 치료 증례를 소개합니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'손창한 | 교정과 전문의','inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
 
 

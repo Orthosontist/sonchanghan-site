@@ -137,10 +137,10 @@ header.site-header .header-cta{font:600 15px/1 "Pretendard Variable",Pretendard,
 .big-list-title{font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.03em;line-height:1.4}
 .big-list time{color:var(--muted);font-size:15px;white-space:nowrap}
 .big-list a:hover .big-list-title{color:var(--blue)}
-.big-statement{margin-top:120px;padding:120px 0;background:var(--ink);color:#fff}
+.big-statement{margin-top:0;padding:120px 0;background:var(--ink);color:#fff}
 .big-statement p{font-size:clamp(28px,3.6vw,50px);font-weight:700;line-height:1.45;letter-spacing:-.04em;margin:0 0 40px}
 .big-statement .big-more{color:#fff;border-color:#fff}
-.location-section.big-section{padding-bottom:110px}
+.big-section-last{padding-bottom:120px}
 .location-info .big-heading{margin-bottom:22px!important}
 @media(max-width:900px){.big-case-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.big-section{padding-block:64px 0}.big-bar{margin-bottom:24px}.site-page .big-heading{font-size:34px}.big-more{font-size:15px}.big-case-grid{grid-template-columns:1fr;gap:14px}.big-case{min-height:0;padding:26px 24px}.big-list a{flex-direction:column;gap:6px;padding:22px 0}.big-list-title{font-size:19px}.big-statement{margin-top:72px;padding:72px 0}.big-statement p{font-size:25px}.big-statement p br{display:none}.location-section.big-section{padding-bottom:64px}}
+@media(max-width:620px){.big-section{padding-block:64px 0}.big-bar{margin-bottom:24px}.site-page .big-heading{font-size:34px}.big-more{font-size:15px}.big-case-grid{grid-template-columns:1fr;gap:14px}.big-case{min-height:0;padding:26px 24px}.big-list a{flex-direction:column;gap:6px;padding:22px 0}.big-list-title{font-size:19px}.big-statement{margin-top:0;padding:72px 0}.big-statement p{font-size:25px}.big-statement p br{display:none}.big-section-last{padding-bottom:72px}}
