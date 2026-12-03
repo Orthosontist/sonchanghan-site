@@ -103,7 +103,7 @@ header.site-header:hover .mega-menu,header.site-header:focus-within .mega-menu{d
 header.site-header .mega-grid a{display:block;font:400 14px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:0;margin:0;padding:0;color:var(--muted);text-decoration:none;text-transform:none;border:0}
 header.site-header .mega-grid a:hover{color:var(--blue)}
 header.site-header .header-cta{font:600 15px/1 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:0;margin:0;color:#fff;text-decoration:none}
-.mega-grid{position:relative;max-width:1240px;margin:auto;height:128px}
+.mega-grid{position:relative;max-width:1240px;margin:auto;height:150px}
 .mega-grid>div{position:absolute;top:22px;display:flex;flex-direction:column;gap:12px}
 .mega-grid a{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
 .mega-grid a:hover{color:var(--blue)}
@@ -193,3 +193,5 @@ header.site-header .header-cta{font:600 15px/1 "Pretendard Variable",Pretendard,
 .gal-img{display:flex;align-items:flex-end;padding:22px;background:linear-gradient(135deg,#eef2fb,#f5f3ee)}
 .gal-img img{margin:-22px}
 .gal-ph-label{font-size:15px;font-weight:700;color:var(--blue)}
+.header-ctas{display:flex;gap:8px}
+@media(max-width:900px){.header-ctas{display:none}}

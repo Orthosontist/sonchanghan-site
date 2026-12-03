@@ -32,7 +32,7 @@ SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
     '/consultation/': [('/consultation/', '전체 상담 일기'), ('https://blog.naver.com/ckdtgks', '네이버 블로그')],
     '/cases/': [('/cases/', '전체 치료 증례')],
-    '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#care', '진료 분야'), ('/consult/', '온라인 상담')],
+    '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#care', '진료 분야')],
 }
 
 
@@ -43,7 +43,7 @@ def navigation(active):
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
-    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/">손창한<span>치과교정과 전문의</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><a class="header-cta" href="/opening/#location">오시는 길</a></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;n.forEach(function(a,i){if(c[i])c[i].style.left=(a.getBoundingClientRect().left-b)+"px"})}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
+    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/">손창한<span>치과교정과 전문의</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><div class="header-ctas"><a class="header-cta" href="/opening/#location">오시는 길</a><a class="header-cta" href="/consult/">온라인 상담</a></div></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
 
 
 def footer():
@@ -167,7 +167,7 @@ def consult():
 <label>환자 연령대<select name="age">{ages}</select></label>
 <label>관심 진료<select name="care">{cares}</select></label>
 <label class="full">상담 내용<textarea name="message" rows="6" placeholder="불편한 점이나 궁금한 점을 적어주세요."></textarea></label>
-<div class="full consent"><p><b>개인정보 수집·이용 안내</b><br>수집 항목: 이름, 연락처, 연령대, 상담 내용 · 이용 목적: 상담 답변 연락 · 보유 기간: 상담 완료 후 1년 (이후 파기)<br>동의하지 않으셔도 되며, 이 경우 온라인 상담 신청은 할 수 없습니다.</p><label class="ck"><input type="checkbox" name="consent" value="동의" required> 개인정보 수집·이용에 동의합니다</label></div>
+<div class="full consent"><p><b>개인정보 수집·이용 안내</b><br>수집 항목: 이름, 연락처, 연령대, 상담 내용 · 이용 목적: 상담 답변 연락 · 보유 기간: 상담 완료 후 1년 (이후 파기)<br>보관: 접수된 내용은 웹사이트 운영 서비스(Netlify, Inc., 미국)의 서버에 저장되며, 원장 본인만 열람합니다.<br>동의하지 않으셔도 되며, 이 경우 온라인 상담 신청은 할 수 없습니다.</p><label class="ck"><input type="checkbox" name="consent" value="동의" required> 개인정보 수집·이용에 동의합니다</label></div>
 <div class="full"><button class="primary-link consult-submit" type="submit">상담 신청</button></div></form></section>'''
     return page('/consult/', '온라인 상담', '교정과 전문의 손창한에게 교정 상담을 신청할 수 있습니다.', content, {'@type':'ContactPage','url':BASE+'/consult/','name':'온라인 상담'})
 
