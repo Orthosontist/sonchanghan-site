@@ -164,6 +164,10 @@ def decorate_article(text, active):
     if '/site.css' not in text: text = text.replace('</head>','<link rel="stylesheet" href="/site.css"></head>')
     text = re.sub(r'<a class="skip-link".*?</a>', '', text, flags=re.S)
     text = re.sub(r'<header\b[^>]*>.*?</header>', '', text, count=1, flags=re.S)
+    # Remove shell pieces injected by earlier builds so repeated rebuilds stay idempotent.
+    text = re.sub(r'<div[^>]*class="side-emblems"[^>]*>.*?</div>', '', text, flags=re.S)
+    text = re.sub(r'<div[^>]*class="fab"[^>]*>.*?</div>', '', text, flags=re.S)
+    text = re.sub(r'<script>\(function\(\)\{var n=document\.querySelectorAll\("\.site-nav a"\).*?</script>', '', text, flags=re.S)
     text = re.sub(r'<body[^>]*>', '<body class="article-page">'+navigation(active), text, count=1)
     if 'id="main-content"' not in text:
         text = text.replace('<main>','<main id="main-content">',1) if '<main>' in text else text.replace('<div class="wrap">','<div class="wrap" id="main-content" role="main">',1)
