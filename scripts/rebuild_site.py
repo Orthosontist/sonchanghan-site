@@ -316,7 +316,7 @@ def main(include_homepage=True):
         update_home(consultations,cases)
     build_four_pages(ROOT, consultations, cases, CASE_CARD, include_homepage=include_homepage)
     (ROOT/'journal/index.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+BASE+'/consultation/"><meta http-equiv="refresh" content="0;url=/consultation/"><title>상담일기 | 손창한</title></head><body><a href="/consultation/">상담일기로 이동</a></body></html>')
-    urls=[(BASE+'/',site_updated),(BASE+'/doctor/',site_updated),(BASE+'/consultation/',site_updated),(BASE+'/cases/',site_updated),(BASE+'/opening/',site_updated)]+[(BASE+'/'+row['path'],row['updated']) for row in public]; seen=set(); unique=[]
+    urls=[(BASE+'/',site_updated),(BASE+'/doctor/',site_updated),(BASE+'/consultation/',site_updated),(BASE+'/cases/',site_updated),(BASE+'/opening/',site_updated),(BASE+'/consult/',site_updated)]+[(BASE+'/'+row['path'],row['updated']) for row in public]; seen=set(); unique=[]
     for url,lastmod in urls:
         if url not in seen:unique.append((url,lastmod));seen.add(url)
     llms=['# 손창한 · 치과교정과 전문의','','> 교정과 전문의 손창한(치의학박사, 서울대학교치과병원 치과교정과)의 교정 상담 일기와 치료 증례. 각 상담 일기는 환자의 실제 질문에 대한 핵심 답변을 먼저 제시합니다. 2027년 3월 광명사거리역(경기도 광명시 광명로 896, 해솔빌딩 6층) 개원 예정.','','## 소개','- [의사 소개]('+BASE+'/doctor/): 진료 철학, 약력, 진료 원칙','- [개원 안내]('+BASE+'/opening/): 위치, 진료 시간(예정), 진료 분야','','## 상담 일기 (질문과 핵심 답변)']

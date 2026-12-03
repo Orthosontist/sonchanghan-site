@@ -42,11 +42,11 @@ SUBMENU = {
 def navigation(active):
     links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == active else '') + f'>{label}</a>' for url, label in NAV)
     mega = ''.join('<div>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in SUBMENU.get(url, [])) + '</div>' for url, _ in NAV)
-    fab = '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 온라인 상담" title="카카오톡 온라인 상담" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
+    fab = '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="/consult/" aria-label="온라인 상담" title="온라인 상담" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
-    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/">손창한<span>치과교정과 전문의</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><div class="header-ctas"><a class="header-cta" href="/opening/#location">오시는 길</a><a class="header-cta" href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer">온라인 상담</a></div></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
+    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/">손창한<span>치과교정과 전문의</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><div class="header-ctas"><a class="header-cta" href="/opening/#location">오시는 길</a><a class="header-cta" href="/consult/">온라인 상담</a></div></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
 
 
 def footer():
@@ -136,7 +136,7 @@ def archive(kind, rows, case_titles, page_number=1):
     start_index = (page_number-1)*10
     visible = rows[start_index:start_index+10]
     path = base_path if page_number == 1 else base_path+f'page/{page_number}/'
-    content = f'<section class="page-heading"><div class="content-width"><p class="eyebrow">{english}</p><h1>{label}</h1><p class="lead">{description}</p></div></section><div class="content-width archive-section"><p class="collection-count">전체 {len(rows)}편 · {page_number} / {page_count} 페이지</p><ol class="compact-record-list" start="{start_index+1}">'
+    content = f'<section class="page-heading"><div class="content-width"><h1>{label}</h1><p class="lead">{description}</p></div></section><div class="content-width archive-section"><p class="collection-count">전체 {len(rows)}편 · {page_number} / {page_count} 페이지</p><ol class="compact-record-list" start="{start_index+1}">'
     for i,row in enumerate(visible,start_index+1):
         content += f'<li><a href="/{E(row["path"])}"><span class="list-number" aria-hidden="true">{i:02}</span><span class="list-title">{E(row["title"])}</span><span aria-hidden="true">→</span></a></li>'
     content += '</ol><nav class="archive-pagination" aria-label="목록 페이지">'
@@ -177,8 +177,36 @@ def opening():
     return page('/opening/','개원 안내',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 교정 전문 치과 개원 예정. 위치와 진료 안내.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'개원 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
 
 
+CONSULT_QUESTIONS = [
+    ('who', '누구의 상담인가요?', False, ['본인', '자녀', '가족']),
+    ('age', '나이대를 골라 주세요', False, ['초등학생 이하', '중·고등학생', '20대', '30대', '40대 이상']),
+    ('concern', '어떤 점이 고민인가요? (여러 개 선택 가능)', True, ['덧니 · 삐뚤빼뚤한 치아', '입이 튀어나와 보임', '주걱턱 · 반대교합', '앞니 사이가 벌어짐', '앞니가 닿지 않음', '앞니가 깊게 덮임', '얼굴 · 턱 비대칭', '나오지 않는 치아(매복치)', '교정 후 다시 틀어짐', '잘 모르겠어요']),
+    ('question', '궁금한 점을 골라 주세요 (여러 개 선택 가능)', True, ['교정이 필요한지', '치료 기간', '치료 비용', '발치 여부', '투명교정 가능 여부', '수술이 필요한지', '아이 검진 시기', '다른 병원 진단과 비교']),
+    ('before', '교정 치료를 받은 적이 있나요?', False, ['없어요', '있어요', '지금 다른 곳에서 치료 중이에요']),
+]
+
+
+def consult():
+    SHORT = {'who':'상담 대상','age':'나이대','concern':'고민','question':'궁금한 점','before':'교정 경험'}
+    blocks = ''
+    for key, label, multi, options in CONSULT_QUESTIONS:
+        chips = ''.join(f'<button type="button" class="pick" data-v="{E(o)}" aria-pressed="false">{E(o)}</button>' for o in options)
+        blocks += f'<fieldset class="q" data-k="{key}" data-multi="{1 if multi else 0}" data-label="{SHORT[key]}"><legend>{E(label)}</legend><div class="picks">{chips}</div></fieldset>'
+    content = f'''<section class="gal-head"><div class="content-width"><h1>온라인 상담</h1><p>해당하는 항목을 누르고 카카오톡으로 보내 주세요. 고른 내용이 정리되어 상담 메시지로 만들어집니다.</p></div></section>
+<section class="content-width consult-body"><div class="consult-card">{blocks}<fieldset class="q"><legend>더 남기고 싶은 말 (선택)</legend><textarea id="memo" rows="4" placeholder="예: 앞니가 앞으로 나온 게 신경 쓰여요. 평일 저녁에 상담 가능할까요?"></textarea></fieldset>
+<div class="consult-preview" hidden><p class="consult-preview-title">보낼 메시지</p><pre id="msg"></pre></div>
+<button type="button" class="kakao-send" id="send"><span>카카오톡으로 보내기</span></button>
+<p class="consult-help">버튼을 누르면 내용이 자동으로 복사되고 카카오톡 채팅방이 열립니다. 채팅 입력창을 길게 눌러 <b>붙여넣기</b> 한 뒤 보내 주세요.<br>온라인 상담은 진료실 검사와 진단을 대신하지 않습니다.</p>
+<p class="consult-toast" id="toast" role="status"></p></div></section>
+<script>(function(){{var KAKAO="'''+KAKAO_CHAT+f'''";var qs=document.querySelectorAll(".q[data-k]");qs.forEach(function(q){{q.addEventListener("click",function(e){{var b=e.target.closest(".pick");if(!b)return;var multi=q.dataset.multi==="1";if(!multi)q.querySelectorAll(".pick").forEach(function(x){{if(x!==b)x.setAttribute("aria-pressed","false")}});b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");build()}})}});document.getElementById("memo").addEventListener("input",build);
+function build(){{var lines=["[홈페이지 상담 요청]"],any=false;qs.forEach(function(q){{var v=[].map.call(q.querySelectorAll(".pick[aria-pressed=true]"),function(b){{return b.dataset.v}});if(v.length){{any=true;lines.push("- "+q.dataset.label+": "+v.join(", "))}}}});var m=document.getElementById("memo").value.trim();if(m){{any=true;lines.push("- 남긴 말: "+m)}}var t=lines.join("\\n");document.getElementById("msg").textContent=t;document.querySelector(".consult-preview").hidden=!any;return t}}
+function copy(t){{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{{document.execCommand("copy")}}catch(e){{}}a.remove();return Promise.resolve()}}
+document.getElementById("send").addEventListener("click",function(){{var t=build();var toast=document.getElementById("toast");copy(t).then(function(){{toast.textContent="내용이 복사되었습니다. 카카오톡 채팅창에 붙여넣어 보내 주세요."}},function(){{toast.textContent="복사가 되지 않으면 위의 '보낼 메시지'를 길게 눌러 복사해 주세요."}}).then(function(){{setTimeout(function(){{window.open(KAKAO,"_blank")||(location.href=KAKAO)}},500)}})}})}})();</script>'''
+    return page('/consult/', '온라인 상담', '나이, 고민, 궁금한 점을 골라 카카오톡으로 교정 상담을 보낼 수 있습니다.', content, {'@type':'ContactPage','url':BASE+'/consult/','name':'온라인 상담'})
+
+
 def doctor():
-    content = '''<section class="page-heading"><div class="content-width"><p class="eyebrow">About the doctor</p><h1>교정과 전문의 손창한</h1><p class="lead">서울대학교치과병원 치과교정과 임상강사 · 치의학박사</p></div></section><section class="content-width doctor-layout" id="philosophy"><div class="doctor-portrait"><img src="/images/profile-outdoor.jpg" alt="교정과 전문의 손창한" decoding="async"></div><div><p class="eyebrow">Philosophy</p><h2>먼저 당신을 이해하고,<br>함께 답을 찾습니다.</h2><div class="doctor-letter"><p>비슷한 치열이라도 교정을 고민하는 이유는 저마다 다릅니다. 먼저 당신을 이해하고, 그 이해를 바탕으로 진단합니다.</p><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p>그리고 몇 년 뒤 정기검진에서<br>웃으며 다시 만날 수 있는 것.</p><p>저에게는, 그것이 좋은 교정입니다.</p></div></div></section><section class="content-width credentials-section" id="profile"><p class="eyebrow">Profile</p><h2>약력</h2><dl class="profile-facts"><div><dt>전문의</dt><dd>보건복지부 인증 치과교정과 전문의</dd></div><div><dt>현재</dt><dd>서울대학교치과병원 치과교정과 임상강사</dd></div><div><dt>수련</dt><dd>서울대학교치과병원 인턴<br>서울대학교치과병원 치과교정과 전공의 수료</dd></div><div><dt>학위</dt><dd>서울대학교 치의학대학원 치과교정학 박사</dd></div></dl></section><section class="principles" id="principles"><div class="content-width"><p class="eyebrow">Principles</p><h2>진료의 원칙</h2><div class="principle-grid"><div><span>01</span><h3>모든 판단에는 이유가 있습니다.</h3><p>발치와 비발치, 장치의 선택, 치료의 방향까지. 충분한 근거 위에서 판단하고 그 이유를 설명합니다.</p></div><div><span>02</span><h3>치료는 함께 결정합니다.</h3><p>충분한 설명을 바탕으로 치료의 방향을 함께 고민합니다. 환자가 무엇을 궁금해하는지 놓치지 않습니다.</p></div><div><span>03</span><h3>장치를 떼는 날이 끝이 아닙니다.</h3><p>장치를 제거한 뒤에도 유지와 변화를 함께 살핍니다.</p></div></div></div></section>'''
+    content = '''<section class="gal-head"><div class="content-width"><h1>의사 소개</h1><p>교정과 전문의 손창한 · 서울대학교치과병원 치과교정과 임상강사 · 치의학박사</p></div></section><section class="content-width doctor-layout doc-page" id="philosophy"><div class="doctor-portrait"><img src="/images/profile-outdoor.jpg" alt="교정과 전문의 손창한" decoding="async"></div><div><h2 class="big-heading">먼저 당신을 이해하고,<br>함께 답을 찾습니다.</h2><div class="doctor-letter"><p>비슷한 치열이라도 교정을 고민하는 이유는 저마다 다릅니다. 먼저 당신을 이해하고, 그 이해를 바탕으로 진단합니다.</p><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p>그리고 몇 년 뒤 정기검진에서<br>웃으며 다시 만날 수 있는 것.</p><p>저에게는, 그것이 좋은 교정입니다.</p></div></div></section><section class="content-width credentials-section doc-page" id="profile"><h2 class="big-heading">약력</h2><dl class="profile-facts"><div><dt>전문의</dt><dd>보건복지부 인증 치과교정과 전문의</dd></div><div><dt>현재</dt><dd>서울대학교치과병원 치과교정과 임상강사</dd></div><div><dt>수련</dt><dd>서울대학교치과병원 인턴<br>서울대학교치과병원 치과교정과 전공의 수료</dd></div><div><dt>학위</dt><dd>서울대학교 치의학대학원 치과교정학 박사</dd></div></dl></section><section class="principles doc-page" id="principles"><div class="content-width"><h2 class="big-heading">진료의 원칙</h2><div class="principle-grid"><div><span>01</span><h3>모든 판단에는 이유가 있습니다.</h3><p>발치와 비발치, 장치의 선택, 치료의 방향까지. 충분한 근거 위에서 판단하고 그 이유를 설명합니다.</p></div><div><span>02</span><h3>치료는 함께 결정합니다.</h3><p>충분한 설명을 바탕으로 치료의 방향을 함께 고민합니다. 환자가 무엇을 궁금해하는지 놓치지 않습니다.</p></div><div><span>03</span><h3>장치를 떼는 날이 끝이 아닙니다.</h3><p>장치를 제거한 뒤에도 유지와 변화를 함께 살핍니다.</p></div></div></div></section>'''
     return page('/doctor/','의사 소개','교정과 전문의 손창한의 진료 철학과 약력. 서울대학교치과병원 치과교정과 임상강사, 치의학박사.',content,{'@type':'ProfilePage','url':BASE+'/doctor/','name':'교정과 전문의 손창한 소개','mainEntity':{'@id':BASE+'/#author'}})
 
 
@@ -203,6 +231,8 @@ def build(root, consultations, cases, case_titles, *, include_homepage=True):
     if include_homepage:
         (root/'index.html').write_text(home(consultations,cases,case_titles))
     (root/'doctor/index.html').write_text(doctor())
+    (root/'consult').mkdir(exist_ok=True)
+    (root/'consult/index.html').write_text(consult())
     (root/'opening').mkdir(exist_ok=True)
     (root/'opening/index.html').write_text(opening())
     for kind, rows, directory in [('consultation',consultations,'consultation'),('case',cases,'cases')]:
