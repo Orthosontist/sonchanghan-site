@@ -58,7 +58,13 @@ footer.site-footer{background:#f5f3ee}
 .location-section{padding-block:72px 24px}
 .location-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
 .location-map{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--wash);min-height:360px}
+.location-map{position:relative}
 .location-map .root_daum_roughmap{width:100%!important;border:0!important}
+.map-guard{position:absolute;inset:0 0 34px 0;z-index:5;border:0;background:transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;font:500 13px 'Noto Sans KR',sans-serif;color:transparent}
+.map-guard:hover,.map-guard:focus-visible{color:#fff}
+.map-guard:hover::before,.map-guard:focus-visible::before{content:'';position:absolute;inset:0;background:#15171a26}
+.map-guard{text-shadow:0 1px 3px #0008}
+.location-map.is-active .map-guard{display:none}
 .location-map .root_daum_roughmap .wrap_map{height:360px!important}
 .location-map .root_daum_roughmap .cont{display:none}
 .location-info h2,.location-info h3{margin:0 0 18px}
