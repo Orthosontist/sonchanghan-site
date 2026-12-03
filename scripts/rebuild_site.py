@@ -21,6 +21,7 @@ MEDIA_MAP=json.loads(MEDIA_MAP_PATH.read_text()) if MEDIA_MAP_PATH.exists() else
 E=lambda value:html.escape(str(value),quote=True)
 PERSONAL={'224373757419','224354464965','224285092639','224284304710','224236743246'}
 CASES={'224389591858','224379790553','224367766837','224363724085','224353239670','224348849201','224347421988','224342451500','224341965456','224298737298'}
+AUTHOR_NODE={'@type':'Person','@id':BASE+'/#author','name':'손창한','alternateName':'Son Chang Han','jobTitle':'치과교정과 전문의','url':BASE+'/doctor/','sameAs':['https://blog.naver.com/ckdtgks'],'medicalSpecialty':'Orthodontic','knowsAbout':['치아교정','교정 진단','미니스크류','성장기 교정','성인 교정','수술교정'],'alumniOf':{'@type':'CollegeOrUniversity','name':'서울대학교'},'hasCredential':[{'@type':'EducationalOccupationalCredential','credentialCategory':'보건복지부 인증 치과교정과 전문의'},{'@type':'EducationalOccupationalCredential','credentialCategory':'degree','name':'치의학박사 (서울대학교)'}],'affiliation':{'@type':'Hospital','name':'서울대학교치과병원'}}
 CASE_CARD={
 '224491607359':('수술교정 · 안면비대칭','안면비대칭 양악수술 교정'),'224484715402':('부분교정 · 앞니','앞니 2×6 부분교정'),'224449557010':('성인 · 개방교합','개방교합 교정'),'224420749586':('성인 · 과개교합','벌어진 앞니와 과개교합 교정'),'224406063417':('발치교정 · 돌출입','송곳니 발치와 돌출입 교정'),
 '224298737298':('부분교정 · 매복치','매복 어금니 자연 맹출'),'224341965456':('부분교정 · 보철 전 교정','임플란트 전 어금니 함입'),'224342451500':('성장기 · 발치교정','심한 총생과 덧니 교정'),'224347421988':('성인 · 비발치','총생과 정중선 교정'),'224348849201':('성인 · 비발치','나비 앞니 전체교정'),'224353239670':('성인 · 비발치','짧은 치근을 고려한 배열 개선'),'224363724085':('성인 · 복합치료','고난도 II급 부정교합 교정'),'224367766837':('성장기 · 매복치','수평 매복 영구치 견인'),'224379790553':('수술교정 · 골격성 3급','주걱턱 수술교정 · 14개월'),'224389591858':('성인 · 비발치','앞니 공간과 정중선 교정')}
@@ -159,7 +160,14 @@ def schema(row,body):
     data={'@context':'https://schema.org','@type':'BlogPosting','headline':row['title'],'description':row['summary'],'datePublished':row['date'],'dateModified':row['updated'],'inLanguage':'ko-KR','url':url,'mainEntityOfPage':url,'articleSection':label,'isBasedOn':row['source'],'about':{'@type':'MedicalSpecialty','name':'Orthodontics'},'author':{'@type':'Person','@id':BASE+'/#author','name':'손창한','alternateName':'Son Chang Han','jobTitle':'치과교정과 전문의 · 서울대학교치과병원 임상강사','url':BASE+'/#about','sameAs':['https://blog.naver.com/ckdtgks']},'publisher':{'@id':BASE+'/#author'}}
     if image:data['image']=image
     if citations:data['citation']=citations
-    return data,image,citations
+    data['author']=AUTHOR_NODE
+    data.pop('@context',None)
+    graph=[data,{'@type':'MedicalWebPage','@id':url+'#webpage','url':url,'name':row['title'],'inLanguage':'ko-KR','lastReviewed':row['updated'][:10],'reviewedBy':{'@id':BASE+'/#author'},'mainEntity':{'@id':url+'#article'}},
+           {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'홈','item':BASE+'/'},{'@type':'ListItem','position':2,'name':('치료 증례' if row['category']=='case' else '상담 일기'),'item':BASE+('/cases/' if row['category']=='case' else '/consultation/')},{'@type':'ListItem','position':3,'name':row['title'],'item':url}]}]
+    data['@id']=url+'#article'
+    if row['category']=='consultation':
+        graph.append({'@type':'FAQPage','@id':url+'#faq','mainEntity':[{'@type':'Question','name':row['title'],'acceptedAnswer':{'@type':'Answer','text':row['summary'],'author':{'@id':BASE+'/#author'}}}]})
+    return {'@context':'https://schema.org','@graph':graph},image,citations
 
 def render(row,body):
     label='교정증례' if row['category']=='case' else '상담일기'; section='cases' if row['category']=='case' else 'consultation'; data,image,citations=schema(row,body); url=BASE+'/'+row['path']; body=clean_article_body(row,body)
@@ -311,6 +319,10 @@ def main(include_homepage=True):
     urls=[(BASE+'/',site_updated),(BASE+'/doctor/',site_updated),(BASE+'/consultation/',site_updated),(BASE+'/cases/',site_updated),(BASE+'/opening/',site_updated),(BASE+'/consult/',site_updated)]+[(BASE+'/'+row['path'],row['updated']) for row in public]; seen=set(); unique=[]
     for url,lastmod in urls:
         if url not in seen:unique.append((url,lastmod));seen.add(url)
+    llms=['# 손창한 · 치과교정과 전문의','','> 교정과 전문의 손창한(치의학박사, 서울대학교치과병원 치과교정과)의 교정 상담 일기와 치료 증례. 각 상담 일기는 환자의 실제 질문에 대한 핵심 답변을 먼저 제시합니다. 2027년 3월 광명사거리역(경기도 광명시 광명로 896, 해솔빌딩 6층) 개원 예정.','','## 소개','- [의사 소개]('+BASE+'/doctor/): 진료 철학, 약력, 진료 원칙','- [개원 안내]('+BASE+'/opening/): 위치, 진료 시간(예정), 진료 분야','','## 상담 일기 (질문과 핵심 답변)']
+    llms+=['- ['+row['title']+']('+BASE+'/'+row['path']+'): '+row['summary'] for row in consultations]
+    llms+=['','## 치료 증례']+['- ['+row['title']+']('+BASE+'/'+row['path']+'): '+row['summary'] for row in cases]
+    (ROOT/'llms.txt').write_text('\n'.join(llms)+'\n')
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+E(url)+'</loc><lastmod>'+E(lastmod[:10])+'</lastmod></url>' for url,lastmod in unique)+'</urlset>\n')
     print('Consultations:',len(consultations),'Cases:',len(cases),'Excluded:',len(normalized)-len(consultations)-len(cases))
 

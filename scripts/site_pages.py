@@ -74,6 +74,9 @@ def tile(row, case_titles):
     return f'<a class="record-card {"case-record" if is_case else "journal-record"}" href="/{E(row["path"])}"><div class="record-copy"><p class="record-meta">{E(label)} <time datetime="{E(row["date"])}">{E(row["date"][:10])}</time></p><h2>{E(title)}</h2>{duration_markup(row)}<p>{E(row["summary"])}</p><span class="read-link">{"증례" if is_case else "일기"} 읽기 →</span></div></a>'
 
 
+SHOW_CASE_PHOTOS = False
+
+
 def case_gallery(rows, case_titles):
     from case_duration import markup as _dur
     from pathlib import Path as _P
@@ -87,13 +90,14 @@ def case_gallery(rows, case_titles):
     for row in rows:
         label, short = case_titles.get(row['id'], ('치료 증례', row['title']))
         img = f'/images/case-grid/{row["id"]}.webp'
-        pic = f'<img src="{img}" alt="{E(short)} 치료 전 구강 사진" loading="lazy" decoding="async">' if (root/img.lstrip('/')).exists() else ''
+        # Case photos stay hidden until high-quality originals are supplied (set SHOW_CASE_PHOTOS = True).
+        pic = f'<img src="{img}" alt="{E(short)} 치료 전 구강 사진" loading="lazy" decoding="async">' if SHOW_CASE_PHOTOS and (root/img.lstrip('/')).exists() else f'<span class="gal-ph-label">{E(label)}</span>'
         months = row.get('duration_months')
         dur = ''
         if months:
             y, m = divmod(int(months), 12)
             dur = ('약 ' if row.get('duration_approximate') else '') + (f'{y}년 ' if y else '') + (f'{m}개월' if m else '')
-        meta = ' · '.join(x for x in [label, dur.strip()] if x)
+        meta = ' · '.join(x for x in [label if SHOW_CASE_PHOTOS else '', ('치료 기간 ' + dur.strip()) if dur.strip() else ''] if x)
         items += f'<a class="gal-item" data-g="{group(label)}" href="/{E(row["path"])}"><div class="gal-img">{pic}</div><h2>{E(short)}</h2><p>{E(meta)}</p></a>'
     script = '<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll(".gal-item"),n=document.querySelector(".gal-count");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var g=x.dataset.g,c=0;it.forEach(function(i){var s=g==="전체"||i.dataset.g===g;i.hidden=!s;if(s)c++});n.textContent=c})})})();</script>'
     return f'''<section class="gal-head"><div class="content-width"><h1>치료 증례</h1><p>치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p><div class="gal-chips" role="group" aria-label="증례 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">전체 증례 <span class="gal-count">{len(rows)}</span></p><div class="gal-grid">{items}</div></section>{script}'''
@@ -174,7 +178,7 @@ def consult_thanks():
 
 
 def doctor():
-    content = '''<section class="page-heading"><div class="content-width"><p class="eyebrow">About the doctor</p><h1>교정과 전문의 손창한</h1><p class="lead">서울대학교치과병원 치과교정과 임상강사 · 치의학박사</p></div></section><section class="content-width doctor-layout" id="philosophy"><div class="doctor-portrait"><img src="/images/profile-outdoor.jpg" alt="교정과 전문의 손창한" decoding="async"></div><div><p class="eyebrow">Philosophy</p><h2>먼저 당신을 이해하고,<br>함께 답을 찾습니다.</h2><div class="doctor-letter"><p>비슷한 치열이라도 교정을 고민하는 이유는 저마다 다릅니다. 먼저 당신을 이해하고, 그 이해를 바탕으로 진단합니다.</p><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><p>그리고 몇 년 뒤 정기검진에서<br>웃으며 다시 만날 수 있는 것.</p><p>저에게는, 그것이 좋은 교정입니다.</p></div></div></section><section class="content-width credentials-section" id="profile"><p class="eyebrow">Profile</p><h2>약력</h2><dl class="profile-facts"><div><dt>전문의</dt><dd>보건복지부 인증 치과교정과 전문의</dd></div><div><dt>현재</dt><dd>서울대학교치과병원 치과교정과 임상강사</dd></div><div><dt>수련</dt><dd>서울대학교치과병원 인턴<br>서울대학교치과병원 치과교정과 전공의 수료</dd></div><div><dt>학위</dt><dd>서울대학교 치의학대학원 치과교정학 박사</dd></div></dl></section><section class="principles" id="principles"><div class="content-width"><p class="eyebrow">Principles</p><h2>진료의 원칙</h2><div class="principle-grid"><div><span>01</span><h3>모든 판단에는 이유가 있습니다.</h3><p>발치와 비발치, 장치의 선택, 치료의 방향까지. 충분한 근거 위에서 판단하고 그 이유를 설명합니다.</p></div><div><span>02</span><h3>치료는 함께 결정합니다.</h3><p>충분한 설명을 바탕으로 치료의 방향을 함께 고민합니다. 환자가 무엇을 궁금해하는지 놓치지 않습니다.</p></div><div><span>03</span><h3>장치를 떼는 날이 끝이 아닙니다.</h3><p>장치를 제거한 뒤에도 유지와 변화를 함께 살핍니다.</p></div></div></div></section>'''
+    content = '''<section class="page-heading"><div class="content-width"><p class="eyebrow">About the doctor</p><h1>교정과 전문의 손창한</h1><p class="lead">서울대학교치과병원 치과교정과 임상강사 · 치의학박사</p></div></section><section class="content-width doctor-layout" id="philosophy"><div class="doctor-portrait"><img src="/images/profile-outdoor.jpg" alt="교정과 전문의 손창한" decoding="async"></div><div><p class="eyebrow">Philosophy</p><h2>먼저 당신을 이해하고,<br>함께 답을 찾습니다.</h2><div class="doctor-letter"><p>비슷한 치열이라도 교정을 고민하는 이유는 저마다 다릅니다. 먼저 당신을 이해하고, 그 이해를 바탕으로 진단합니다.</p><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p>그리고 몇 년 뒤 정기검진에서<br>웃으며 다시 만날 수 있는 것.</p><p>저에게는, 그것이 좋은 교정입니다.</p></div></div></section><section class="content-width credentials-section" id="profile"><p class="eyebrow">Profile</p><h2>약력</h2><dl class="profile-facts"><div><dt>전문의</dt><dd>보건복지부 인증 치과교정과 전문의</dd></div><div><dt>현재</dt><dd>서울대학교치과병원 치과교정과 임상강사</dd></div><div><dt>수련</dt><dd>서울대학교치과병원 인턴<br>서울대학교치과병원 치과교정과 전공의 수료</dd></div><div><dt>학위</dt><dd>서울대학교 치의학대학원 치과교정학 박사</dd></div></dl></section><section class="principles" id="principles"><div class="content-width"><p class="eyebrow">Principles</p><h2>진료의 원칙</h2><div class="principle-grid"><div><span>01</span><h3>모든 판단에는 이유가 있습니다.</h3><p>발치와 비발치, 장치의 선택, 치료의 방향까지. 충분한 근거 위에서 판단하고 그 이유를 설명합니다.</p></div><div><span>02</span><h3>치료는 함께 결정합니다.</h3><p>충분한 설명을 바탕으로 치료의 방향을 함께 고민합니다. 환자가 무엇을 궁금해하는지 놓치지 않습니다.</p></div><div><span>03</span><h3>장치를 떼는 날이 끝이 아닙니다.</h3><p>장치를 제거한 뒤에도 유지와 변화를 함께 살핍니다.</p></div></div></div></section>'''
     return page('/doctor/','의사 소개','교정과 전문의 손창한의 진료 철학과 약력. 서울대학교치과병원 치과교정과 임상강사, 치의학박사.',content,{'@type':'ProfilePage','url':BASE+'/doctor/','name':'교정과 전문의 손창한 소개','mainEntity':{'@id':BASE+'/#author'}})
 
 
