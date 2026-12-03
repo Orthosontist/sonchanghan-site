@@ -195,3 +195,7 @@ header.site-header .header-cta{font:600 15px/1 "Pretendard Variable",Pretendard,
 .gal-ph-label{font-size:15px;font-weight:700;color:var(--blue)}
 .header-ctas{display:flex;gap:8px}
 @media(max-width:900px){.header-ctas{display:none}}
+.consult-list li[hidden]{display:none}
+.consult-meta{display:flex;gap:14px;align-items:baseline;white-space:nowrap;color:var(--muted);font-size:14px}
+.consult-meta time{font-size:14px}
+@media(max-width:620px){.consult-meta{gap:10px}}

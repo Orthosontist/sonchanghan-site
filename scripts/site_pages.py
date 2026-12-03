@@ -28,10 +28,12 @@ CARE_AREAS = [
 KAKAO_MAP = {'timestamp': '1796307885299', 'key': '648zypwyhvb'}
 
 
+CONSULT_GROUPS = [('kids', '어린이 교정'), ('diagnosis', '진단 · 치료 선택'), ('during', '교정 중 관리'), ('after', '교정 후 유지')]
+CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정')]
 SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
-    '/consultation/': [('/consultation/', '전체 상담 일기'), ('https://blog.naver.com/ckdtgks', '네이버 블로그')],
-    '/cases/': [('/cases/', '전체 치료 증례')],
+    '/consultation/': [(f'/consultation/#{k}', v) for k, v in CONSULT_GROUPS],
+    '/cases/': [(f'/cases/#{k}', v) for k, v in CASE_GROUPS],
     '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#care', '진료 분야')],
 }
 
@@ -77,15 +79,24 @@ def tile(row, case_titles):
 SHOW_CASE_PHOTOS = False
 
 
+def consultation_list(rows):
+    import json as _json
+    groups = _json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
+    names = dict(CONSULT_GROUPS)
+    chips = '<button type="button" data-g="all" class="on">전체</button>' + ''.join(f'<button type="button" data-g="{k}">{v}</button>' for k, v in CONSULT_GROUPS)
+    items = ''.join(f'<li data-g="{groups.get(r["id"], "other")}"><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><span class="consult-meta">{E(names.get(groups.get(r["id"], ""), ""))}<time datetime="{E(r["date"])}">{E(r["date"][:10].replace("-", "."))}</time></span></a></li>' for r in rows)
+    return f'''<section class="gal-head"><div class="content-width"><h1>상담 일기</h1><p>진료실에서 자주 받는 질문에 먼저 짧게 답하고, 그 이유를 차근히 설명합니다.</p><div class="gal-chips" role="group" aria-label="상담 일기 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">상담 일기 <span class="gal-count">{len(rows)}</span></p><ol class="big-list consult-list">{items}</ol></section>'''+'<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||i.dataset.g===g;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
+
+
 def case_gallery(rows, case_titles):
     from case_duration import markup as _dur
     from pathlib import Path as _P
     root = _P(__file__).resolve().parents[1]
     def group(label):
-        for key in ('수술교정', '부분교정', '성장기'):
-            if key in label: return key
-        return '전체교정'
-    chips = ''.join(f'<button type="button" data-g="{g}"' + (' class="on"' if g == '전체' else '') + f'>{g}</button>' for g in ['전체', '전체교정', '부분교정', '수술교정', '성장기'])
+        for key, slug in (('수술교정', 'surgery'), ('부분교정', 'partial'), ('성장기', 'growth')):
+            if key in label: return slug
+        return 'full'
+    chips = '<button type="button" data-g="all" class="on">전체</button>' + ''.join(f'<button type="button" data-g="{k}">{v}</button>' for k, v in CASE_GROUPS)
     items = ''
     for row in rows:
         label, short = case_titles.get(row['id'], ('치료 증례', row['title']))
@@ -99,12 +110,16 @@ def case_gallery(rows, case_titles):
             dur = ('약 ' if row.get('duration_approximate') else '') + (f'{y}년 ' if y else '') + (f'{m}개월' if m else '')
         meta = ' · '.join(x for x in [label if SHOW_CASE_PHOTOS else '', ('치료 기간 ' + dur.strip()) if dur.strip() else ''] if x)
         items += f'<a class="gal-item" data-g="{group(label)}" href="/{E(row["path"])}"><div class="gal-img">{pic}</div><h2>{E(short)}</h2><p>{E(meta)}</p></a>'
-    script = '<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll(".gal-item"),n=document.querySelector(".gal-count");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});var g=x.dataset.g,c=0;it.forEach(function(i){var s=g==="전체"||i.dataset.g===g;i.hidden=!s;if(s)c++});n.textContent=c})})})();</script>'
+    script = '<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||i.dataset.g===g;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
     return f'''<section class="gal-head"><div class="content-width"><h1>치료 증례</h1><p>치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p><div class="gal-chips" role="group" aria-label="증례 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">전체 증례 <span class="gal-count">{len(rows)}</span></p><div class="gal-grid">{items}</div></section>{script}'''
 
 
 def archive(kind, rows, case_titles, page_number=1):
     is_case = kind == 'case'
+    if not is_case and page_number == 1:
+        description = '진료실에서 자주 만나는 질문에 먼저 짧게 답하고, 그 이유를 차근히 설명합니다.'
+        data = {'@type':'CollectionPage','name':'상담 일기','description':description,'url':BASE+'/consultation/','inLanguage':'ko-KR','author':{'@id':BASE+'/#author'},'mainEntity':{'@type':'ItemList','numberOfItems':len(rows),'itemListElement':[{'@type':'ListItem','position':i,'url':BASE+'/'+row['path'],'name':row['title']} for i,row in enumerate(rows,1)]}}
+        return page('/consultation/','상담 일기',description,consultation_list(rows),data)
     if is_case and page_number == 1:
         description = '환자의 고민에서 진단, 치료계획과 결과까지. 치료를 선택한 이유와 과정을 기록합니다.'
         data = {'@type':'CollectionPage','name':'치료 증례','description':description,'url':BASE+'/cases/','inLanguage':'ko-KR','author':{'@id':BASE+'/#author'},'mainEntity':{'@type':'ItemList','numberOfItems':len(rows),'itemListElement':[{'@type':'ListItem','position':i,'url':BASE+'/'+row['path'],'name':row['title']} for i,row in enumerate(rows,1)]}}
@@ -209,7 +224,7 @@ def build(root, consultations, cases, case_titles, *, include_homepage=True):
     (root/'opening').mkdir(exist_ok=True)
     (root/'opening/index.html').write_text(opening())
     for kind, rows, directory in [('consultation',consultations,'consultation'),('case',cases,'cases')]:
-        for number in range(1,(1 if kind=='case' else max(1,(len(rows)+9)//10))+1):
+        for number in range(1,2):
             destination=root/directory/('index.html' if number==1 else f'page/{number}/index.html')
             destination.parent.mkdir(parents=True,exist_ok=True)
             destination.write_text(archive(kind,rows,case_titles,number))
