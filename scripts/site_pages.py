@@ -6,6 +6,7 @@ import re
 from pathlib import Path as _PathForRoot
 _ROOT = _PathForRoot(__file__).resolve().parents[1]
 BASE = 'https://drsonchanghan.com'
+KAKAO_CHAT = 'https://pf.kakao.com/_dvxkeX/chat'
 E = lambda value: html.escape(str(value), quote=True)
 NAV = [('/', '홈'), ('/doctor/', '의사'), ('/consultation/', '상담 일기'), ('/cases/', '치료 증례'), ('/opening/', '개원 안내')]
 
@@ -41,11 +42,11 @@ SUBMENU = {
 def navigation(active):
     links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == active else '') + f'>{label}</a>' for url, label in NAV)
     mega = ''.join('<div>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in SUBMENU.get(url, [])) + '</div>' for url, _ in NAV)
-    fab = '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="/consult/" aria-label="온라인 상담" title="온라인 상담" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
+    fab = '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 온라인 상담" title="카카오톡 온라인 상담" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
-    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/">손창한<span>치과교정과 전문의</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><div class="header-ctas"><a class="header-cta" href="/opening/#location">오시는 길</a><a class="header-cta" href="/consult/">온라인 상담</a></div></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
+    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/">손창한<span>치과교정과 전문의</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><div class="header-ctas"><a class="header-cta" href="/opening/#location">오시는 길</a><a class="header-cta" href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer">온라인 상담</a></div></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
 
 
 def footer():
@@ -172,26 +173,6 @@ def opening():
     return page('/opening/','개원 안내',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 교정 전문 치과 개원 예정. 위치와 진료 안내.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'개원 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
 
 
-def consult():
-    ages = ''.join(f'<option>{a}</option>' for a in ['선택해 주세요', '소아 (만 12세 이하)', '청소년', '성인'])
-    cares = ''.join(f'<option>{c}</option>' for c in ['잘 모르겠어요', '소아 교정', '청소년 교정', '성인 교정 · 재교정', '투명 · 심미 교정', '부분교정', '수술교정'])
-    content = f'''<section class="gal-head consult-head"><div class="content-width"><h1>온라인 상담</h1><p>남겨주신 내용을 확인하고 연락드립니다. 온라인 상담은 진료실 검사와 진단을 대신하지 않습니다.</p></div></section>
-<section class="content-width consult-body"><form class="consult-form" name="consult" method="POST" action="/consult/thanks/" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="consult"><p class="hp"><label>회사<input name="company" tabindex="-1" autocomplete="off"></label></p>
-<label>이름<input name="name" required autocomplete="name"></label>
-<label>연락처<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-<label>환자 연령대<select name="age">{ages}</select></label>
-<label>관심 진료<select name="care">{cares}</select></label>
-<label class="full">상담 내용<textarea name="message" rows="6" placeholder="불편한 점이나 궁금한 점을 적어주세요."></textarea></label>
-<div class="full consent"><p><b>개인정보 수집·이용 안내</b><br>수집 항목: 이름, 연락처, 연령대, 상담 내용 · 이용 목적: 상담 답변 연락 · 보유 기간: 상담 완료 후 1년 (이후 파기)<br>보관: 접수된 내용은 웹사이트 운영 서비스(Netlify, Inc., 미국)의 서버에 저장되며, 원장 본인만 열람합니다.<br>동의하지 않으셔도 되며, 이 경우 온라인 상담 신청은 할 수 없습니다.</p><label class="ck"><input type="checkbox" name="consent" value="동의" required> 개인정보 수집·이용에 동의합니다</label></div>
-<div class="full"><button class="primary-link consult-submit" type="submit">상담 신청</button></div></form></section>'''
-    return page('/consult/', '온라인 상담', '교정과 전문의 손창한에게 교정 상담을 신청할 수 있습니다.', content, {'@type':'ContactPage','url':BASE+'/consult/','name':'온라인 상담'})
-
-
-def consult_thanks():
-    content = '''<section class="gal-head"><div class="content-width"><h1>상담 신청이 접수되었습니다</h1><p>내용을 확인하고 남겨주신 연락처로 연락드리겠습니다.</p><a class="primary-link" href="/">홈으로</a></div></section>'''
-    return page('/consult/thanks/', '상담 신청 완료', '온라인 상담 신청이 접수되었습니다.', content, {'@type':'WebPage','url':BASE+'/consult/thanks/','name':'상담 신청 완료'}).replace('<meta name="author" content="손창한">', '<meta name="author" content="손창한"><meta name="robots" content="noindex">', 1)
-
-
 def doctor():
     content = '''<section class="page-heading"><div class="content-width"><p class="eyebrow">About the doctor</p><h1>교정과 전문의 손창한</h1><p class="lead">서울대학교치과병원 치과교정과 임상강사 · 치의학박사</p></div></section><section class="content-width doctor-layout" id="philosophy"><div class="doctor-portrait"><img src="/images/profile-outdoor.jpg" alt="교정과 전문의 손창한" decoding="async"></div><div><p class="eyebrow">Philosophy</p><h2>먼저 당신을 이해하고,<br>함께 답을 찾습니다.</h2><div class="doctor-letter"><p>비슷한 치열이라도 교정을 고민하는 이유는 저마다 다릅니다. 먼저 당신을 이해하고, 그 이해를 바탕으로 진단합니다.</p><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p>그리고 몇 년 뒤 정기검진에서<br>웃으며 다시 만날 수 있는 것.</p><p>저에게는, 그것이 좋은 교정입니다.</p></div></div></section><section class="content-width credentials-section" id="profile"><p class="eyebrow">Profile</p><h2>약력</h2><dl class="profile-facts"><div><dt>전문의</dt><dd>보건복지부 인증 치과교정과 전문의</dd></div><div><dt>현재</dt><dd>서울대학교치과병원 치과교정과 임상강사</dd></div><div><dt>수련</dt><dd>서울대학교치과병원 인턴<br>서울대학교치과병원 치과교정과 전공의 수료</dd></div><div><dt>학위</dt><dd>서울대학교 치의학대학원 치과교정학 박사</dd></div></dl></section><section class="principles" id="principles"><div class="content-width"><p class="eyebrow">Principles</p><h2>진료의 원칙</h2><div class="principle-grid"><div><span>01</span><h3>모든 판단에는 이유가 있습니다.</h3><p>발치와 비발치, 장치의 선택, 치료의 방향까지. 충분한 근거 위에서 판단하고 그 이유를 설명합니다.</p></div><div><span>02</span><h3>치료는 함께 결정합니다.</h3><p>충분한 설명을 바탕으로 치료의 방향을 함께 고민합니다. 환자가 무엇을 궁금해하는지 놓치지 않습니다.</p></div><div><span>03</span><h3>장치를 떼는 날이 끝이 아닙니다.</h3><p>장치를 제거한 뒤에도 유지와 변화를 함께 살핍니다.</p></div></div></div></section>'''
     return page('/doctor/','의사 소개','교정과 전문의 손창한의 진료 철학과 약력. 서울대학교치과병원 치과교정과 임상강사, 치의학박사.',content,{'@type':'ProfilePage','url':BASE+'/doctor/','name':'교정과 전문의 손창한 소개','mainEntity':{'@id':BASE+'/#author'}})
@@ -218,9 +199,6 @@ def build(root, consultations, cases, case_titles, *, include_homepage=True):
     if include_homepage:
         (root/'index.html').write_text(home(consultations,cases,case_titles))
     (root/'doctor/index.html').write_text(doctor())
-    (root/'consult/thanks').mkdir(parents=True, exist_ok=True)
-    (root/'consult/index.html').write_text(consult())
-    (root/'consult/thanks/index.html').write_text(consult_thanks())
     (root/'opening').mkdir(exist_ok=True)
     (root/'opening/index.html').write_text(opening())
     for kind, rows, directory in [('consultation',consultations,'consultation'),('case',cases,'cases')]:

@@ -7,7 +7,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
 rows=[r for r in json.loads((ROOT/'journal/posts.json').read_text()) if r['category']!='exclude']
-paths=['index.html','doctor/index.html','consultation/index.html','cases/index.html','opening/index.html','consult/index.html']+[r['path'] for r in rows]
+paths=['index.html','doctor/index.html','consultation/index.html','cases/index.html','opening/index.html']+[r['path'] for r in rows]
 errors=[];images=0
 for name in paths:
     path=ROOT/name

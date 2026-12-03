@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /consult/thanks/
 
 # Search and AI answer engines (explicitly allowed)
 User-agent: Googlebot

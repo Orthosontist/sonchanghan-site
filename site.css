@@ -174,22 +174,7 @@ header.site-header .header-cta{font:600 15px/1 "Pretendard Variable",Pretendard,
 .side-emblems img:last-child{right:-84px}
 @media(max-width:1399px){.side-emblems{display:none}}
 
-/* Online consultation */
 .fab-q{font:700 24px/1 "Pretendard Variable",Pretendard,sans-serif;color:#fff;text-decoration:none}
-.consult-head{padding-bottom:24px}
-.consult-body{padding-bottom:120px}
-.consult-form{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.consult-form label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
-.consult-form input,.consult-form select,.consult-form textarea{font:inherit;font-weight:400;font-size:16px;min-height:52px;padding:12px 16px;border:1px solid #cfd2d6;border-radius:12px;background:#fff;color:var(--ink)}
-.consult-form input:focus,.consult-form select:focus,.consult-form textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.consult-form .full{grid-column:1/-1}
-.consent{background:var(--wash);border-radius:12px;padding:20px 22px}
-.consent p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.75}.consent p b{color:var(--ink)}
-.consult-form label.ck{flex-direction:row;align-items:center;gap:10px;font-weight:600}
-.consult-form label.ck input{min-height:0;width:20px;height:20px}
-.consult-submit{border:0;cursor:pointer;font:inherit;font-size:17px;font-weight:700;min-width:200px;justify-content:center}
-.hp{position:absolute;left:-9999px}
-@media(max-width:620px){.consult-form{grid-template-columns:1fr}.consult-body{padding-bottom:72px}}
 .gal-img{display:flex;align-items:flex-end;padding:22px;background:linear-gradient(135deg,#eef2fb,#f5f3ee)}
 .gal-img img{margin:-22px}
 .gal-ph-label{font-size:15px;font-weight:700;color:var(--blue)}
