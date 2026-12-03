@@ -72,16 +72,12 @@ def archive(kind, rows, case_titles, page_number=1):
 
 
 def home(consultations, cases, case_titles):
-    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow">Orthodontist · Son Chang Han</p><h1>좋은 교정은<br>시작이 다릅니다.</h1><p class="lead">서두르지 않고, 충분히 설명하며<br>함께 답을 찾아갑니다.</p><p class="hero-identity">교정과 전문의 손창한<br><span>서울대학교치과병원 치과교정과 임상강사</span></p><a class="primary-link" href="/doctor/">의사 소개</a></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div></section>
-<section class="content-width home-section" id="about"><div class="section-heading"><div><p class="eyebrow">About the doctor</p><h2>충분히 이해하고,<br>함께 결정하는 교정.</h2></div><div><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.<br>저에게는, 그것이 좋은 교정입니다.</p><a class="read-link" href="/doctor/">손창한의 진료 철학과 약력 →</a></div></div></section>'''+opening_banner()+'''
+    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow">'''+OPENING_MONTH+''' 개원 예정</p><h1 class="opening-hero-title">광명사거리에서<br><strong>교정과 전문의 손창한</strong>을<br>만나보세요.</h1><p class="lead">서두르지 않고, 충분히 설명하며<br>함께 답을 찾아가는 교정을 준비하고 있습니다.</p><p class="hero-location">'''+OPENING_PLACE+'''</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의사 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div></section>
+<section class="content-width home-section" id="about"><div class="section-heading"><div><p class="eyebrow">About the doctor</p><h2>충분히 이해하고,<br>함께 결정하는 교정.</h2></div><div><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.<br>저에게는, 그것이 좋은 교정입니다.</p><a class="read-link" href="/doctor/">손창한의 진료 철학과 약력 →</a></div></div></section>
 <section class="records-overview"><div class="content-width"><p class="eyebrow">Two records</p><div class="record-paths"><a href="/consultation/"><span>01 · Consultation journal</span><h2>상담 일기</h2><p>교정을 고민하며 생기는 질문과 답변</p><span class="read-link">상담 일기 전체 보기 →</span></a><a href="/cases/"><span>02 · Clinical cases</span><h2>치료 증례</h2><p>진단과 선택의 이유, 치료 과정과 결과</p><span class="read-link">치료 증례 전체 보기 →</span></a></div></div></section>'''
     for label,path,rows in [('최근 상담 일기','/consultation/',consultations[:2]),('대표 치료 증례','/cases/',cases[:3])]:
         content += f'<section class="content-width home-section"><div class="section-bar"><h2>{label}</h2><a class="read-link" href="{path}">전체 보기 →</a></div><div class="record-grid {"case-grid" if path=="/cases/" else "journal-grid"}">'+''.join(tile(row,case_titles).replace('<h2>','<h3>').replace('</h2>','</h3>') for row in rows)+'</div></section>'
-    return page('/','손창한 · 교정과 전문의','교정과 전문의 손창한의 진료 철학과 약력, 상담 일기와 치료 증례를 소개합니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'손창한 | 교정과 전문의','inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
-
-
-def opening_banner():
-    return f'''<section class="opening-banner" aria-labelledby="opening-title"><div class="content-width opening-layout"><div><p class="eyebrow">Opening · 2027.03</p><h2 id="opening-title">광명사거리에서<br>새로 시작합니다.</h2></div><div><p>{OPENING_MONTH}, 광명사거리역 3번 출구 앞에 교정 전문 치과를 엽니다.<br>서울대학교치과병원에서 해 온 방식 그대로, 서두르지 않고 충분히 설명하는 교정을 이어가겠습니다.</p><p class="opening-place">{OPENING_PLACE}</p><a class="primary-link" href="/opening/">개원 안내 보기</a></div></div></section>'''
+    return page('/','손창한 · 교정과 전문의',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 개원 예정. 진료 철학과 약력, 상담 일기와 치료 증례를 소개합니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'손창한 | 교정과 전문의','inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
 
 
 def opening():
