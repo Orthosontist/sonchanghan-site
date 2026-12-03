@@ -1,7 +1,33 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# Search and AI answer engines (explicitly allowed)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: *
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://drsonchanghan.com/sitemap.xml
