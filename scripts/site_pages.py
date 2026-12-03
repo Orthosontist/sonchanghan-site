@@ -42,7 +42,8 @@ SUBMENU = {
 def navigation(active):
     links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == active else '') + f'>{label}</a>' for url, label in NAV)
     mega = ''.join('<div>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in SUBMENU.get(url, [])) + '</div>' for url, _ in NAV)
-    fab = '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 온라인 상담" title="카카오톡 온라인 상담" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
+    mcta = '<div class="m-cta"><a href="/opening/#location">오시는 길</a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" class="m-cta-kakao">온라인 상담</a></div>'
+    fab = mcta + '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 온라인 상담" title="카카오톡 온라인 상담" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
@@ -190,6 +191,7 @@ def decorate_article(text, active):
     text = re.sub(r'<header\b[^>]*>.*?</header>', '', text, count=1, flags=re.S)
     # Remove shell pieces injected by earlier builds so repeated rebuilds stay idempotent.
     text = re.sub(r'<div[^>]*class="side-emblems"[^>]*>.*?</div>', '', text, flags=re.S)
+    text = re.sub(r'<div class="m-cta">.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<div[^>]*class="fab"[^>]*>.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<script>\(function\(\)\{var n=document\.querySelectorAll\("\.site-nav a"\).*?</script>', '', text, flags=re.S)
     text = re.sub(r'<body[^>]*>', '<body class="article-page">'+navigation(active), text, count=1)

@@ -230,3 +230,13 @@ footer.site-footer{background:var(--grad)!important}
 .opening-note{padding-block:40px 90px}
 .opening-note .case-note{font-size:15px;text-align:center}
 @media(max-width:620px){.opening-facts-section.doc-page,.care-areas.doc-page{padding-block:50px}.care-areas.doc-page .care-areas-lead{margin:-12px 0 24px}}
+
+/* Mobile bottom bar: 오시는 길 / 온라인 상담 */
+.m-cta{display:none}
+@media(max-width:900px){
+.fab{display:none!important}
+.m-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.m-cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font:700 16px/1 "Pretendard Variable",Pretendard,-apple-system,sans-serif;text-decoration:none;background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.m-cta a.m-cta-kakao{background:var(--blue);color:#fff}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
