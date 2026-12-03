@@ -92,9 +92,10 @@ def decorate_article(text, active):
     return text
 
 
-def build(root, consultations, cases, case_titles):
+def build(root, consultations, cases, case_titles, *, include_homepage=True):
     (root/'doctor').mkdir(exist_ok=True)
-    (root/'index.html').write_text(home(consultations,cases,case_titles))
+    if include_homepage:
+        (root/'index.html').write_text(home(consultations,cases,case_titles))
     (root/'doctor/index.html').write_text(doctor())
     for kind, rows, directory in [('consultation',consultations,'consultation'),('case',cases,'cases')]:
         for number in range(1,max(1,(len(rows)+9)//10)+1):

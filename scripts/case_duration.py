@@ -10,6 +10,8 @@ def label(data):
     parts=([f'{years}년'] if years else [])+([f'{remainder}개월'] if remainder or not years else [])
     return ('약 ' if data.get('duration_approximate') else '')+' '.join(parts)
 
-def markup(data):
+def markup(data, include_note=False):
     if data.get('category')!='case':return ''
-    return '<div class="case-duration"><span>치료 기간</span><strong>'+html.escape(label(data))+'</strong></div>'
+    detail=data.get('duration_note') if include_note else None
+    note='<small>'+html.escape(detail)+'</small>' if detail else ''
+    return '<div class="case-duration"><span>치료 기간</span><strong>'+html.escape(label(data))+'</strong>'+note+'</div>'

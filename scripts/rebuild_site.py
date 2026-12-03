@@ -3,6 +3,7 @@
 Run after sync_blog.py. Existing article URLs are retained so previously indexed
 pages do not lose search equity.
 """
+import argparse
 from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -164,7 +165,7 @@ def render(row,body):
     sources=''
     if citations:sources='<section class="sources"><h2>근거와 출처</h2><ul>'+''.join('<li><a href="'+E(link)+'" target="_blank" rel="noopener noreferrer">'+E(urlsplit(link).hostname or link)+' ↗</a></li>' for link in citations)+'</ul></section>'
     meta='<title>'+E(row['title'])+' | 손창한 교정과 전문의</title><meta name="description" content="'+E(row['summary'])+'"><meta name="author" content="손창한"><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="'+E(row['title'])+'"><meta property="og:description" content="'+E(row['summary'])+'"><meta property="og:url" content="'+url+'">'+(('<meta property="og:image" content="'+E(image)+'">') if image else '')+'<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'</script>'
-    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="stylesheet" href="/journal/style.css"><link rel="stylesheet" href="/journal/ai-readable.css"></head><body><header><a href="/">Dr. Son Chang Han</a><a href="/'+section+'/">'+label+' 목록</a></header><main><article><p class="eyebrow">'+('Clinical Case' if section=='cases' else 'Consultation Journal')+' · 손창한의 기록</p><h1>'+E(row['title'])+'</h1><p class="meta"><time datetime="'+E(row['date'])+'">'+E(row['date'][:10])+'</time> · <a href="/#about">교정과 전문의 손창한</a> · 홈페이지 업데이트 <time datetime="'+row['updated']+'">'+row['updated']+'</time></p><aside class="answer-box"><span>'+('증례 요약' if section=='cases' else '핵심 답변')+'</span><p>'+E(row['summary'])+'</p>'+duration_markup(row)+'</aside><div class="body">'+body+'</div>'+sources+'<aside class="author-card"><strong>작성자 · 손창한</strong><p>보건복지부 인증 치과교정과 전문의 · 치의학박사<br>서울대학교치과병원 치과교정과 임상강사</p></aside><footer><p>네이버 블로그에 게시한 글을 바탕으로 홈페이지에서 분류·요약한 기록입니다.</p><a href="'+row['source']+'" target="_blank" rel="noopener noreferrer">네이버 원문 보기 ↗</a><p><a href="/'+section+'/">← '+label+' 전체 보기</a></p></footer></article></main><script src="/journal/lightbox.js" defer></script></body></html>'
+    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="stylesheet" href="/journal/style.css"><link rel="stylesheet" href="/journal/ai-readable.css"></head><body><header><a href="/">Dr. Son Chang Han</a><a href="/'+section+'/">'+label+' 목록</a></header><main><article><p class="eyebrow">'+('Clinical Case' if section=='cases' else 'Consultation Journal')+' · 손창한의 기록</p><h1>'+E(row['title'])+'</h1><p class="meta"><time datetime="'+E(row['date'])+'">'+E(row['date'][:10])+'</time> · <a href="/#about">교정과 전문의 손창한</a> · 홈페이지 업데이트 <time datetime="'+row['updated']+'">'+row['updated']+'</time></p><aside class="answer-box"><span>'+('증례 요약' if section=='cases' else '핵심 답변')+'</span><p>'+E(row['summary'])+'</p>'+duration_markup(row, include_note=True)+'</aside><div class="body">'+body+'</div>'+sources+'<aside class="author-card"><strong>작성자 · 손창한</strong><p>보건복지부 인증 치과교정과 전문의 · 치의학박사<br>서울대학교치과병원 치과교정과 임상강사</p></aside><footer><p>네이버 블로그에 게시한 글을 바탕으로 홈페이지에서 분류·요약한 기록입니다.</p><a href="'+row['source']+'" target="_blank" rel="noopener noreferrer">네이버 원문 보기 ↗</a><p><a href="/'+section+'/">← '+label+' 전체 보기</a></p></footer></article></main><script src="/journal/lightbox.js" defer></script></body></html>'
 
 def enhance_legacy(row,text):
     if row['category']=='case' and '/journal/lightbox.js' not in text:
@@ -274,7 +275,7 @@ def normalize_consultation_source(text, row):
         answer.insert_after(source)
     return str(doc)
 
-def main():
+def main(include_homepage=True):
     manifest=ROOT/'journal/posts.json'; posts=json.loads(manifest.read_text()); normalized=[]
     for old in posts:
         row=dict(old); row['title']=COPY.get(row['id'],{}).get('title',TITLE_FIX.get(row['id'],row['title'])); row['category']=category(row); row['updated']=row.get('updated') or UPDATED; row['summary']=summary(row); row['description']=row['summary']; normalized.append(row)
@@ -302,8 +303,9 @@ def main():
     site_updated=max((row['updated'][:10] for row in public),default=UPDATED)
     (ROOT/'consultation').mkdir(exist_ok=True); (ROOT/'cases').mkdir(exist_ok=True)
     (ROOT/'consultation/index.html').write_text(archive('consultation',consultations)); (ROOT/'cases/index.html').write_text(archive('case',cases))
-    update_home(consultations,cases)
-    build_four_pages(ROOT, consultations, cases, CASE_CARD)
+    if include_homepage:
+        update_home(consultations,cases)
+    build_four_pages(ROOT, consultations, cases, CASE_CARD, include_homepage=include_homepage)
     (ROOT/'journal/index.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+BASE+'/consultation/"><meta http-equiv="refresh" content="0;url=/consultation/"><title>상담일기 | 손창한</title></head><body><a href="/consultation/">상담일기로 이동</a></body></html>')
     urls=[(BASE+'/',site_updated),(BASE+'/doctor/',site_updated),(BASE+'/consultation/',site_updated),(BASE+'/cases/',site_updated)]+[(BASE+'/'+row['path'],row['updated']) for row in public]; seen=set(); unique=[]
     for url,lastmod in urls:
@@ -311,4 +313,8 @@ def main():
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+E(url)+'</loc><lastmod>'+E(lastmod[:10])+'</lastmod></url>' for url,lastmod in unique)+'</urlset>\n')
     print('Consultations:',len(consultations),'Cases:',len(cases),'Excluded:',len(normalized)-len(consultations)-len(cases))
 
-if __name__=='__main__':main()
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--skip-homepage', action='store_true',
+                        help='Keep the checked-in homepage files during the build.')
+    main(include_homepage=not parser.parse_args().skip_homepage)

@@ -42,14 +42,21 @@ def render(data, category):
                 text=html.escape(item['text'])
                 if 'heading' in item:
                     text='<strong>'+html.escape(item['heading'])+'</strong><p>'+text+'</p>'
+                elif 'inline_heading' in item:
+                    text='<strong>'+html.escape(item['inline_heading'])+'</strong>'+text
                 items.append('<li>'+text+'</li>')
-            out.append('<ol>'+''.join(items)+'</ol>')
+            start=block.get('start')
+            if start is not None and (type(start) is not int or start < 1):
+                raise ValueError('List start must be a positive integer')
+            start_attribute=f' start="{start}"' if start is not None else ''
+            out.append('<ol'+start_attribute+'>'+''.join(items)+'</ol>')
         elif kind=='link':
             url=urlsplit(block['href'])
             is_pubmed_record = url.netloc == 'pubmed.ncbi.nlm.nih.gov' and url.path.strip('/').isdigit()
             if url.scheme != 'https' or (url.hostname != 'blog.naver.com' and not is_pubmed_record):
                 raise ValueError('Article links must point to Naver Blog or a PubMed record over HTTPS')
-            out.append('<p><a href="'+html.escape(block['href'],quote=True)+'">'
+            prefix=html.escape(block.get('prefix',''))
+            out.append('<p>'+prefix+'<a href="'+html.escape(block['href'],quote=True)+'">'
                        +html.escape(block['text'])+'</a></p>')
         elif kind=='sequence':
             layout=block.get('layout','timeline')
