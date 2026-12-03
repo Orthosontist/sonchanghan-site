@@ -231,7 +231,7 @@ footer.site-footer{background:var(--grad)!important}
 .opening-note .case-note{font-size:15px;text-align:center}
 @media(max-width:620px){.opening-facts-section.doc-page,.care-areas.doc-page{padding-block:50px}.care-areas.doc-page .care-areas-lead{margin:-12px 0 24px}}
 
-/* Mobile bottom bar: 오시는 길 / 온라인 상담 */
+/* Mobile bottom bar: 오시는 길 / 카카오톡 문의 */
 .m-cta{display:none}
 @media(max-width:900px){
 .fab{display:none!important}
