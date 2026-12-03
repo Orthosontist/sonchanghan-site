@@ -169,7 +169,7 @@ header.site-header .header-cta{font:600 15px/1 "Pretendard Variable",Pretendard,
 
 /* Side emblems fixed at the viewport edges (shown only on wide screens) */
 .side-emblems{position:fixed;inset:0;pointer-events:none;z-index:5}
-.side-emblems img{position:absolute;top:50%;width:200px;height:200px;object-fit:contain;transform:translateY(-50%)}
-.side-emblems img:first-child{left:-110px}
-.side-emblems img:last-child{right:-110px}
+.side-emblems img{position:absolute;top:50%;width:160px;height:168px;object-fit:contain;transform:translateY(-50%)}
+.side-emblems img:first-child{left:-84px}
+.side-emblems img:last-child{right:-84px}
 @media(max-width:1100px){.side-emblems{display:none}}
