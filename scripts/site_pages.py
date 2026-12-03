@@ -29,7 +29,7 @@ CARE_AREAS = [
 KAKAO_MAP = {'timestamp': '1796307885299', 'key': '648zypwyhvb'}
 
 
-CONSULT_GROUPS = [('kids', '어린이 교정'), ('diagnosis', '진단 · 치료 선택'), ('during', '교정 중 관리'), ('after', '교정 후 유지')]
+CONSULT_GROUPS = [('kids', '어린이 교정'), ('before', '교정 시작 전'), ('surgery', '수술교정'), ('during', '교정 중 궁금증'), ('after', '교정 후 유지')]
 CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정')]
 SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
