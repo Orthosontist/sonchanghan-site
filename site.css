@@ -42,3 +42,18 @@ footer.site-footer{background:#f5f3ee}
 .archive-pagination a{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #d8dde3;text-decoration:none;border-radius:4px}
 .archive-pagination a[aria-current=page]{background:#3264a9;color:white;border-color:#3264a9}
 @media(max-width:600px){.compact-record-list a{grid-template-columns:1.6rem 1fr 1rem;gap:.6rem;padding:1.1rem 0}.list-title{font-size:1rem}}
+
+/* Clinic opening (homepage section and /opening/) */
+.opening-banner{background:var(--ink);color:#fff;padding:64px 0}
+.opening-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.opening-banner .eyebrow{color:#9db9f8}
+.opening-banner h2{margin:0}
+.opening-banner p{color:#d6d8dc;margin:0 0 18px}
+.opening-banner .opening-place{color:#fff;font-weight:600;margin-bottom:28px}
+.opening-map-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:6px}
+.opening-map-links a{color:var(--blue);font-size:15px;text-decoration:none;font-weight:500}
+.opening-facts-section{padding-top:64px}
+.opening-before .section-heading{margin-bottom:8px}
+.footer-opening a{color:var(--blue);text-decoration:none}
+@media(max-width:900px){.opening-layout{gap:32px}}
+@media(max-width:620px){.opening-banner{padding:44px 0}.opening-layout{grid-template-columns:1fr;gap:20px}.opening-facts-section{padding-top:40px}.site-nav{gap:8px}.site-header .site-nav a{font-size:14px}}

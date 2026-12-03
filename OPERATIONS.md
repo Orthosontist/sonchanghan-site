@@ -19,7 +19,7 @@ The existing production site is `https://drsonchanghan.com`, backed by the GitHu
 
 Each indexed article has an HTML body, its own canonical URL, answer-first summary, author credentials, publication/update dates, source link, image metadata and category-aware structured data. Existing URLs are preserved. These enable discovery but do not guarantee indexing or AI citations.
 
-After deployment, resubmit `https://drsonchanghan.com/sitemap.xml` in the already verified Google Search Console property. Reconfirm the physician's affiliation when the fellowship ends; no clinic opening claims are currently promoted on the homepage.
+After deployment, resubmit `https://drsonchanghan.com/sitemap.xml` in the already verified Google Search Console property. Reconfirm the physician's affiliation when the fellowship ends; the homepage section and `/opening/` announce the planned March 2027 clinic opening near Gwangmyeong-sageori Station exit 3. Opening facts live in the `OPENING_*` constants in `scripts/site_pages.py`; add the clinic name, phone and hours there once confirmed.
 # Four-page site structure
 
 The primary navigation is Home `/`, Doctor `/doctor/`, Consultation Journal
