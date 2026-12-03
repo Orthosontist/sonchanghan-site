@@ -46,6 +46,7 @@ footer.site-footer{background:#f5f3ee}
 /* Clinic opening (homepage hero and /opening/) */
 .opening-hero-title{font-weight:500!important}
 .opening-hero-title strong{font-weight:700}
+.hero-career{font-size:15px;font-weight:600;color:var(--ink);margin:-6px 0 22px}
 .hero-location{font-weight:600;margin:26px 0 30px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .secondary-link{display:inline-flex;align-items:center;min-height:48px;padding:10px 26px;border:1px solid var(--line);border-radius:6px;background:#fff;text-decoration:none;font-weight:600}
