@@ -55,6 +55,22 @@ footer.site-footer{background:#f5f3ee}
 .opening-facts-section{padding-top:64px}
 .opening-before .section-heading{margin-bottom:8px}
 .footer-opening a{color:var(--blue);text-decoration:none}
+.home-hero{display:flex;flex-direction:column}
+.hero-bar{border-top:1px solid var(--line);background:#ffffffe6}
+.hero-bar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:0}
+.hero-bar-grid>div{padding:22px 24px 22px 0;margin-right:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.hero-bar-grid>div:nth-child(3){border-right:0}
+.hero-bar small{font-size:13px;color:var(--muted)}.hero-bar strong{font-size:16px;font-weight:600}
+.hours-day{display:inline-block;min-width:64px;color:var(--muted)}
+.care-areas{padding-block:8px 72px}
+.care-areas-lead{color:var(--muted);margin:-8px 0 32px}
+.care-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.care-grid>div{border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:26px}
+.care-grid span{font-size:13px;color:var(--blue);font-weight:600}
+.care-grid h3{font-size:20px;margin:6px 0 12px}
+.care-grid p{color:var(--muted);font-size:15px;margin:0}
+@media(max-width:900px){.hero-bar-grid{grid-template-columns:1fr 1fr}.hero-bar-grid>div{border-right:0}.care-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.hero-bar-grid{grid-template-columns:1fr}.hero-bar-grid>div{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;margin:0;border-bottom:1px solid var(--line)}.hero-bar strong{font-size:14px;text-align:right}.hero-bar-grid>a{padding:12px 0}.care-grid{grid-template-columns:1fr}.care-areas{padding-block:0 44px}}
 .location-section{padding-block:72px 24px}
 .location-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
 .location-map{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--wash);min-height:360px}
@@ -63,7 +79,7 @@ footer.site-footer{background:#f5f3ee}
 .map-guard{position:absolute;inset:0 0 34px 0;z-index:5;border:0;background:transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;font:500 13px 'Noto Sans KR',sans-serif;color:transparent}
 .map-guard:hover,.map-guard:focus-visible{color:#fff}
 .map-guard:hover::before,.map-guard:focus-visible::before{content:'';position:absolute;inset:0;background:#15171a26}
-.map-guard{text-shadow:0 1px 3px #0008}
+.map-guard:hover,.map-guard:focus-visible{text-shadow:0 1px 3px #0008}
 .location-map.is-active .map-guard{display:none}
 .location-map .root_daum_roughmap .wrap_map{height:360px!important}
 .location-map .root_daum_roughmap .cont{display:none}
