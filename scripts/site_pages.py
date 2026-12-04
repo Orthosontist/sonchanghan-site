@@ -62,7 +62,7 @@ def page(path, title, description, content, data):
     data = {'@context':'https://schema.org','@graph':[data,person()]}
     encoded = json.dumps(data,ensure_ascii=False).replace('</','<\\/')
     return f'''<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="naver-site-verification" content="8a4c2e35112128d95ba61bfb9086642aeb8e21cc">
 <title>{E(title)} | 손창한 교정과 전문의</title><meta name="description" content="{E(description)}"><meta name="author" content="손창한">
 <link rel="canonical" href="{BASE+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="{E(title)} | 손창한"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{BASE+path}">
 <script type="application/ld+json">{encoded}</script>
