@@ -78,7 +78,7 @@ def tile(row, case_titles):
     return f'<a class="record-card {"case-record" if is_case else "journal-record"}" href="/{E(row["path"])}"><div class="record-copy"><p class="record-meta">{E(label)} <time datetime="{E(row["date"])}">{E(row["date"][:10])}</time></p><h2>{E(title)}</h2>{duration_markup(row)}<p>{E(row["summary"])}</p><span class="read-link">{"증례" if is_case else "일기"} 읽기 →</span></div></a>'
 
 
-SHOW_CASE_PHOTOS = False
+SHOW_CASE_PHOTOS = True
 
 
 def consultation_list(rows):
@@ -108,14 +108,15 @@ def case_gallery(rows, case_titles):
         label, short = case_titles.get(row['id'], ('치료 증례', row['title']))
         img = f'/images/case-grid/{row["id"]}.webp'
         # Case photos stay hidden until high-quality originals are supplied (set SHOW_CASE_PHOTOS = True).
-        pic = f'<img src="{img}" alt="{E(short)} 치료 전 구강 사진" loading="lazy" decoding="async">' if SHOW_CASE_PHOTOS and (root/img.lstrip('/')).exists() else f'<span class="gal-ph-label">{E(label)}</span>'
+        has_img = SHOW_CASE_PHOTOS and (root/img.lstrip('/')).exists()
+        pic = f'<img src="{img}" alt="{E(short)} 치료 전 구강 사진" loading="lazy" decoding="async">' if has_img else f'<span class="gal-ph-label">{E(label)}</span>'
         months = row.get('duration_months')
         dur = ''
         if months:
             y, m = divmod(int(months), 12)
             dur = ('약 ' if row.get('duration_approximate') else '') + (f'{y}년 ' if y else '') + (f'{m}개월' if m else '')
-        meta = ' · '.join(x for x in [label if SHOW_CASE_PHOTOS else '', ('치료 기간 ' + dur.strip()) if dur.strip() else ''] if x)
-        items += f'<a class="gal-item" data-g="{group(label)}" href="/{E(row["path"])}"><div class="gal-img">{pic}</div><h2>{E(short)}</h2><p>{E(meta)}</p></a>'
+        meta = ' · '.join(x for x in [label if has_img else '', ('치료 기간 ' + dur.strip()) if dur.strip() else ''] if x)
+        items += f'<a class="gal-item" data-g="{group(label)}" href="/{E(row["path"])}"><div class="gal-img{' has-img' if has_img else ''}">{pic}</div><h2>{E(short)}</h2><p>{E(meta)}</p></a>'
     script = '<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||(" "+i.dataset.g+" ").indexOf(" "+g+" ")>=0;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
     return f'''<section class="gal-head"><div class="content-width"><h1>치료 증례</h1><p>치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p><div class="gal-chips" role="group" aria-label="증례 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">전체 증례 <span class="gal-count">{len(rows)}</span></p><div class="gal-grid">{items}</div></section>{script}'''
 

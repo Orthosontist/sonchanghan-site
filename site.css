@@ -240,3 +240,7 @@ footer.site-footer{background:var(--grad)!important}
 .m-cta a.m-cta-kakao{background:var(--blue);color:#fff}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
+
+/* Case thumbnails with photos */
+.gal-img.has-img{display:block;padding:0}
+.gal-img.has-img img{margin:0;width:100%;height:100%;object-fit:cover}
