@@ -254,3 +254,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @keyframes galSwap{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
 .gal-item:hover .gal-img img.gal-alt{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.gal-img .gal-alt{animation:none;opacity:0}}
+
+/* Mobile hero: crop the portrait to face and upper body */
+@media(max-width:620px){
+.hero-portrait{display:block;position:relative;height:420px;width:100%;overflow:hidden;
+-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;
+mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 72%,transparent 100%);mask-composite:intersect}
+.hero-portrait img{position:absolute;left:50%;top:-14%;transform:translateX(-50%);height:210%!important;width:auto!important;max-width:none;object-fit:contain!important;mix-blend-mode:multiply;-webkit-mask-image:none;mask-image:none}
+}
