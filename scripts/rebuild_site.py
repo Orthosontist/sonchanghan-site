@@ -297,7 +297,8 @@ def main(include_homepage=True):
         if not path.exists():continue
         text=path.read_text()
         if row['category']=='exclude':
-            if 'name="robots"' not in text:path.write_text(text.replace('</head>','<meta name="robots" content="noindex,follow"></head>'))
+            # Personal (non-orthodontic) posts are not published on the clinic site.
+            path.unlink(); continue
         elif row['id'] in CASE_COPY:
             path.write_text(render(row,''))
         elif row['path'].startswith('journal/'):
@@ -306,6 +307,7 @@ def main(include_homepage=True):
         else:path.write_text(enhance_legacy(row,re.sub(r'<meta name="robots" content="noindex,follow">','',text)))
         if row['category']=='consultation':
             path.write_text(normalize_consultation_source(path.read_text(), row))
+    normalized=[row for row in normalized if row['category']!='exclude']
     normalized.sort(key=lambda row:row['date'],reverse=True); manifest.write_text(json.dumps(normalized,ensure_ascii=False,indent=2)+'\n')
     consultations=[row for row in normalized if row['category']=='consultation']; cases=[row for row in normalized if row['category']=='case']
     public=[row for row in normalized if row['category']!='exclude']

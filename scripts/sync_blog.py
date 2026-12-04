@@ -8,13 +8,16 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 import urllib.request, xml.etree.ElementTree as ET, re, html, json
 from bs4 import BeautifulSoup
+from rebuild_site import category
 ROOT=Path(__file__).resolve().parents[1]
 CURATED=json.loads((ROOT/'scripts/consultation_copy.json').read_text())
 CURATED_CASES=json.loads((ROOT/'scripts/case_copy.json').read_text())
 BASE='https://drsonchanghan.com'
 LEGACY={'224317625460':'diary-10-fixed-retainer','224303524267':'diary-9-senior-orthodontics','224298737298':'impacted-molar','224298037342':'diary-8-military-checkup','224291408505':'diary-7-retainer-protocol','224289274170':'diary-6-communication','224279052575':'diary-5-canine-substitution','224266423268':'diary-4-tmj-orthodontics','224254639310':'diary-3-orthognathic-surgery','224244031894':'diary-2-insurance-ortho','224238023886':'diary-1-implant-vs-ortho'}
 # Previously held back article, duplicate biography, and empty introductory post.
-SKIP={'224289955263','224234139904','224234099477'}
+SKIP={'224289955263','224234139904','224234099477',
+      # Personal posts removed from the clinic site (2026-12-04).
+      '224433071764','224416208356','224373757419','224354464965','224285092639','224284304710','224236743246'}
 E=lambda x:html.escape(str(x),quote=True)
 TODAY=date.today().isoformat()
 
@@ -63,7 +66,9 @@ def import_item(item):
     if not m:return None
     id=m.group(1)
     if id in SKIP:return None
-    title=CURATED.get(id,{}).get('title',title_clean(item.findtext('title') or '기록'));date=parsedate_to_datetime(item.findtext('pubDate')).isoformat();source='https://blog.naver.com/ckdtgks/'+id
+    title=CURATED.get(id,{}).get('title',title_clean(item.findtext('title') or '기록'));
+    if category({'id':id,'title':title})=='exclude':return None  # personal / non-orthodontic posts stay on the blog only
+    date=parsedate_to_datetime(item.findtext('pubDate')).isoformat();source='https://blog.naver.com/ckdtgks/'+id
     path='cases/'+LEGACY[id]+'.html' if id in LEGACY else 'journal/'+id+'.html'
     row={'id':id,'title':title,'date':date,'source':source,'path':path}
     if id in LEGACY or ((id in CURATED or id in CURATED_CASES or (ROOT/'content/articles'/f'{id}.json').exists()) and (ROOT/path).exists()):return row
