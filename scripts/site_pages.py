@@ -110,6 +110,10 @@ def case_gallery(rows, case_titles):
         # Case photos stay hidden until high-quality originals are supplied (set SHOW_CASE_PHOTOS = True).
         has_img = SHOW_CASE_PHOTOS and (root/img.lstrip('/')).exists()
         pic = f'<img src="{img}" alt="{E(short)} 치료 전 사진" loading="lazy" decoding="async">' if has_img else f'<span class="gal-ph-label">{E(label)}</span>'
+        face = f'/images/case-grid/{row["id"]}-face.webp'
+        if has_img and (root/face.lstrip('/')).exists():
+            # Surgical cases: intraoral and facial photos cross-fade in the same card.
+            pic += f'<img class="gal-alt" src="{face}" alt="{E(short)} 치료 전 얼굴 사진" loading="lazy" decoding="async">'
         months = row.get('duration_months')
         dur = ''
         if months:

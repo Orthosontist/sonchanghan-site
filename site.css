@@ -247,3 +247,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 
 /* Case thumbnails: wide 16:9 so molars stay in frame */
 .gal-img{aspect-ratio:16/9}
+
+/* Surgical cases: intraoral <-> face cross-fade */
+.gal-img.has-img{position:relative}
+.gal-img .gal-alt{position:absolute;inset:0;opacity:0;animation:galSwap 7s ease-in-out infinite}
+@keyframes galSwap{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+.gal-item:hover .gal-img img.gal-alt{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.gal-img .gal-alt{animation:none;opacity:0}}
