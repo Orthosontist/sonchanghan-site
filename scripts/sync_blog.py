@@ -60,7 +60,7 @@ def sanitize(raw):
     for p in main.find_all('p'):
         if not p.get_text(strip=True).replace('\u200b','') and not p.find('img'):p.decompose()
     return main.decode_contents(),re.sub(r'\s+',' ',main.get_text(' ',strip=True)).replace('\u200b','')
-def title_clean(t):return re.sub(r'\s*\|\s*상담일기\s*#\d+\s*$','',t).strip()
+def title_clean(t):return re.sub(r'\s*\|\s*상담일기\s*#\d+\s*(\([^)]*\))?\s*$','',t).strip()
 def import_item(item):
     source=item.findtext('link') or '';m=re.search(r'/ckdtgks/(\d+)',source)
     if not m:return None
