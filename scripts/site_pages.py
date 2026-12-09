@@ -102,6 +102,7 @@ def case_gallery(rows, case_titles):
             groups.append('full')
         if '매복' in label: groups.append('impacted')
         return ' '.join(groups)
+    ALSO_FULL = {'224342451500'}  # growth-stage case that is also a comprehensive (full) treatment
     chips = '<button type="button" data-g="all" class="on">전체</button>' + ''.join(f'<button type="button" data-g="{k}">{v}</button>' for k, v in CASE_GROUPS)
     items = ''
     for row in rows:
@@ -120,7 +121,7 @@ def case_gallery(rows, case_titles):
             y, m = divmod(int(months), 12)
             dur = ('약 ' if row.get('duration_approximate') else '') + (f'{y}년 ' if y else '') + (f'{m}개월' if m else '')
         meta = ' · '.join(x for x in [label if has_img else '', ('치료 기간 ' + dur.strip()) if dur.strip() else ''] if x)
-        items += f'<a class="gal-item" data-g="{group(label)}" href="/{E(row["path"])}"><div class="gal-img{' has-img' if has_img else ''}">{pic}</div><h2>{E(short)}</h2><p>{E(meta)}</p></a>'
+        items += f'<a class="gal-item" data-g="{group(label) + (' full' if row['id'] in ALSO_FULL else '')}" href="/{E(row["path"])}"><div class="gal-img{' has-img' if has_img else ''}">{pic}</div><h2>{E(short)}</h2><p>{E(meta)}</p></a>'
     script = '<script>(function(){var b=document.querySelectorAll(".gal-chips button"),it=document.querySelectorAll("[data-g]:not(button)"),n=document.querySelector(".gal-count");function f(g){var c=0;b.forEach(function(y){y.classList.toggle("on",y.dataset.g===g)});it.forEach(function(i){var s=g==="all"||(" "+i.dataset.g+" ").indexOf(" "+g+" ")>=0;i.hidden=!s;if(s)c++});if(n)n.textContent=c}b.forEach(function(x){x.addEventListener("click",function(){history.replaceState(null,"",x.dataset.g==="all"?location.pathname:"#"+x.dataset.g);f(x.dataset.g)})});function h(){var g=location.hash.slice(1);f([].some.call(b,function(y){return y.dataset.g===g})?g:"all")}addEventListener("hashchange",h);h()})();</script>'
     return f'''<section class="gal-head"><div class="content-width"><h1>치료 증례</h1><p>치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p><div class="gal-chips" role="group" aria-label="증례 분류">{chips}</div></div></section><section class="content-width gal-body"><p class="gal-total">전체 증례 <span class="gal-count">{len(rows)}</span></p><div class="gal-grid">{items}</div></section>{script}'''
 
