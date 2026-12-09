@@ -22,6 +22,14 @@ for row in json.loads((ROOT/'journal/posts.json').read_text()):
         elif node.name=='figure':blocks.append(picture(node))
         elif 'clinical-sequence-grid' in node.get('class',[]):
             blocks.append({'type':'sequence','images':[picture(f) for f in node.find_all('figure')]})
-        elif node.name!='aside':raise ValueError('Unhandled content: '+node.name)
+        elif node.name in ('ul','ol'):
+            # Bulleted/numbered lists become one paragraph per item.
+            for n,li in enumerate(node.find_all('li',recursive=False),1):
+                mark='· ' if node.name=='ul' else f'{n}. '
+                blocks.append({'type':'paragraph','text':mark+li.get_text(' ',strip=True)})
+        elif node.name=='aside':continue
+        elif node.get_text(strip=True):
+            # Unknown wrappers (blockquote, div, table…) keep their text instead of failing the whole sync.
+            blocks.append({'type':'paragraph','text':node.get_text(' ',strip=True)})
     data={'title':row['title'],'summary':row['summary'],'category':row['category'],'blocks':blocks}
     target.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
