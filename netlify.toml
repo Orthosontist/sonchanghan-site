@@ -16,3 +16,16 @@
   for = "/content/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Old paginated list pages (removed when lists became single pages)
+[[redirects]]
+  from = "/consultation/page/*"
+  to = "/consultation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cases/page/*"
+  to = "/cases/"
+  status = 301
+  force = true
