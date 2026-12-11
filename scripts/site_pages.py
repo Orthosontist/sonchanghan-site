@@ -33,7 +33,7 @@ CONSULT_GROUPS = [('kids', '어린이 교정'), ('before', '교정 시작 전'),
 CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정'), ('impacted', '매복치 견인')]
 SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
-    '/guide/': [('/guide/surgery/', '주걱턱·비대칭'), ('/guide/impacted/', '매복 영구치'), ('/guide/kids/', '아이 교정')],
+    '/guide/': [('/guide/#symptom', '증상별'), ('/guide/#method', '치료 방법별'), ('/guide/#people', '나이·상황별')],
     '/consultation/': [(f'/consultation/#{k}', v) for k, v in CONSULT_GROUPS],
     '/cases/': [(f'/cases/#{k}', v) for k, v in CASE_GROUPS],
     '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#care', '진료 분야')],
@@ -161,18 +161,18 @@ def archive(kind, rows, case_titles, page_number=1):
 
 
 CONCERNS = [
-    ('/guide/surgery/', '주걱턱이나 얼굴 비대칭이 고민이에요', '수술이 필요한지, 교정만으로 가능한지 판단하는 기준'),
-    ('/guide/impacted/', '영구치가 나오지 않아요', '더 기다려도 되는지, 당겨야 하는지 보는 기준'),
+    ('/guide/surgery/', '주걱턱이나 얼굴 비대칭이 고민이에요', '수술이 필요한지, 교정만으로 가능한지'),
+    ('/guide/protrusion/', '입이 튀어나와 보여요', '치아 때문인지, 뼈 때문인지'),
+    ('/guide/crowding/', '덧니가 있고 치아가 삐뚤어졌어요', '공간이 얼마나 부족한지'),
+    ('/guide/clear-aligner/', '투명교정으로 할 수 있을까요', '내 치아에 맞는지 보는 기준'),
     ('/guide/kids/', '아이 교정, 언제 시작해야 할까요', '첫 검진 시기와 일찍 봐야 하는 경우'),
-    ('/consultation/#before', '교정을 시작하기 전이에요', '발치 여부, 검사, 비용과 보험에 관한 질문'),
-    ('/consultation/#during', '교정 중인데 궁금한 게 있어요', '불편감, 고무줄, 치아 사이 틈에 관한 질문'),
-    ('/consultation/#after', '교정이 끝난 뒤가 걱정돼요', '유지장치 착용과 관리에 관한 질문'),
+    ('/guide/adult/', '40대 이후에도 교정할 수 있나요', '잇몸과 뼈부터 확인하는 이유'),
 ]
 
 
 def concerns():
     tiles = ''.join(f'<a class="concern-tile" href="{u}"><strong>{E(t)}</strong><span>{E(d)}</span><em>→</em></a>' for u, t, d in CONCERNS)
-    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">진료 가이드 →</a></div><div class="concern-grid">{tiles}</div></section>'
+    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">가이드 14개 전체 →</a></div><div class="concern-grid">{tiles}</div></section>'
 
 
 def home(consultations, cases, case_titles):
@@ -205,16 +205,24 @@ def doctor():
     return page('/doctor/','의사 소개','교정과 전문의 손창한의 진료 철학과 약력. 서울대학교치과병원 치과교정과 임상강사, 치의학박사.',content,{'@type':'ProfilePage','url':BASE+'/doctor/','name':'교정과 전문의 손창한 소개','mainEntity':{'@id':BASE+'/#author'}})
 
 
-RELATED_GUIDE = {'surgery': '/guide/surgery/', 'kids': '/guide/kids/'}
-GUIDE_NAMES = {'/guide/surgery/': '주걱턱·안면비대칭 진료 가이드', '/guide/impacted/': '나오지 않는 영구치 진료 가이드', '/guide/kids/': '아이 교정 시기 진료 가이드'}
+def _guide_maps():
+    import guide_pages
+    names = {f'/guide/{g["slug"]}/': g['menu'] + ' 가이드' for g in guide_pages.GUIDES}
+    by_post = {}
+    for key in ('start', 'consults'):
+        for g in guide_pages.GUIDES:
+            for i in g[key]:
+                by_post.setdefault(i, f'/guide/{g["slug"]}/')
+    by_post.update({i: f'/guide/{slug}/' for i, slug in guide_pages.PRIMARY.items()})
+    return names, by_post
 
 
 def related_block(row, consultations):
     groups = json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
     mine = set(groups.get(row['id'], '').split())
     picks = [r for r in consultations if r['id'] != row['id'] and mine & set(groups.get(r['id'], '').split())][:4]
-    guide = next((RELATED_GUIDE[g] for g in groups.get(row['id'], '').split() if g in RELATED_GUIDE), None)
-    if any(w in row['title'] for w in ('매복', '나왔어요', '안 나')): guide = '/guide/impacted/'
+    GUIDE_NAMES, by_post = _guide_maps()
+    guide = by_post.get(row['id'])
     if not picks and not guide: return ''
     items = ''.join(f'<li><a href="/{E(r["path"])}">{E(r["title"])}</a></li>' for r in picks)
     g = f'<p class="related-guide"><a href="{guide}">{E(GUIDE_NAMES[guide])} →</a></p>' if guide else ''
