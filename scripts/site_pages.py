@@ -8,7 +8,7 @@ _ROOT = _PathForRoot(__file__).resolve().parents[1]
 BASE = 'https://drsonchanghan.com'
 KAKAO_CHAT = 'https://pf.kakao.com/_dvxkeX/chat'
 E = lambda value: html.escape(str(value), quote=True)
-NAV = [('/', '홈'), ('/doctor/', '의사'), ('/consultation/', '상담 일기'), ('/cases/', '치료 증례'), ('/opening/', '개원 안내')]
+NAV = [('/', '홈'), ('/doctor/', '의사'), ('/guide/', '가이드'), ('/consultation/', '상담 일기'), ('/cases/', '치료 증례'), ('/opening/', '개원 안내')]
 
 # Clinic opening facts shared by the homepage section and /opening/.
 OPENING_MONTH = '2027년 3월'
@@ -33,6 +33,7 @@ CONSULT_GROUPS = [('kids', '어린이 교정'), ('before', '교정 시작 전'),
 CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정'), ('impacted', '매복치 견인')]
 SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
+    '/guide/': [('/guide/surgery/', '주걱턱·비대칭'), ('/guide/impacted/', '매복 영구치'), ('/guide/kids/', '아이 교정')],
     '/consultation/': [(f'/consultation/#{k}', v) for k, v in CONSULT_GROUPS],
     '/cases/': [(f'/cases/#{k}', v) for k, v in CASE_GROUPS],
     '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#care', '진료 분야')],
@@ -66,7 +67,7 @@ def page(path, title, description, content, data):
 <title>{E(title)} | 손창한 교정과 전문의</title><meta name="description" content="{E(description)}"><meta name="author" content="손창한">
 <link rel="canonical" href="{BASE+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="{E(title)} | 손창한"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{BASE+path}">
 <script type="application/ld+json">{encoded}</script>
-<link rel="stylesheet" href="/site.css"></head><body class="site-page">{navigation('/cases/' if path.startswith('/cases/') else '/consultation/' if path.startswith('/consultation/') else path)}<main id="main-content">{content}</main>{footer()}</body></html>
+<link rel="stylesheet" href="/site.css"></head><body class="site-page">{navigation('/cases/' if path.startswith('/cases/') else '/consultation/' if path.startswith('/consultation/') else '/guide/' if path.startswith('/guide/') else path)}<main id="main-content">{content}</main>{footer()}</body></html>
 '''
 
 
@@ -159,12 +160,27 @@ def archive(kind, rows, case_titles, page_number=1):
     return page(path,label,description,content,data)
 
 
+CONCERNS = [
+    ('/guide/surgery/', '주걱턱이나 얼굴 비대칭이 고민이에요', '수술이 필요한지, 교정만으로 가능한지 판단하는 기준'),
+    ('/guide/impacted/', '영구치가 나오지 않아요', '더 기다려도 되는지, 당겨야 하는지 보는 기준'),
+    ('/guide/kids/', '아이 교정, 언제 시작해야 할까요', '첫 검진 시기와 일찍 봐야 하는 경우'),
+    ('/consultation/#before', '교정을 시작하기 전이에요', '발치 여부, 검사, 비용과 보험에 관한 질문'),
+    ('/consultation/#during', '교정 중인데 궁금한 게 있어요', '불편감, 고무줄, 치아 사이 틈에 관한 질문'),
+    ('/consultation/#after', '교정이 끝난 뒤가 걱정돼요', '유지장치 착용과 관리에 관한 질문'),
+]
+
+
+def concerns():
+    tiles = ''.join(f'<a class="concern-tile" href="{u}"><strong>{E(t)}</strong><span>{E(d)}</span><em>→</em></a>' for u, t, d in CONCERNS)
+    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">진료 가이드 →</a></div><div class="concern-grid">{tiles}</div></section>'
+
+
 def home(consultations, cases, case_titles):
     content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''' 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br>광명사거리에서 이어갑니다.</h1><p class="hero-career">교정과 전문의 손창한 · '''+CAREER_LINE+'''</p><p class="lead">대학병원에서 하던 대로 진단에 충분한 시간을 들이고, <br>치료 계획은 설명을 들으신 뒤 함께 정합니다. <br>상담부터 유지관리까지 직접 진료합니다.</p><p class="hero-location">'''+OPENING_ADDRESS+'''</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의사 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구 도보 1분</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
     from case_duration import markup as _dur
     cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
     rows = ''.join(f'<li><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><time datetime="{E(r["date"])}">{E(r["date"][:10].replace("-", "."))}</time></a></li>' for r in consultations[:4])
-    content += f'''<section class="big-statement"><div class="content-width"><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의사 소개 →</a></div></section>
+    content += concerns() + f'''<section class="big-statement"><div class="content-width"><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의사 소개 →</a></div></section>
 <section class="content-width big-section location-section" id="location">{location_block()}</section>
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol></section>
 <section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="big-case-grid">{cards}</div></section>'''
@@ -189,7 +205,29 @@ def doctor():
     return page('/doctor/','의사 소개','교정과 전문의 손창한의 진료 철학과 약력. 서울대학교치과병원 치과교정과 임상강사, 치의학박사.',content,{'@type':'ProfilePage','url':BASE+'/doctor/','name':'교정과 전문의 손창한 소개','mainEntity':{'@id':BASE+'/#author'}})
 
 
-def decorate_article(text, active):
+RELATED_GUIDE = {'surgery': '/guide/surgery/', 'kids': '/guide/kids/'}
+GUIDE_NAMES = {'/guide/surgery/': '주걱턱·안면비대칭 진료 가이드', '/guide/impacted/': '나오지 않는 영구치 진료 가이드', '/guide/kids/': '아이 교정 시기 진료 가이드'}
+
+
+def related_block(row, consultations):
+    groups = json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
+    mine = set(groups.get(row['id'], '').split())
+    picks = [r for r in consultations if r['id'] != row['id'] and mine & set(groups.get(r['id'], '').split())][:4]
+    guide = next((RELATED_GUIDE[g] for g in groups.get(row['id'], '').split() if g in RELATED_GUIDE), None)
+    if any(w in row['title'] for w in ('매복', '나왔어요', '안 나')): guide = '/guide/impacted/'
+    if not picks and not guide: return ''
+    items = ''.join(f'<li><a href="/{E(r["path"])}">{E(r["title"])}</a></li>' for r in picks)
+    g = f'<p class="related-guide"><a href="{guide}">{E(GUIDE_NAMES[guide])} →</a></p>' if guide else ''
+    return f'<aside class="related-posts" data-related><h2>함께 읽으면 좋은 글</h2>{g}<ul>{items}</ul></aside>'
+
+
+def faq_ld(row):
+    if not row['title'].rstrip().endswith('?'): return ''
+    data = {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':row['title'],'acceptedAnswer':{'@type':'Answer','text':row['summary']}}]}
+    return '<script type="application/ld+json" data-faq>'+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'</script>'
+
+
+def decorate_article(text, active, row=None, consultations=None):
     # Safe shell-only changes: keep all original clinical prose and images intact.
     text = text.replace(BASE+'/#about',BASE+'/doctor/').replace('href="/#about"','href="/doctor/"').replace('href="../index.html#about"','href="/doctor/"')
     if '/site.css' not in text: text = text.replace('</head>','<link rel="stylesheet" href="/site.css"></head>')
@@ -201,6 +239,16 @@ def decorate_article(text, active):
     text = re.sub(r'<div[^>]*class="fab"[^>]*>.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<script>\(function\(\)\{var n=document\.querySelectorAll\("\.site-nav a"\).*?</script>', '', text, flags=re.S)
     text = re.sub(r'<body[^>]*>', '<body class="article-page">'+navigation(active), text, count=1)
+    text = re.sub(r'<aside[^>]*class="related-posts"[^>]*>.*?</aside>', '', text, flags=re.S)
+    text = re.sub(r'<script[^>]*\bdata-faq\b[^>]*>.*?</script>', '', text, flags=re.S)
+    if row is not None and row.get('category') == 'consultation':
+        text = text.replace('</head>', faq_ld(row)+'</head>', 1)
+        block = related_block(row, consultations or [])
+        if block and '</article>' in text: text = text.replace('</article>', block+'</article>', 1)
+        elif block:
+            from bs4 import BeautifulSoup as _BS
+            doc = _BS(text, 'html.parser'); wrap = doc.select_one('.wrap')
+            if wrap: wrap.append(_BS(block, 'html.parser')); text = str(doc)
     if 'id="main-content"' not in text:
         text = text.replace('<main>','<main id="main-content">',1) if '<main>' in text else text.replace('<div class="wrap">','<div class="wrap" id="main-content" role="main">',1)
     return text
@@ -220,4 +268,6 @@ def build(root, consultations, cases, case_titles, *, include_homepage=True):
             destination.write_text(archive(kind,rows,case_titles,number))
     for row in consultations+cases:
         path = root/row['path']
-        if path.exists(): path.write_text(decorate_article(path.read_text(), '/cases/' if row['category']=='case' else '/consultation/'))
+        if path.exists(): path.write_text(decorate_article(path.read_text(), '/cases/' if row['category']=='case' else '/consultation/', row, consultations))
+    import guide_pages
+    guide_pages.build(root, consultations+cases, case_titles, page, E, BASE)
