@@ -6,6 +6,88 @@ individual examination for the final decision.
 """
 import json
 
+FAQ = {
+ 'surgery': [
+  ('양악수술을 하면 교정 기간이 줄어드나요?', '수술 전 교정, 수술, 수술 후 교정을 모두 합치면 보통 1년 반에서 2년 안팎이 걸립니다. 수술 전 교정을 짧게 하고 수술을 먼저 하는 방법도 있지만, 적합한 경우가 따로 있어 진단 후 정합니다.'),
+  ('교정만으로 주걱턱이 들어가 보일 수 있나요?', '치아가 원인이거나 골격 차이가 크지 않다면 교정만으로 물림과 옆모습이 개선될 수 있습니다. 골격 차이가 크면 앞니 각도를 무리하게 바꿔야 해서 한계가 있습니다.'),
+  ('수술은 몇 살부터 할 수 있나요?', '턱 성장이 끝난 뒤에 계획하는 것이 일반적입니다. 성장 종료 시기는 사람마다 달라 손목 X-ray나 측모 X-ray 변화를 함께 보고 판단합니다.')],
+ 'protrusion': [
+  ('돌출입은 꼭 발치해야 하나요?', '앞니를 뒤로 넣어야 하는 양이 많으면 발치가 필요한 경우가 많지만, 필요한 양이 적으면 비발치로 가능한 경우도 있습니다. 측모 X-ray와 모형 분석으로 이동량을 계산해 정합니다.'),
+  ('교정하면 입이 얼마나 들어가나요?', '앞니가 뒤로 움직인 양에 따라 입술도 들어가지만, 입술 두께와 근육 긴장에 따라 반응하는 정도가 사람마다 다릅니다. 진단 때 예상 범위를 설명드립니다.'),
+  ('잇몸이 많이 보이는 것도 같이 좋아지나요?', '원인이 앞니가 내려온 것이라면 교정으로 개선될 수 있고, 위턱이 길게 자란 것이 원인이라면 교정만으로는 한계가 있습니다.')],
+ 'bite': [
+  ('개방교합은 재발이 잘 되나요?', '개방교합은 혀 습관이나 골격적 요인 때문에 치료 후 다시 벌어지려는 경향이 있습니다. 그래서 습관 조절과 유지장치 계획을 함께 세우고, 치료 후에도 정기적으로 확인합니다.'),
+  ('깊게 물리는 것도 치료가 필요한가요?', '아래 앞니가 입천장 잇몸을 누르거나, 앞니가 심하게 마모되거나, 턱 움직임에 불편이 있다면 치료를 권합니다. 불편이 없는 가벼운 과개교합은 경과를 지켜볼 수 있습니다.'),
+  ('혀 내미는 습관은 어떻게 고치나요?', '혀의 위치와 삼키는 방법을 연습하는 근기능 훈련을 함께 안내하고, 필요하면 습관을 막는 장치를 사용합니다.')],
+ 'crowding': [
+  ('덧니만 넣으면 되는데 전체교정을 해야 하나요?', '덧니가 들어갈 공간을 어디서 만드느냐에 따라 다릅니다. 앞니 주변에서 공간을 만들 수 있고 물림에 문제가 없다면 범위를 줄일 수 있지만, 어금니까지 움직여야 한다면 전체교정이 필요합니다.'),
+  ('치간삭제를 하면 치아가 약해지나요?', '법랑질 두께 안에서 정해진 양만 다듬으면 충치나 시림이 늘지 않는 것으로 알려져 있습니다. 다듬는 양과 부위는 치아 형태와 충치 위험을 보고 정합니다.'),
+  ('아이 덧니는 언제 치료하나요?', '공간 부족이 심하면 턱이 자라는 시기에 확장장치 등으로 공간을 미리 확보하기도 하고, 가벼우면 영구치가 다 나온 뒤 치료합니다.')],
+ 'impacted': [
+  ('매복된 치아는 다 빼야 하나요?', '송곳니나 앞니처럼 중요한 치아는 가능하면 교정으로 당겨 제자리에 두는 것을 먼저 고려합니다. 위치가 너무 깊거나 방향이 나빠 견인이 어려운 경우에는 발치 후 다른 방법을 계획합니다.'),
+  ('견인 치료는 얼마나 걸리나요?', '치아의 깊이와 방향에 따라 다르지만, 당기는 기간만 수개월에서 1년 이상 걸리기도 합니다. 전체 교정 기간에 포함해 계획합니다.'),
+  ('CT를 꼭 찍어야 하나요?', '일반 X-ray로 위치가 충분히 파악되면 CT 없이 진행하기도 합니다. 옆 치아 뿌리와의 관계나 정확한 깊이가 중요할 때 필요한 범위에서 촬영합니다.')],
+ 'tmj': [
+  ('교정하면 턱관절이 좋아지나요?', '교정이 턱관절 질환을 치료한다고 단정할 수는 없습니다. 교정은 턱관절 상태를 고려하면서 물림과 치열을 개선하는 치료입니다.'),
+  ('교정하다가 턱관절이 나빠질 수도 있나요?', '교정 중 일시적으로 턱이 뻐근할 수 있습니다. 통증이 계속되거나 입 벌리기가 불편해지면 장치와 고무줄 사용을 조절하고 다시 평가합니다.'),
+  ('턱에서 딱 소리가 나는데 괜찮을까요?', '통증 없이 소리만 나는 경우는 흔해 교정을 진행하며 경과를 볼 수 있습니다. 소리와 함께 통증이나 입 벌리기 제한이 있다면 먼저 평가합니다.')],
+ 'clear-aligner': [
+  ('투명교정이 브라켓보다 빠른가요?', '치아 이동 속도 자체가 크게 다르지는 않습니다. 기간은 장치 종류보다 이동량과 착용 협조도에 더 크게 좌우됩니다.'),
+  ('투명교정 중에 음식은 어떻게 먹나요?', '식사할 때는 장치를 빼고, 양치 후 다시 끼웁니다. 장치를 낀 채로 물 이외의 음료를 자주 마시면 충치나 착색 위험이 커집니다.'),
+  ('아이도 투명교정을 할 수 있나요?', '어린이용 투명교정 장치가 있어 가능한 경우가 있지만, 착용 시간을 보호자가 함께 관리해야 하고 치아가 빠지고 나는 시기에는 장치를 자주 바꿔야 할 수 있습니다.')],
+ 'extraction': [
+  ('병원마다 발치 의견이 다른 이유는 무엇인가요?', '발치와 비발치가 모두 가능한 경계에 있는 경우가 있기 때문입니다. 이때는 옆모습 목표, 치아 이동량, 치료 기간 중 무엇을 우선하는지에 따라 의견이 달라질 수 있습니다.'),
+  ('발치하면 얼굴이 꺼져 보이나요?', '발치 공간으로 앞니가 들어가면 입술도 함께 들어갑니다. 원래 입이 나와 있던 경우에는 개선으로 느끼지만, 입술이 이미 얇다면 과하게 들어가지 않도록 계획합니다.'),
+  ('발치하면 교정 기간이 길어지나요?', '발치 공간을 닫는 시간이 필요해 비발치보다 길어지는 경우가 많습니다. 다만 공간 부족이 큰데 비발치로 무리하게 진행하면 오히려 오래 걸리기도 합니다.')],
+ 'partial': [
+  ('부분교정은 얼마나 걸리나요?', '움직이는 양에 따라 다르지만 보통 수개월에서 1년 이내입니다. 이동량이 많아지면 전체교정과 기간 차이가 줄어듭니다.'),
+  ('부분교정 후 다시 틀어지지 않나요?', '부분교정도 치아가 원래 자리로 돌아가려는 경향이 있어 유지장치가 필요합니다. 앞니 안쪽 고정식 유지장치를 주로 사용합니다.'),
+  ('라미네이트와 부분교정 중 무엇이 나은가요?', '치아를 깎지 않고 배열을 바꿀 수 있다면 교정을 먼저 고려합니다. 치아 모양이나 색이 문제라면 교정 후 보철을 함께 상의할 수 있습니다.')],
+ 'pre-implant': [
+  ('교정 중에 임플란트를 심어도 되나요?', '임플란트는 교정으로 움직이지 않기 때문에, 보통 교정으로 자리를 바르게 만든 뒤 심습니다. 경우에 따라 임플란트를 고정원으로 먼저 쓰는 계획을 세우기도 합니다.'),
+  ('빠진 자리를 교정으로 닫으면 임플란트를 안 해도 되나요?', '주변 치아와 물림 상태가 허락하면 교정으로 공간을 닫아 보철을 피할 수 있습니다. 다만 이동 거리가 길거나 뼈가 부족하면 어렵습니다.'),
+  ('나이가 많아도 임플란트 전 교정을 할 수 있나요?', '나이보다 잇몸과 뼈 상태가 중요합니다. 필요한 치아만 움직이는 부분교정으로 진행하는 경우가 많습니다.')],
+ 'kids': [
+  ('첫 검진에서 바로 교정을 시작하나요?', '대부분은 바로 시작하지 않고 성장을 지켜봅니다. 반대교합처럼 일찍 시작하는 것이 유리한 경우에만 치료를 권합니다.'),
+  ('1차 교정을 하면 2차 교정은 안 해도 되나요?', '1차 교정은 턱 성장이나 습관 문제를 먼저 해결하는 치료라, 영구치가 다 나온 뒤 배열을 위한 2차 교정이 필요할 수 있습니다. 필요 여부는 1차 치료 후 다시 평가합니다.'),
+  ('유치가 빠지지 않고 영구치가 뒤에서 나와요.', '아래 앞니에서 흔히 보이며, 유치가 빠지면 영구치가 혀의 힘으로 앞으로 이동하는 경우가 많습니다. 유치가 오래 흔들리지 않으면 검진을 받아 보세요.')],
+ 'adult': [
+  ('40대 이후 교정은 더 오래 걸리나요?', '치아 이동 속도가 다소 느릴 수 있고, 잇몸 상태에 따라 힘을 약하게 써야 해서 기간이 길어질 수 있습니다.'),
+  ('잇몸이 약한데 교정해도 되나요?', '잇몸 염증이 조절된 상태라면 교정이 가능한 경우가 많습니다. 교정 전 잇몸 치료와 치료 중 정기적인 잇몸 관리가 함께 필요합니다.'),
+  ('교정하면 치아 사이에 검은 틈이 생기나요?', '잇몸과 뼈 높이가 낮아진 성인에서 배열이 정리되며 틈이 드러날 수 있습니다. 치아 사이를 조금 다듬어 틈을 줄이는 방법 등을 함께 계획합니다.')],
+ 'retreatment': [
+  ('예전 교정 병원이 아닌 곳에서 재교정해도 되나요?', '가능합니다. 이전 치료 기록이나 사진이 있으면 원래 상태와 비교하는 데 도움이 되고, 없어도 현재 검사로 계획을 세울 수 있습니다.'),
+  ('재교정은 처음보다 짧게 걸리나요?', '틀어진 범위가 작으면 처음보다 짧게 끝나는 경우가 많습니다. 물림까지 바뀌었다면 처음 교정과 비슷한 기간이 걸릴 수 있습니다.'),
+  ('사랑니 때문에 다시 틀어진 건가요?', '사랑니만으로 앞니가 틀어진다고 보기는 어렵다는 연구가 많습니다. 유지장치 착용과 나이에 따른 변화가 더 큰 영향을 줍니다.')],
+ 'retention': [
+  ('가철식 유지장치를 며칠 안 끼었더니 안 들어가요.', '억지로 끼우지 말고 내원해 확인하는 것이 좋습니다. 치아가 조금 움직였다면 장치를 조정하거나 새로 만들 수 있습니다.'),
+  ('고정식 유지장치가 있으면 치석이 잘 생기나요?', '와이어 주변에 치석이 쌓이기 쉬워 치실이나 치간칫솔로 관리하고, 정기 검진 때 스케일링을 함께 받는 것이 좋습니다.'),
+  ('유지장치는 언제까지 써야 하나요?', '치아는 평생 조금씩 움직이므로 오래 쓰는 것을 권합니다. 착용 시간은 치료 후 기간과 재발 위험에 따라 점차 줄입니다.')],
+}
+BRING = {
+ 'surgery': ['다른 병원에서 받은 진단 자료나 CT가 있다면 함께'],
+ 'retreatment': ['이전 교정 기록, 사진, 사용하던 유지장치'],
+ 'pre-implant': ['임플란트·보철 담당 치과의 소견이나 계획'],
+ 'tmj': ['턱관절 치료를 받은 적이 있다면 그 기록'],
+ 'adult': ['잇몸 치료나 보철 치료를 받은 기록'],
+ 'kids': ['영유아 구강검진 결과가 있다면 함께', '보호자 동반'],
+}
+TABLES = {
+ 'impacted': ('기다려도 되는 경우와 검사가 필요한 경우', [
+   ('반대쪽 같은 치아가 나온 지 얼마 안 됐어요', '조금 더 지켜봐도 됩니다'),
+   ('반대쪽이 나온 지 6개월 이상 지났어요', '검사를 받아 보세요'),
+   ('유치가 흔들리지 않고 오래 남아 있어요', '검사를 받아 보세요'),
+   ('잇몸이 불룩하거나 치아가 엉뚱한 곳에서 보여요', '검사를 받아 보세요')]),
+ 'kids': ('기다려도 되는 경우와 일찍 보는 것이 좋은 경우', [
+   ('앞니 사이가 조금 벌어져 있어요', '대부분 지켜봐도 됩니다'),
+   ('아래 앞니가 조금 겹쳐 나요', '대부분 지켜봐도 됩니다'),
+   ('앞니가 거꾸로 물려요', '일찍 진단을 받아 보세요'),
+   ('어금니가 한쪽으로 엇갈려 물려요', '일찍 진단을 받아 보세요'),
+   ('손가락을 빨거나 입으로 숨을 쉬어요', '습관과 원인을 함께 확인해 보세요')]),
+}
+
+REVIEWED = '2026년 12월'
+
 CATEGORIES = [('symptom', '증상별'), ('method', '치료 방법별'), ('people', '나이·상황별')]
 
 GUIDES = [
@@ -227,17 +309,24 @@ def build(root, rows, case_titles, page, E, BASE):
         path = f'/guide/{g["slug"]}/'
         crit = ''.join(f'<div><span>{n:02}</span><h3>{E(h)}</h3><p>{E(t)}</p></div>' for n, (h, t) in enumerate(g['criteria'], 1))
         cases_section = (f'<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">증례 전체 →</a></div>{case_cards(g["cases"])}<p class="case-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>') if g['cases'] else ''
+        qa = FAQ.get(g['slug'], [])
+        faq = ('<section class="content-width big-section guide-faq"><div class="big-bar"><h2 class="big-heading">자주 묻는 질문</h2></div>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(t)}</p></details>' for q, t in qa) + '</section>') if qa else ''
+        tb = TABLES.get(g['slug'])
+        table = (f'<section class="content-width big-section guide-table"><h2 class="big-heading">{E(tb[0])}</h2><table><thead><tr><th>이런 경우</th><th>권하는 것</th></tr></thead><tbody>' + ''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td></tr>' for a, b in tb[1]) + '</tbody></table></section>') if tb else ''
+        items = ['복용 중인 약과 전신질환', '다른 치과에서 찍은 X-ray나 진단 자료가 있다면 함께'] + BRING.get(g['slug'], [])
+        bring = '<div class="guide-bring"><h3>상담 때 알려주시거나 가져오시면 좋은 것</h3><ul>' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul></div>'
         others = ''.join(f'<a href="/guide/{o["slug"]}/">{E(o["menu"])} →</a>' for o in GUIDES if o is not g and o['cat'] == g['cat'])
-        content = f'''<section class="gal-head"><div class="content-width"><p class="guide-crumb"><a href="/">홈</a> / <a href="/guide/">진료 가이드</a></p><h1>{E(g["title"])}</h1><p>{E(g["lead"])}</p><p class="guide-byline">글 · <a href="/doctor/">교정과 전문의 손창한</a></p></div></section>
-<section class="principles doc-page guide-criteria"><div class="content-width"><h2 class="big-heading">먼저 확인할 것</h2><div class="principle-grid guide-grid">{crit}</div><p class="case-note">{E(g["next_note"])}</p></div></section>
+        content = f'''<section class="gal-head"><div class="content-width"><p class="guide-crumb"><a href="/">홈</a> / <a href="/guide/">진료 가이드</a></p><h1>{E(g["title"])}</h1><p>{E(g["lead"])}</p><p class="guide-byline">작성·검토 <a href="/doctor/">교정과 전문의 손창한</a> · 최종 확인 {REVIEWED} · <a href="/medical-info/">의료정보 이용 안내</a></p></div></section>
+<section class="principles doc-page guide-criteria"><div class="content-width"><h2 class="big-heading">먼저 확인할 것</h2><div class="principle-grid guide-grid">{crit}</div><p class="case-note">{E(g["next_note"])}</p></div></section>{table}
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">처음 읽는다면</h2></div>{consult_links(g["start"])}</section>
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">함께 읽으면 좋은 글</h2><a class="big-more" href="/consultation/">상담 일기 전체 →</a></div>{consult_links(g["consults"])}</section>
 {cases_section}
-<section class="content-width big-section big-section-last guide-next"><h2 class="big-heading">내 경우는 어떨까요?</h2><p>이 글은 판단 기준을 설명한 것이고, 실제 치료 여부와 방법은 검사 결과를 보고 정합니다. 개원 후에는 첫 방문에서 기본 검사와 상담을 하고, 필요하면 정밀 검사 뒤 다음 내원 때 진단 결과를 설명드립니다.</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="https://pf.kakao.com/_dvxkeX/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div><p class="guide-others">다른 가이드 · {others}</p></section>'''
-        data = {'@type': 'MedicalWebPage', 'url': BASE + path, 'name': g['title'], 'description': g['description'], 'inLanguage': 'ko-KR', 'author': {'@id': BASE + '/#author'}, 'reviewedBy': {'@id': BASE + '/#author'},
+{faq}<section class="content-width big-section big-section-last guide-next"><h2 class="big-heading">내 경우는 어떨까요?</h2><p>이 글은 판단 기준을 설명한 것이고, 실제 치료 여부와 방법은 검사 결과를 보고 정합니다. 개원 후에는 첫 방문에서 기본 검사와 상담을 하고, 필요하면 정밀 검사 뒤 다음 내원 때 진단 결과를 설명드립니다. <a href="/opening/#first-visit">첫 방문 안내 →</a></p>{bring}<div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="https://pf.kakao.com/_dvxkeX/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div><p class="guide-others">다른 가이드 · {others}</p></section>'''
+        data = {'@type': 'MedicalWebPage', 'lastReviewed': '2026-12-15', 'dateModified': '2026-12-15', 'url': BASE + path, 'name': g['title'], 'description': g['description'], 'inLanguage': 'ko-KR', 'author': {'@id': BASE + '/#author'}, 'reviewedBy': {'@id': BASE + '/#author'},
                 'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '홈', 'item': BASE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': '진료 가이드', 'item': BASE + '/guide/'}, {'@type': 'ListItem', 'position': 3, 'name': g['menu'], 'item': BASE + path}]}}
+        if qa: data = {'@graph': [data, {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': t}} for q, t in qa]}]}
         (root / 'guide' / g['slug']).mkdir(parents=True, exist_ok=True)
-        (root / 'guide' / g['slug'] / 'index.html').write_text(page(path, g['title'], g['description'], content, data))
+        (root / 'guide' / g['slug'] / 'index.html').write_text(page(path, f"{g['menu']} · 광명 교정 가이드", g['description'], content, data))
         cards += f'<a class="big-case" href="{path}"><span class="big-case-no">{E(g["menu"])}</span><h3>{E(g["title"])}</h3><span class="big-case-go">가이드 읽기 →</span></a>'
     sections = ''
     for key, name in CATEGORIES:
