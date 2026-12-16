@@ -360,3 +360,8 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .fv-line svg{right:auto;top:auto;bottom:-3px;left:50%;transform:translateX(-50%) rotate(90deg)}
 .fv-flow strong{font-size:18px;padding-top:8px}}
 @keyframes fvFlowV{0%{background-position:0 -60%}100%{background-position:0 160%}}
+/* Page-head intro: same scale as 의료진 소개 */
+.gal-head p{font-size:clamp(19px,1.8vw,23px);line-height:1.75;max-width:860px;margin-inline:auto;color:var(--ink)}
+.gal-head p.guide-crumb,.gal-head p.guide-byline{font-size:15px;color:var(--muted,#5b6470)}
+.gal-head p.guide-line{font-size:clamp(22px,2.2vw,28px);font-weight:700;color:var(--blue);letter-spacing:-.03em;margin:-8px auto 20px}
+@media(max-width:620px){.gal-head p{font-size:17px}.gal-head p.guide-line{font-size:20px}}

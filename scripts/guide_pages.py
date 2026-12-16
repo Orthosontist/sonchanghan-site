@@ -92,7 +92,7 @@ CATEGORIES = [('symptom', '증상별'), ('method', '치료 방법별'), ('people
 
 GUIDES = [
     # ---- 증상별 ----
-    {'slug': 'surgery', 'cat': 'symptom', 'menu': '주걱턱·안면비대칭',
+    {'slug': 'surgery', 'line': '교정만으로 가능한지, 수술이 필요한지', 'cat': 'symptom', 'menu': '주걱턱·안면비대칭',
      'title': '주걱턱·안면비대칭, 수술이 필요한지부터 봅니다',
      'lead': '수술을 할지 말지는 겉으로 보이는 정도보다 원인이 뼈인지, 치아인지, 성장이 끝났는지에 따라 정해집니다. 같은 주걱턱이라도 교정만으로 충분한 경우가 있고, 교정만으로는 한계가 분명한 경우가 있습니다.',
      'description': '주걱턱과 안면비대칭에서 수술교정이 필요한지 판단하는 기준, 수술교정의 순서와 관련 상담 일기, 치료 증례를 정리했습니다.',
@@ -104,7 +104,7 @@ GUIDES = [
      'start': ['224254639310', '224508277104'], 'consults': ['224403787474', '224416606882', '224397969906', '224477407880'],
      'cases': ['224491607359', '224379790553'],
      'next_note': '수술은 구강악안면외과에서, 수술 전후 교정은 교정과에서 맡아 함께 계획합니다.'},
-    {'slug': 'protrusion', 'cat': 'symptom', 'menu': '입이 튀어나와 보여요',
+    {'slug': 'protrusion', 'line': '앞니 각도, 턱뼈 위치, 그리고 옆모습의 균형', 'cat': 'symptom', 'menu': '입이 튀어나와 보여요',
      'title': '입이 튀어나와 보일 때, 치아 때문인지 뼈 때문인지부터 봅니다',
      'lead': '돌출입은 앞니가 앞으로 기울어져 생기기도 하고, 위아래 턱뼈의 위치 때문에 생기기도 합니다. 원인에 따라 치아를 뒤로 넣는 교정으로 충분한지, 얼마나 들어갈 수 있는지가 달라집니다.',
      'description': '입이 튀어나와 보이는 돌출입에서 원인을 구분하는 기준, 발치 여부와 관련 상담 일기, 치료 증례를 정리했습니다.',
@@ -116,7 +116,7 @@ GUIDES = [
      'start': ['224412518452', '224477407880'], 'consults': ['224351729417', '224254639310'],
      'cases': ['224406063417', '224342451500'],
      'next_note': '입술이 얼마나 들어갈지는 치아 이동량과 입술 조직에 따라 개인차가 큽니다.'},
-    {'slug': 'bite', 'cat': 'symptom', 'menu': '앞니가 안 닿거나 깊게 물려요',
+    {'slug': 'bite', 'line': '개방교합과 과개교합, 원인부터 치료 후 유지까지', 'cat': 'symptom', 'menu': '앞니가 안 닿거나 깊게 물려요',
      'title': '앞니가 안 닿거나 깊게 물릴 때, 원인과 유지까지 함께 봅니다',
      'lead': '어금니를 다물어도 앞니가 닿지 않는 개방교합, 아래 앞니가 거의 보이지 않을 만큼 깊게 물리는 과개교합은 겉으로는 반대처럼 보이지만, 모두 위아래 높이의 문제입니다. 원인과 함께 치료 후 유지 계획까지 처음부터 세웁니다.',
      'description': '앞니가 닿지 않는 개방교합과 깊게 물리는 과개교합의 원인, 치료 시 확인할 점과 관련 증례를 정리했습니다.',
@@ -128,7 +128,7 @@ GUIDES = [
      'start': ['224457947845', '224317625460'], 'consults': ['224291408505', '224477407880'],
      'cases': ['224449557010', '224420749586'],
      'next_note': '높이 문제는 원인에 따라 치료 기간과 방법이 크게 달라집니다.'},
-    {'slug': 'crowding', 'cat': 'symptom', 'menu': '덧니·삐뚤어진 치아',
+    {'slug': 'crowding', 'line': '부족한 공간을 어디서, 얼마나 만들지', 'cat': 'symptom', 'menu': '덧니·삐뚤어진 치아',
      'title': '덧니와 삐뚤어진 치아, 공간이 얼마나 부족한지부터 봅니다',
      'lead': '덧니와 삐뚤어진 치아는 대부분 치아가 들어갈 자리가 부족해서 생깁니다. 부족한 공간의 양과 입술 돌출 정도를 보고, 공간을 어떻게 만들지 정합니다.',
      'description': '덧니와 총생(삐뚤어진 치아)에서 공간 부족량을 평가하고 공간을 만드는 방법을 고르는 기준, 관련 상담 일기와 증례를 정리했습니다.',
@@ -140,7 +140,7 @@ GUIDES = [
      'start': ['224412518452', '224351729417'], 'consults': ['224454821249', '224473643428', '224476329822'],
      'cases': ['224342451500', '224347421988', '224348849201'],
      'next_note': '같은 덧니라도 공간을 만드는 방법에 따라 치료 기간과 옆모습 변화가 달라집니다.'},
-    {'slug': 'impacted', 'cat': 'symptom', 'menu': '나오지 않는 영구치',
+    {'slug': 'impacted', 'line': '더 기다려도 되는지, 당겨야 하는지', 'cat': 'symptom', 'menu': '나오지 않는 영구치',
      'title': '나오지 않는 영구치, 기다릴지 당길지부터 봅니다',
      'lead': '영구치가 나올 시기가 지났는데 보이지 않는다면 X-ray로 치아의 위치와 방향을 먼저 확인합니다. 더 기다려도 되는 경우가 있고, 장애물을 제거하거나 교정 장치로 당겨야 하는 경우가 있습니다.',
      'description': '나오지 않는 영구치(매복치)에서 더 기다릴지, 견인 치료가 필요한지 판단하는 기준과 관련 상담 일기, 치료 증례를 정리했습니다.',
@@ -152,7 +152,7 @@ GUIDES = [
      'start': ['224500458877', '224477407880'], 'consults': ['224413505279', '224366709586'],
      'cases': ['224367766837', '224298737298'],
      'next_note': '매복치의 정확한 위치가 치료 계획에 중요할 때는 필요한 범위에서 치과용 CT를 고려합니다.'},
-    {'slug': 'tmj', 'cat': 'symptom', 'menu': '턱관절이 아파요',
+    {'slug': 'tmj', 'line': '통증에 대한 평가가 먼저', 'cat': 'symptom', 'menu': '턱관절이 아파요',
      'title': '턱관절이 아플 때 교정, 통증 평가가 먼저입니다',
      'lead': '턱관절에 통증이 있다고 교정을 못 하는 것은 아니지만, 지금 통증이 있는지와 그 원인을 먼저 확인합니다. 반대로 교정만으로 턱관절 질환이 낫는다고 단정할 수도 없습니다.',
      'description': '턱관절 통증이나 소리가 있을 때 교정치료를 시작하기 전에 확인할 점과 관련 상담 일기를 정리했습니다.',
@@ -165,7 +165,7 @@ GUIDES = [
      'cases': [],
      'next_note': '교정은 턱관절 질환의 치료법이 아니라, 턱관절 상태를 고려해 안전하게 진행하는 치료입니다.'},
     # ---- 치료 방법별 ----
-    {'slug': 'clear-aligner', 'cat': 'method', 'menu': '투명교정이 가능할까요',
+    {'slug': 'clear-aligner', 'line': '투명교정으로 충분한 경우와 브라켓이 나은 경우', 'cat': 'method', 'menu': '투명교정이 가능할까요',
      'title': '투명교정, 내 치아에 맞는지부터 봅니다',
      'lead': '투명교정으로 치료할 수 있는 범위는 많이 넓어졌지만, 모든 경우에 브라켓과 같은 결과를 내는 것은 아닙니다. 치아를 얼마나, 어떤 방향으로 움직여야 하는지와 착용을 지킬 수 있는지를 함께 봅니다.',
      'description': '투명교정(인비절라인 등)이 가능한지 판단하는 기준, 브라켓 교정이 더 나은 경우와 관련 상담 일기를 정리했습니다.',
@@ -177,7 +177,7 @@ GUIDES = [
      'start': ['224428301901', '224351729417'], 'consults': ['224412518452', '224457947845', '224439642615'],
      'cases': [],
      'next_note': '같은 치아도 장치에 따라 기간과 방법이 달라질 수 있어, 두 가지를 비교해 설명드립니다.'},
-    {'slug': 'extraction', 'cat': 'method', 'menu': '발치 vs 비발치',
+    {'slug': 'extraction', 'line': '발치가 필요한 경우와 피할 수 있는 경우', 'cat': 'method', 'menu': '발치 vs 비발치',
      'title': '발치와 비발치, 무엇을 보고 정하는지부터 봅니다',
      'lead': '발치 여부는 교정에서 가장 많이 받는 질문이고, 병원마다 의견이 다르기도 합니다. 공간 부족량, 앞니와 입술의 위치, 옆모습, 남아 있는 치아의 상태를 함께 보고 정합니다.',
      'description': '교정에서 발치와 비발치를 결정하는 기준, 병원마다 의견이 다른 이유와 관련 상담 일기, 치료 증례를 정리했습니다.',
@@ -189,7 +189,7 @@ GUIDES = [
      'start': ['224412518452', '224477407880'], 'consults': ['224351729417', '224279052575'],
      'cases': ['224406063417', '224342451500', '224389591858'],
      'next_note': '발치와 비발치 모두 가능한 경계에 있다면 두 계획의 차이를 비교해 설명드리고 함께 정합니다.'},
-    {'slug': 'partial', 'cat': 'method', 'menu': '앞니만 부분교정',
+    {'slug': 'partial', 'line': '앞니만 움직일 수 있는 조건인지 확인', 'cat': 'method', 'menu': '앞니만 부분교정',
      'title': '앞니만 부분교정, 가능한 조건부터 봅니다',
      'lead': '부분교정은 치료 범위가 작아 기간이 짧지만, 앞니만 움직여도 물림에 문제가 없을 때 가능합니다. 앞니가 얼마나 삐뚤어졌는지보다 앞니만 움직여도 되는 상태인지가 기준입니다.',
      'description': '앞니 부분교정이 가능한 조건, 전체교정이 필요한 경우와 관련 상담 일기, 치료 증례를 정리했습니다.',
@@ -201,7 +201,7 @@ GUIDES = [
      'start': ['224351729417', '224476329822'], 'consults': ['224473643428', '224317625460', '224439642615'],
      'cases': ['224484715402', '224341965456'],
      'next_note': '부분교정도 치료 후 유지장치가 필요합니다.'},
-    {'slug': 'pre-implant', 'cat': 'method', 'menu': '임플란트 전 교정',
+    {'slug': 'pre-implant', 'line': '빠진 치아 자리, 교정으로 닫을지 임플란트 자리를 만들지', 'cat': 'method', 'menu': '임플란트 전 교정',
      'title': '빠진 치아가 있을 때, 교정으로 닫을지 자리를 만들지부터 봅니다',
      'lead': '치아가 빠진 자리를 오래 두면 옆 치아가 기울고 맞은편 치아가 솟아 임플란트나 보철을 하기 어려워집니다. 빈자리를 교정으로 닫을지, 임플란트 자리를 바르게 만들지는 나이만이 아니라 전체 치열을 보고 정합니다.',
      'description': '빠진 치아나 선천적으로 없는 치아가 있을 때 교정으로 공간을 닫을지, 임플란트를 위한 교정을 할지 판단하는 기준과 관련 증례를 정리했습니다.',
@@ -214,7 +214,7 @@ GUIDES = [
      'cases': ['224341965456', '224363724085', '224298737298'],
      'next_note': '교정과 보철을 함께 하는 경우, 담당 의사들이 최종 목표를 공유하고 시작합니다.'},
     # ---- 나이·상황별 ----
-    {'slug': 'kids', 'cat': 'people', 'menu': '아이 교정 시기',
+    {'slug': 'kids', 'line': '만 7세 첫 검진, 지금 시작할지 더 지켜볼지', 'cat': 'people', 'menu': '아이 교정 시기',
      'title': '아이 교정, 지금 할지 기다릴지부터 봅니다',
      'lead': '아이 교정은 장치보다 시기가 중요합니다. 첫 검진에서 바로 치료가 필요하다고 판단되는 경우도 있지만, 성장을 지켜보다 적절한 때 시작하는 경우가 더 많습니다.',
      'description': '아이의 첫 교정 검진 시기, 일찍 치료하는 것이 좋은 경우와 기다려도 되는 경우, 관련 상담 일기와 치료 증례를 정리했습니다.',
@@ -226,7 +226,7 @@ GUIDES = [
      'start': ['224413505279', '224500458877'], 'consults': ['224454821249', '224428301901', '224383899601'],
      'cases': ['224342451500', '224367766837'],
      'next_note': '검진 결과 지금 치료가 필요하지 않다고 판단되면, 다음 검진 시기를 함께 정합니다.'},
-    {'slug': 'adult', 'cat': 'people', 'menu': '성인·중장년 교정',
+    {'slug': 'adult', 'line': '나이는 숫자일 뿐, 잇몸이 중요한 이유', 'cat': 'people', 'menu': '성인·중장년 교정',
      'title': '성인·중장년 교정, 잇몸과 뼈부터 봅니다',
      'lead': '나이 자체는 교정을 못 하는 이유가 되지 않습니다. 다만 40대 이후에는 잇몸과 치조골, 보철과 임플란트, 치아 뿌리 상태를 먼저 확인해 치료 범위와 속도를 정합니다.',
      'description': '성인과 40~60대 중장년 교정에서 먼저 확인할 잇몸·뼈·치근 상태, 치료 범위를 정하는 기준과 관련 상담 일기, 치료 증례를 정리했습니다.',
@@ -238,7 +238,7 @@ GUIDES = [
      'start': ['224303524267', '224366709586'], 'consults': ['224473643428', '224476329822', '224238023886'],
      'cases': ['224353239670', '224341965456', '224363724085'],
      'next_note': '전신질환이나 복용 중인 약이 있다면 첫 상담 때 알려주세요.'},
-    {'slug': 'retreatment', 'cat': 'people', 'menu': '재교정',
+    {'slug': 'retreatment', 'line': '다시 틀어진 원인부터 차근차근', 'cat': 'people', 'menu': '재교정',
      'title': '예전에 교정했는데 다시 틀어졌다면, 원인부터 봅니다',
      'lead': '교정이 끝난 뒤에도 치아는 평생 조금씩 움직입니다. 다시 틀어진 원인과 이전 치료의 흔적, 치아 뿌리 상태를 확인하고, 다시 교정할 범위를 정합니다.',
      'description': '예전에 교정한 치아가 다시 틀어졌을 때 원인을 확인하는 방법, 재교정 전 확인할 점과 관련 상담 일기를 정리했습니다.',
@@ -250,7 +250,7 @@ GUIDES = [
      'start': ['224317625460', '224433523192'], 'consults': ['224424844154', '224366709586', '224291408505', '224289274170'],
      'cases': [],
      'next_note': '이전 치료 기록이나 사진이 있다면 첫 상담 때 가져오시면 도움이 됩니다.'},
-    {'slug': 'retention', 'cat': 'people', 'menu': '교정 후 유지관리',
+    {'slug': 'retention', 'line': '유지장치 종류, 착용 기간, 떨어졌을 때', 'cat': 'people', 'menu': '교정 후 유지관리',
      'title': '교정이 끝난 뒤, 유지장치로 결과를 지킵니다',
      'lead': '장치를 떼는 날이 교정의 끝이 아닙니다. 치아는 원래 자리로 돌아가려는 경향이 있어, 유지장치를 어떻게, 얼마나 쓰는지가 결과를 지키는 데 중요합니다.',
      'description': '교정 후 고정식·가철식 유지장치의 차이, 착용 기간, 떨어지거나 불편할 때 대처와 관리 방법에 관한 상담 일기를 정리했습니다.',
@@ -316,13 +316,13 @@ def build(root, rows, case_titles, page, E, BASE):
         items = ['복용 중인 약과 전신질환', '다른 치과에서 찍은 X-ray나 진단 자료가 있다면 함께'] + BRING.get(g['slug'], [])
         bring = '<div class="guide-bring"><h3>상담 때 알려주시거나 가져오시면 좋은 것</h3><ul>' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul></div>'
         others = ''.join(f'<a href="/guide/{o["slug"]}/">{E(o["menu"])} →</a>' for o in GUIDES if o is not g and o['cat'] == g['cat'])
-        content = f'''<section class="gal-head"><div class="content-width"><p class="guide-crumb"><a href="/">홈</a> / <a href="/guide/">진료 가이드</a></p><h1>{E(g["title"])}</h1><p>{E(g["lead"])}</p><p class="guide-byline">작성·검토 <a href="/doctor/">교정과 전문의 손창한</a> · 최종 확인 {REVIEWED} · <a href="/medical-info/">의료정보 이용 안내</a></p></div></section>
+        content = f'''<section class="gal-head"><div class="content-width"><p class="guide-crumb"><a href="/">홈</a> / <a href="/guide/">진료 가이드</a></p><h1>{E(g["menu"])}</h1><p class="guide-line">{E(g["line"])}</p><p>{E(g["lead"])}</p><p class="guide-byline">작성·검토 <a href="/doctor/">교정과 전문의 손창한</a> · 최종 확인 {REVIEWED} · <a href="/medical-info/">의료정보 이용 안내</a></p></div></section>
 <section class="principles doc-page guide-criteria"><div class="content-width"><h2 class="big-heading">먼저 확인할 것</h2><div class="principle-grid guide-grid">{crit}</div><p class="case-note">{E(g["next_note"])}</p></div></section>{table}
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">처음 읽는다면</h2></div>{consult_links(g["start"])}</section>
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">함께 읽으면 좋은 글</h2><a class="big-more" href="/consultation/">상담 일기 전체 →</a></div>{consult_links(g["consults"])}</section>
 {cases_section}
 {faq}<section class="content-width big-section big-section-last guide-next"><h2 class="big-heading">내 경우는 어떨까요?</h2><p>이 글은 판단 기준을 설명한 것이고, 실제 치료 여부와 방법은 검사 결과를 보고 정합니다. 개원 후에는 첫 방문에서 기본 검사와 상담을 하고, 필요하면 정밀 검사 뒤 다음 내원 때 진단 결과를 설명드립니다. <a href="/opening/#first-visit">첫 방문 안내 →</a></p>{bring}<div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="https://pf.kakao.com/_dvxkeX/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div><p class="guide-others">다른 가이드 · {others}</p></section>'''
-        data = {'@type': 'MedicalWebPage', 'lastReviewed': '2026-12-15', 'dateModified': '2026-12-15', 'url': BASE + path, 'name': g['title'], 'description': g['description'], 'inLanguage': 'ko-KR', 'author': {'@id': BASE + '/#author'}, 'reviewedBy': {'@id': BASE + '/#author'},
+        data = {'@type': 'MedicalWebPage', 'lastReviewed': '2026-12-15', 'dateModified': '2026-12-15', 'url': BASE + path, 'name': g['menu'] + ' — ' + g['line'], 'description': g['description'], 'inLanguage': 'ko-KR', 'author': {'@id': BASE + '/#author'}, 'reviewedBy': {'@id': BASE + '/#author'},
                 'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '홈', 'item': BASE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': '진료 가이드', 'item': BASE + '/guide/'}, {'@type': 'ListItem', 'position': 3, 'name': g['menu'], 'item': BASE + path}]}}
         if qa: data = {'@graph': [data, {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': t}} for q, t in qa]}]}
         (root / 'guide' / g['slug']).mkdir(parents=True, exist_ok=True)
@@ -330,7 +330,7 @@ def build(root, rows, case_titles, page, E, BASE):
         cards += f'<a class="big-case" href="{path}"><span class="big-case-no">{E(g["menu"])}</span><h3>{E(g["title"])}</h3><span class="big-case-go">가이드 읽기 →</span></a>'
     sections = ''
     for key, name in CATEGORIES:
-        tiles = ''.join(f'<a class="concern-tile" href="/guide/{g["slug"]}/"><strong>{E(g["menu"])}</strong><span>{E(g["title"])}</span><em>→</em></a>' for g in GUIDES if g['cat'] == key)
+        tiles = ''.join(f'<a class="concern-tile" href="/guide/{g["slug"]}/"><strong>{E(g["menu"])}</strong><span>{E(g["line"])}</span><em>→</em></a>' for g in GUIDES if g['cat'] == key)
         sections += f'<section class="content-width big-section guide-group" id="{key}"><div class="big-bar"><h2 class="big-heading">{name}</h2></div><div class="concern-grid">{tiles}</div></section>'
     content = f'''<section class="gal-head"><div class="content-width"><h1>진료 가이드</h1><p>자주 받는 고민마다 판단 기준을 먼저 정리하고, 관련 상담 일기와 치료 증례를 한곳에 모았습니다.</p></div></section>{sections}<div class="big-section-last"></div>'''
     (root / 'guide').mkdir(exist_ok=True)
