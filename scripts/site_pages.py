@@ -181,7 +181,7 @@ HOME_CASES = ['224491607359', '224367766837', '224342451500']
 
 
 def home(consultations, cases, case_titles):
-    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''', 광명사거리역 3번 출구 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br><strong>광명사거리</strong>에서 이어갑니다.</h1><p class="lead">서울대학교치과병원 치과교정과 전임의 출신<br>보건복지부 인증 교정과 전문의 손창한</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의료진 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구, 투썸플레이스 건물 6층</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
+    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''', 광명사거리역 3번 출구 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br><strong>광명사거리</strong>에서 이어갑니다.</h1><p class="lead">서울대학교치과병원 치과교정과 전임의 출신<br>보건복지부 인증 교정과 전문의 손창한</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의료진 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구<span class="m-only">, </span><br class="pc-only">투썸플레이스 건물 6층</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
     from case_duration import markup as _dur
     cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
     by_id = {r['id']: r for r in consultations + cases}
@@ -212,7 +212,8 @@ FIRST_VISIT = [
 
 
 def first_visit(heading_tag='h2', more=False):
-    steps = ''.join(f'<li><span class="fv-dot">{n}</span><strong>{E(t)}</strong><p>{E(d)}</p></li>' for n, (t, d) in enumerate(FIRST_VISIT, 1))
+    arrow = '<i class="fv-line" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 1.5 L9.5 6 L2 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
+    steps = ''.join(f'<li><div class="fv-head"><span class="fv-dot">{n}</span>{arrow if n < len(FIRST_VISIT) else ""}</div><strong>{E(t)}</strong><p>{E(d)}</p></li>' for n, (t, d) in enumerate(FIRST_VISIT, 1))
     link = '<a class="big-more" href="/opening/#first-visit">첫 방문 안내 →</a>' if more else ''
     bring = '' if more else '<p class="first-visit-bring"><strong>오실 때</strong> 복용 중인 약을 알려주시고, 다른 치과에서 찍은 X-ray나 이전 교정 기록이 있다면 가져와 주세요. 아이는 보호자와 함께 와 주세요.</p>'
     return f'<div class="big-bar"><{heading_tag} class="big-heading">처음 오시면</{heading_tag}>{link}</div><p class="first-visit-lead">첫날 바로 치료를 정하지 않습니다. 검사 결과를 충분히 본 뒤 설명드립니다.</p><div class="fv-flow"><ol>{steps}</ol></div>{bring}'
