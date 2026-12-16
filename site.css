@@ -298,13 +298,7 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 @media(max-width:380px){.site-nav{gap:6px}.site-header .site-nav a{font-size:13px}}
 /* First visit steps */
 .first-visit-lead{font-size:17px;margin:-6px 0 22px;color:var(--muted,#5b6470)}
-.first-visit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.first-visit li{padding:24px;border-radius:16px;background:var(--wash,#f4f6f8)}
-.first-visit li span{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-size:14px;font-weight:700;margin-bottom:12px}
-.first-visit li strong{display:block;font-size:19px;margin-bottom:6px}
-.first-visit li p{margin:0;font-size:15px;line-height:1.6}
 .first-visit-bring{margin-top:20px;font-size:15px;line-height:1.7}.first-visit-bring strong{margin-right:8px}
-@media(max-width:760px){.first-visit{grid-template-columns:1fr;gap:10px}}
 /* Guide FAQ, table, bring */
 .guide-faq details{border-bottom:1px solid var(--line);padding:18px 0}
 .guide-faq summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;position:relative;padding-right:32px}
@@ -332,11 +326,6 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .concern-more a:hover{background:var(--blue);color:#fff}
 /* First visit: arrow flow */
 .first-visit-lead{font-size:19px;font-weight:600;color:var(--ink);margin:-6px 0 26px;letter-spacing:-.02em}
-.first-visit{grid-template-columns:1fr 36px 1fr 36px 1fr;gap:0;align-items:stretch}
-.first-visit li.fv-step{padding:26px 24px;border-radius:16px;background:var(--wash,#f4f6f8)}
-.first-visit li.fv-arrow{background:none;padding:0;display:flex;align-items:center;justify-content:center}
-.first-visit li.fv-arrow::before{content:'';width:12px;height:12px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
-@media(max-width:760px){.first-visit{grid-template-columns:1fr}.first-visit li.fv-arrow{height:30px}.first-visit li.fv-arrow::before{transform:rotate(135deg)}.first-visit-lead{font-size:17px}}
 /* Doctor page */
 .gal-head .doc-intro{font-size:clamp(19px,1.8vw,23px);line-height:1.75;max-width:860px;margin-inline:auto;color:var(--ink)}
 .doc-intro sup a{color:var(--blue);text-decoration:none;font-size:.7em;margin-left:1px}
@@ -346,3 +335,20 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .doc-page .profile-facts>div{font-size:clamp(20px,1.8vw,24px);grid-template-columns:220px 1fr}
 .doc-page .profile-facts dt{font-size:clamp(20px,1.8vw,24px)}
 @media(max-width:620px){.doctor-layout.doc-page{grid-template-columns:1fr}.doctor-portrait{width:100%}.doc-page .profile-facts>div{font-size:18px;grid-template-columns:72px 1fr}.doc-page .profile-facts dt{font-size:18px}}
+/* First visit: single panel, one flow */
+.fv-flow{border-radius:20px;background:var(--wash,#f4f6f8);padding:40px 44px 38px}
+.fv-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;counter-reset:none}
+.fv-flow li{position:relative}
+.fv-dot{position:relative;z-index:1;display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-size:16px;font-weight:700;margin-bottom:18px;box-shadow:0 0 0 6px var(--wash,#f4f6f8)}
+.fv-flow li:not(:last-child)::before{content:'';position:absolute;top:20px;left:52px;right:-28px;height:2px;background:linear-gradient(90deg,var(--blue),rgba(41,98,255,.25))}
+.fv-flow li:not(:last-child)::after{content:'';position:absolute;top:15px;right:-28px;width:9px;height:9px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg);opacity:.55}
+.fv-flow strong{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.fv-flow p{margin:0;font-size:15.5px;line-height:1.7;color:var(--muted,#5b6470);max-width:320px}
+@media(max-width:760px){
+.fv-flow{padding:28px 22px}
+.fv-flow ol{grid-template-columns:1fr;gap:26px}
+.fv-flow li{padding-left:58px;min-height:40px}
+.fv-dot{position:absolute;left:0;top:0;margin:0}
+.fv-flow li:not(:last-child)::before{top:46px;bottom:-22px;left:19px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),rgba(41,98,255,.25))}
+.fv-flow li:not(:last-child)::after{top:auto;bottom:-22px;right:auto;left:15px;transform:rotate(135deg)}
+.fv-flow strong{font-size:18px;padding-top:8px}}

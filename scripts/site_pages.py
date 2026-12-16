@@ -173,7 +173,7 @@ CONCERNS = [
 def concerns():
     tiles = ''.join(f'<a class="concern-tile" href="{u}"><strong>{E(t)}</strong><span>{E(d)}</span><em>→</em></a>' for u, t, d in CONCERNS)
     chips = ''.join(f'<a href="/guide/#{k}">{v} →</a>' for k, v in (('symptom', '증상별'), ('method', '치료 방법별'), ('people', '나이·상황별')))
-    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">전체 가이드 →</a></div><p class="home-pick-lead">가장 많이 묻는 고민 여섯 가지입니다.</p><div class="concern-grid">{tiles}</div><div class="concern-more"><span>다른 고민도 찾아보세요</span>{chips}</div></section>'
+    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">전체 가이드 →</a></div><div class="concern-grid">{tiles}</div><div class="concern-more"><span>다른 고민도 찾아보세요</span>{chips}</div></section>'
 
 
 HOME_CONSULTS = ['224413505279', '224412518452', '224477407880', '224244031894', '224254639310', '224317625460']
@@ -181,7 +181,7 @@ HOME_CASES = ['224491607359', '224367766837', '224342451500']
 
 
 def home(consultations, cases, case_titles):
-    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''' 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br><strong>광명사거리</strong>에서 이어갑니다.</h1><p class="hero-career">교정과 전문의 손창한 · '''+CAREER_LINE+'''</p><p class="lead">대학병원에서 하던 대로 진단에 충분한 시간을 들이고, <br>치료 계획은 설명을 들으신 뒤 함께 정합니다. <br>상담부터 유지관리까지 직접 진료합니다.</p><p class="hero-location">'''+OPENING_ADDRESS+'''</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의료진 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구 도보 1분</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
+    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''', 광명사거리역 3번 출구 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br><strong>광명사거리</strong>에서 이어갑니다.</h1><p class="lead">서울대학교치과병원 치과교정과 전임의 출신<br>보건복지부 인증 교정과 전문의 손창한</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의료진 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구, 투썸플레이스 건물 6층</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
     from case_duration import markup as _dur
     cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
     by_id = {r['id']: r for r in consultations + cases}
@@ -199,7 +199,7 @@ def home(consultations, cases, case_titles):
     cards = ''.join(_card(r) for r in case_picks)
     content += concerns() + '<section class="content-width big-section first-visit-section">' + first_visit(more=True) + '</section>' + f'''<section class="big-statement"><div class="content-width"><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의료진 소개 →</a></div></section>
 <section class="content-width big-section location-section" id="location">{location_block()}</section>
-<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><p class="home-pick-lead">진료실에서 가장 많이 받는 질문부터 골랐습니다.</p><ol class="big-list">{rows}</ol><a class="home-all" href="/consultation/">상담 일기 {len(consultations)}편 전체 보기 →</a></section>
+<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol><a class="home-all" href="/consultation/">상담 일기 {len(consultations)}편 전체 보기 →</a></section>
 <section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="gal-grid">{cards}</div><a class="home-all" href="/cases/">치료 증례 {len(cases)}개 전체 보기 →</a><p class="case-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>'''
     return page('/','손창한 · 교정과 전문의',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 개원 예정. 진료 철학과 약력, 상담 일기와 치료 증례를 소개합니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'손창한 | 교정과 전문의','inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
 
@@ -212,10 +212,10 @@ FIRST_VISIT = [
 
 
 def first_visit(heading_tag='h2', more=False):
-    steps = '<li class="fv-arrow" aria-hidden="true"></li>'.join(f'<li class="fv-step"><span>{n}</span><strong>{E(t)}</strong><p>{E(d)}</p></li>' for n, (t, d) in enumerate(FIRST_VISIT, 1))
+    steps = ''.join(f'<li><span class="fv-dot">{n}</span><strong>{E(t)}</strong><p>{E(d)}</p></li>' for n, (t, d) in enumerate(FIRST_VISIT, 1))
     link = '<a class="big-more" href="/opening/#first-visit">첫 방문 안내 →</a>' if more else ''
     bring = '' if more else '<p class="first-visit-bring"><strong>오실 때</strong> 복용 중인 약을 알려주시고, 다른 치과에서 찍은 X-ray나 이전 교정 기록이 있다면 가져와 주세요. 아이는 보호자와 함께 와 주세요.</p>'
-    return f'<div class="big-bar"><{heading_tag} class="big-heading">처음 오시면</{heading_tag}>{link}</div><p class="first-visit-lead">첫날 바로 치료를 정하지 않습니다. 검사 결과를 충분히 본 뒤 설명드립니다.</p><ol class="first-visit">{steps}</ol>{bring}'
+    return f'<div class="big-bar"><{heading_tag} class="big-heading">처음 오시면</{heading_tag}>{link}</div><p class="first-visit-lead">첫날 바로 치료를 정하지 않습니다. 검사 결과를 충분히 본 뒤 설명드립니다.</p><div class="fv-flow"><ol>{steps}</ol></div>{bring}'
 
 
 def location_block(heading_tag='h2'):
