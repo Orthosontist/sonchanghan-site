@@ -40,6 +40,9 @@ SUBMENU = {
 }
 
 
+CLARITY = '<script data-clarity>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu5ynr3tju");</script>'
+
+
 def navigation(active):
     links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == active else '') + f'>{label}</a>' for url, label in NAV)
     mega = ''.join('<div>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in SUBMENU.get(url, [])) + '</div>' for url, _ in NAV)
@@ -67,7 +70,7 @@ def page(path, title, description, content, data):
 <title>{E(title)} | 손창한 교정과 전문의</title><meta name="description" content="{E(description)}"><meta name="author" content="손창한">
 <link rel="canonical" href="{BASE+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="{E(title)} | 손창한"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{BASE+path}">
 <script type="application/ld+json">{encoded}</script>
-<link rel="stylesheet" href="/site.css"></head><body class="site-page">{navigation('/cases/' if path.startswith('/cases/') else '/consultation/' if path.startswith('/consultation/') else '/guide/' if path.startswith('/guide/') else path)}<main id="main-content">{content}</main>{footer()}</body></html>
+<link rel="stylesheet" href="/site.css">{CLARITY}</head><body class="site-page">{navigation('/cases/' if path.startswith('/cases/') else '/consultation/' if path.startswith('/consultation/') else '/guide/' if path.startswith('/guide/') else path)}<main id="main-content">{content}</main>{footer()}</body></html>
 '''
 
 
@@ -293,6 +296,8 @@ def decorate_article(text, active, row=None, consultations=None):
     text = re.sub(r'<body[^>]*>', '<body class="article-page">'+navigation(active), text, count=1)
     text = re.sub(r'<aside[^>]*class="related-posts"[^>]*>.*?</aside>', '', text, flags=re.S)
     text = re.sub(r'<script[^>]*\bdata-faq\b[^>]*>.*?</script>', '', text, flags=re.S)
+    text = re.sub(r'<script[^>]*\bdata-clarity\b[^>]*>.*?</script>', '', text, flags=re.S)
+    text = text.replace('</head>', CLARITY + '</head>', 1)
     if row is not None and row.get('category') == 'consultation':
         text = text.replace('</head>', faq_ld(row)+'</head>', 1)
         block = related_block(row, consultations or [])
