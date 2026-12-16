@@ -365,3 +365,4 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .gal-head p.guide-crumb,.gal-head p.guide-byline{font-size:15px;color:var(--muted,#5b6470)}
 .gal-head p.guide-line{font-size:clamp(22px,2.2vw,28px);font-weight:700;color:var(--blue);letter-spacing:-.03em;margin:-8px auto 20px}
 @media(max-width:620px){.gal-head p{font-size:17px}.gal-head p.guide-line{font-size:20px}}
+.guide-criteria .case-note{font-size:clamp(16px,1.3vw,18px);color:var(--ink);opacity:.75}
