@@ -30,7 +30,7 @@ KAKAO_MAP = {'timestamp': '1796307885299', 'key': '648zypwyhvb'}
 
 
 CONSULT_GROUPS = [('kids', '어린이 교정'), ('before', '교정 시작 전'), ('surgery', '수술교정'), ('during', '교정 중 궁금증'), ('after', '교정 후 유지')]
-CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정'), ('impacted', '매복치 견인')]
+CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정'), ('aligner', '투명교정'), ('impacted', '매복치 견인')]
 SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
     '/guide/': [('/guide/#symptom', '증상별'), ('/guide/#method', '치료 방법별'), ('/guide/#people', '나이·상황별')],
@@ -105,6 +105,7 @@ def case_gallery(rows, case_titles):
         else:
             groups.append('full')
         if '매복' in label: groups.append('impacted')
+        if '투명교정' in label: groups.append('aligner')
         return ' '.join(groups)
     ALSO_FULL = {'224342451500'}  # growth-stage case that is also a comprehensive (full) treatment
     chips = '<button type="button" data-g="all" class="on">전체</button>' + ''.join(f'<button type="button" data-g="{k}">{v}</button>' for k, v in CASE_GROUPS)
