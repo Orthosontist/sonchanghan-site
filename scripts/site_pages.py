@@ -8,7 +8,7 @@ _ROOT = _PathForRoot(__file__).resolve().parents[1]
 BASE = 'https://drsonchanghan.com'
 KAKAO_CHAT = 'https://pf.kakao.com/_dvxkeX/chat'
 E = lambda value: html.escape(str(value), quote=True)
-NAV = [('/', '홈'), ('/doctor/', '의사'), ('/consultation/', '상담 일기'), ('/cases/', '치료 증례'), ('/opening/', '개원 안내')]
+NAV = [('/', '홈'), ('/doctor/', '의료진'), ('/guide/', '가이드'), ('/consultation/', '상담 일기'), ('/cases/', '치료 증례'), ('/opening/', '개원 안내')]
 
 # Clinic opening facts shared by the homepage section and /opening/.
 OPENING_MONTH = '2027년 3월'
@@ -30,13 +30,17 @@ KAKAO_MAP = {'timestamp': '1796307885299', 'key': '648zypwyhvb'}
 
 
 CONSULT_GROUPS = [('kids', '어린이 교정'), ('before', '교정 시작 전'), ('surgery', '수술교정'), ('during', '교정 중 궁금증'), ('after', '교정 후 유지')]
-CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정'), ('impacted', '매복치 견인')]
+CASE_GROUPS = [('full', '전체교정'), ('partial', '부분교정'), ('surgery', '수술교정'), ('growth', '성장기 교정'), ('aligner', '투명교정'), ('impacted', '매복치 견인')]
 SUBMENU = {
     '/doctor/': [('/doctor/#philosophy', '진료 철학'), ('/doctor/#profile', '약력'), ('/doctor/#principles', '진료 원칙')],
+    '/guide/': [('/guide/#symptom', '증상별'), ('/guide/#method', '치료 방법별'), ('/guide/#people', '나이·상황별')],
     '/consultation/': [(f'/consultation/#{k}', v) for k, v in CONSULT_GROUPS],
     '/cases/': [(f'/cases/#{k}', v) for k, v in CASE_GROUPS],
     '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#care', '진료 분야')],
 }
+
+
+CLARITY = '<script data-clarity>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zu5ynr3tju");</script>'
 
 
 def navigation(active):
@@ -51,7 +55,7 @@ def navigation(active):
 
 
 def footer():
-    return '<footer class="site-footer"><div><strong>Dr. Son Chang Han</strong><p>교정과 전문의 손창한의 진료 철학과 기록</p><p class="footer-opening">'+OPENING_MONTH+' 광명사거리역 3번 출구 개원 예정 · <a href="/opening/">개원 안내</a></p></div><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="/admin/" rel="nofollow">관리자</a></footer>'
+    return '<footer class="site-footer"><div><strong>Dr. Son Chang Han</strong><p>교정과 전문의 손창한의 진료 철학과 기록</p><p class="footer-opening">'+OPENING_MONTH+' 광명사거리역 3번 출구 개원 예정 · <a href="/opening/">개원 안내</a></p></div><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="/medical-info/">의료정보 이용 안내</a><a href="/admin/" rel="nofollow">관리자</a></footer>'
 
 
 def person():
@@ -59,14 +63,14 @@ def person():
 
 
 def page(path, title, description, content, data):
-    data = {'@context':'https://schema.org','@graph':[data,person()]}
+    data = {'@context':'https://schema.org','@graph':(data['@graph'] if '@graph' in data else [data])+[person()]}
     encoded = json.dumps(data,ensure_ascii=False).replace('</','<\\/')
     return f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="naver-site-verification" content="8a4c2e35112128d95ba61bfb9086642aeb8e21cc">
 <title>{E(title)} | 손창한 교정과 전문의</title><meta name="description" content="{E(description)}"><meta name="author" content="손창한">
 <link rel="canonical" href="{BASE+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="{E(title)} | 손창한"><meta property="og:description" content="{E(description)}"><meta property="og:url" content="{BASE+path}">
 <script type="application/ld+json">{encoded}</script>
-<link rel="stylesheet" href="/site.css"></head><body class="site-page">{navigation('/cases/' if path.startswith('/cases/') else '/consultation/' if path.startswith('/consultation/') else path)}<main id="main-content">{content}</main>{footer()}</body></html>
+<link rel="stylesheet" href="/site.css">{CLARITY}</head><body class="site-page">{navigation('/cases/' if path.startswith('/cases/') else '/consultation/' if path.startswith('/consultation/') else '/guide/' if path.startswith('/guide/') else path)}<main id="main-content">{content}</main>{footer()}</body></html>
 '''
 
 
@@ -101,6 +105,7 @@ def case_gallery(rows, case_titles):
         else:
             groups.append('full')
         if '매복' in label: groups.append('impacted')
+        if '투명교정' in label: groups.append('aligner')
         return ' '.join(groups)
     ALSO_FULL = {'224342451500'}  # growth-stage case that is also a comprehensive (full) treatment
     chips = '<button type="button" data-g="all" class="on">전체</button>' + ''.join(f'<button type="button" data-g="{k}">{v}</button>' for k, v in CASE_GROUPS)
@@ -159,16 +164,63 @@ def archive(kind, rows, case_titles, page_number=1):
     return page(path,label,description,content,data)
 
 
+CONCERNS = [
+    ('/guide/surgery/', '주걱턱이나 얼굴 비대칭이 고민이에요', '교정만으로 가능한지, 수술이 필요한지'),
+    ('/guide/protrusion/', '입이 튀어나와 보여요', '앞니 각도, 턱뼈 위치, 그리고 옆모습의 균형'),
+    ('/guide/crowding/', '덧니가 있고 치아가 삐뚤어졌어요', '부족한 공간을 어디서, 얼마나 만들지'),
+    ('/guide/clear-aligner/', '투명교정으로 할 수 있을까요', '투명교정으로 충분한 경우와 브라켓이 나은 경우'),
+    ('/guide/kids/', '아이 교정, 언제 시작해야 할까요', '만 7세 첫 검진, 지금 시작할지 더 지켜볼지'),
+    ('/guide/adult/', '40대 이후에도 교정할 수 있나요', '나이는 숫자일 뿐, 잇몸이 중요한 이유'),
+]
+
+
+def concerns():
+    tiles = ''.join(f'<a class="concern-tile" href="{u}"><strong>{E(t)}</strong><span>{E(d)}</span><em>→</em></a>' for u, t, d in CONCERNS)
+    chips = ''.join(f'<a href="/guide/#{k}">{v} →</a>' for k, v in (('symptom', '증상별'), ('method', '치료 방법별'), ('people', '나이·상황별')))
+    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">전체 가이드 →</a></div><div class="concern-grid">{tiles}</div><div class="concern-more"><span>다른 고민도 찾아보세요</span>{chips}</div></section>'
+
+
+HOME_CONSULTS = ['224413505279', '224412518452', '224477407880', '224244031894', '224254639310', '224317625460']
+HOME_CASES = ['224491607359', '224367766837', '224342451500']
+
+
 def home(consultations, cases, case_titles):
-    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''' 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br>광명사거리에서 이어갑니다.</h1><p class="hero-career">교정과 전문의 손창한 · '''+CAREER_LINE+'''</p><p class="lead">대학병원에서 하던 대로 진단에 충분한 시간을 들이고, <br>치료 계획은 설명을 들으신 뒤 함께 정합니다. <br>상담부터 유지관리까지 직접 진료합니다.</p><p class="hero-location">'''+OPENING_ADDRESS+'''</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의사 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구 도보 1분</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
+    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''', 광명사거리역 3번 출구 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br><strong>광명사거리</strong>에서 이어갑니다.</h1><p class="lead">서울대학교치과병원 치과교정과 전임의 출신<br>보건복지부 인증 교정과 전문의 손창한</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의료진 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구<span class="m-only">, </span><br class="pc-only">투썸플레이스 건물 6층</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
     from case_duration import markup as _dur
     cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
-    rows = ''.join(f'<li><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><time datetime="{E(r["date"])}">{E(r["date"][:10].replace("-", "."))}</time></a></li>' for r in consultations[:4])
-    content += f'''<section class="big-statement"><div class="content-width"><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의사 소개 →</a></div></section>
+    by_id = {r['id']: r for r in consultations + cases}
+    names = dict(CONSULT_GROUPS); groups = json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
+    picks = [by_id[i] for i in HOME_CONSULTS if i in by_id]
+    rows = ''.join(f'<li><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><span class="consult-meta">{E(names.get(groups.get(r["id"], "").split()[0] if groups.get(r["id"]) else "", ""))}</span></a></li>' for r in picks)
+    case_picks = [by_id[i] for i in HOME_CASES if i in by_id]
+    def _card(r):
+        label, short = case_titles.get(r['id'], ('치료 증례', r['title']))
+        img = f'/images/case-grid/{r["id"]}.webp'
+        pic = f'<img src="{img}" alt="{E(short)} 치료 전 사진" loading="lazy" decoding="async">' if (_ROOT/img.lstrip('/')).exists() else ''
+        face = f'/images/case-grid/{r["id"]}-face.webp'
+        if pic and (_ROOT/face.lstrip('/')).exists(): pic += f'<img class="gal-alt" src="{face}" alt="{E(short)} 치료 전 얼굴 사진" loading="lazy" decoding="async">'
+        return f'<a class="gal-item" href="/{E(r["path"])}"><div class="gal-img{" has-img" if pic else ""}">{pic}</div><h2>{E(short)}</h2><p>{E(label)}</p></a>'
+    cards = ''.join(_card(r) for r in case_picks)
+    content += concerns() + '<section class="content-width big-section first-visit-section">' + first_visit(more=True) + '</section>' + f'''<section class="big-statement"><div class="content-width"><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의료진 소개 →</a></div></section>
 <section class="content-width big-section location-section" id="location">{location_block()}</section>
-<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol></section>
-<section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="big-case-grid">{cards}</div></section>'''
+<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol><a class="home-all" href="/consultation/">상담 일기 {len(consultations)}편 전체 보기 →</a></section>
+<section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="gal-grid">{cards}</div><a class="home-all" href="/cases/">치료 증례 {len(cases)}개 전체 보기 →</a><p class="case-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>'''
     return page('/','손창한 · 교정과 전문의',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 개원 예정. 진료 철학과 약력, 상담 일기와 치료 증례를 소개합니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'손창한 | 교정과 전문의','inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
+
+
+FIRST_VISIT = [
+    ('상담', '기본 X-ray와 입안 사진을 찍고, 지금 상태와 궁금한 점을 함께 이야기하는 시간.'),
+    ('정밀 검사 준비', '교정이 필요하면 추가 X-ray, 얼굴 사진, 구강 스캔 등 진단에 필요한 자료를 기록하는 절차.'),
+    ('다음 내원 시', '정밀 검사 결과를 바탕으로 진단과 치료 계획, 예상 기간을 설명드리고 함께 결정하는 시간.'),
+]
+
+
+def first_visit(heading_tag='h2', more=False):
+    arrow = '<i class="fv-line" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 1.5 L9.5 6 L2 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
+    steps = ''.join(f'<li><div class="fv-head"><span class="fv-dot">{n}</span>{arrow if n < len(FIRST_VISIT) else ""}</div><strong>{E(t)}</strong><p>{E(d)}</p></li>' for n, (t, d) in enumerate(FIRST_VISIT, 1))
+    link = '<a class="big-more" href="/opening/#first-visit">첫 방문 안내 →</a>' if more else ''
+    bring = '' if more else '<p class="first-visit-bring"><strong>오실 때</strong> 복용 중인 약을 알려주시고, 다른 치과에서 찍은 X-ray나 이전 교정 기록이 있다면 가져와 주세요. 아이는 보호자와 함께 와 주세요.</p>'
+    return f'<div class="big-bar"><{heading_tag} class="big-heading">처음 오시면</{heading_tag}>{link}</div><p class="first-visit-lead">첫날 바로 치료를 정하지 않습니다. 검사 결과를 충분히 본 뒤 설명드립니다.</p><div class="fv-flow"><ol>{steps}</ol></div>{bring}'
 
 
 def location_block(heading_tag='h2'):
@@ -180,16 +232,58 @@ def location_block(heading_tag='h2'):
 def opening():
     hours = '<br>'.join(f'<span class="hours-day">{d}</span> {h}' for d, h in OPENING_HOURS)
     areas = ''.join(f'<div><span>{a}</span><h3>{t}</h3><p>{d}</p></div>' for a, t, d in CARE_AREAS)
-    content = f'''<section class="gal-head"><div class="content-width"><h1>개원 안내</h1><p>{OPENING_MONTH}, 광명사거리역 3번 출구 앞에 교정 진료만 하는 치과를 엽니다. 교정과 전문의 손창한이 직접 진료합니다.</p></div></section><section class="content-width credentials-section opening-facts-section doc-page"><h2 class="big-heading">진료 안내</h2><dl class="profile-facts"><div><dt>개원</dt><dd>{OPENING_MONTH} 개원 예정</dd></div><div><dt>위치</dt><dd>{OPENING_ADDRESS}<br>{OPENING_WALK}</dd></div><div><dt>진료</dt><dd>치과교정과 전문의 손창한 원장 직접 진료</dd></div><div id="hours"><dt>진료 시간 (예정)</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>예약 방법과 전화번호는 개원 전에 이 페이지에서 안내해 드리겠습니다.</dd></div></dl></section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width care-areas doc-page" id="care"><h2 class="big-heading">진료 분야</h2><p class="care-areas-lead">교정 진료만 합니다.</p><div class="care-grid">{areas}</div></section><section class="principles doc-page"><div class="content-width"><h2 class="big-heading">진료 방식</h2><div class="principle-grid"><div><span>01</span><h3>치료 전 설명</h3><p>치료를 시작하기 전에 진단 결과, 치료 방법, 예상 기간과 비용, 부작용 가능성을 설명합니다.</p></div><div><span>02</span><h3>치료 계획 결정</h3><p>발치와 비발치처럼 선택지가 있으면 각 치료 계획을 비교해 설명하고, 환자와 상의해 정합니다.</p></div><div><span>03</span><h3>유지관리</h3><p>장치를 뗀 뒤에도 정기적으로 내원해 유지장치와 치열 상태를 확인합니다.</p></div></div></div></section><section class="content-width opening-note"><p class="case-note">개원 일정과 세부 정보는 준비 상황에 따라 바뀔 수 있으며, 확정되는 대로 이 페이지에 안내하겠습니다.</p></section>'''
+    content = f'''<section class="gal-head"><div class="content-width"><h1>개원 안내</h1><p>{OPENING_MONTH}, 광명사거리역 3번 출구 앞에 교정 진료만 하는 치과를 엽니다. 교정과 전문의 손창한이 직접 진료합니다.</p></div></section><section class="content-width credentials-section opening-facts-section doc-page"><h2 class="big-heading">진료 안내</h2><dl class="profile-facts"><div><dt>개원</dt><dd>{OPENING_MONTH} 개원 예정</dd></div><div><dt>위치</dt><dd>{OPENING_ADDRESS}<br>{OPENING_WALK}</dd></div><div><dt>진료</dt><dd>치과교정과 전문의 손창한 원장 직접 진료</dd></div><div id="hours"><dt>진료 시간 (예정)</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>예약 방법과 전화번호는 개원 전에 이 페이지에서 안내해 드리겠습니다.</dd></div></dl></section><section class="content-width big-section doc-page" id="first-visit">{first_visit()}</section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width care-areas doc-page" id="care"><h2 class="big-heading">진료 분야</h2><p class="care-areas-lead">교정 진료만 합니다.</p><div class="care-grid">{areas}</div></section><section class="principles doc-page"><div class="content-width"><h2 class="big-heading">진료 방식</h2><div class="principle-grid"><div><span>01</span><h3>치료 전 설명</h3><p>치료를 시작하기 전에 진단 결과, 치료 방법, 예상 기간과 비용, 부작용 가능성을 설명합니다.</p></div><div><span>02</span><h3>치료 계획 결정</h3><p>발치와 비발치처럼 선택지가 있으면 각 치료 계획을 비교해 설명하고, 환자와 상의해 정합니다.</p></div><div><span>03</span><h3>유지관리</h3><p>장치를 뗀 뒤에도 정기적으로 내원해 유지장치와 치열 상태를 확인합니다.</p></div></div></div></section><section class="content-width opening-note"><p class="case-note">개원 일정과 세부 정보는 준비 상황에 따라 바뀔 수 있으며, 확정되는 대로 이 페이지에 안내하겠습니다.</p></section>'''
     return page('/opening/','개원 안내',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 교정 전문 치과 개원 예정. 위치와 진료 안내.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'개원 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
 
 
+def medical_info():
+    content = '''<section class="gal-head"><div class="content-width"><h1>의료정보 이용 안내</h1><p>이 사이트의 글이 어떻게 만들어지고, 어떻게 읽으시면 좋은지 안내합니다.</p></div></section>
+<section class="content-width big-section doc-page medical-info"><h2 class="big-heading">누가 쓰고 검토하나요</h2><p>상담 일기, 치료 증례, 진료 가이드는 치과교정과 전문의 손창한이 직접 쓰고 검토합니다. 진료 가이드에는 최종 확인 시점을 함께 적고, 내용이 바뀌면 날짜를 고칩니다.</p>
+<h2 class="big-heading">어떤 근거로 쓰나요</h2><p>교정학 교과서와 학술 문헌, 학회 권고, 진료 경험을 바탕으로 씁니다. 근거가 분명하지 않은 내용은 단정하지 않고, 개인에 따라 달라질 수 있는 부분은 그렇다고 적습니다.</p>
+<h2 class="big-heading">일반 정보이며 진단을 대신하지 않습니다</h2><p>이 사이트의 글은 이해를 돕기 위한 일반적인 정보입니다. 치료가 필요한지, 어떤 방법이 맞는지, 기간과 비용은 직접 검사한 뒤에 정해집니다.</p>
+<h2 class="big-heading">치료 증례에 대해</h2><p>치료 증례는 서울대학교치과병원에서 진료한 증례입니다. 개인을 알아볼 수 있는 정보는 가렸으며, 같은 결과를 보장하지 않습니다. 교정치료는 치근흡수, 잇몸퇴축, 충치, 재발 등의 부작용이 생길 수 있습니다.</p>
+<h2 class="big-heading">틀린 내용을 발견하셨다면</h2><p>잘못된 정보나 바뀐 내용을 발견하시면 <a href="https://pf.kakao.com/_dvxkeX/chat" target="_blank" rel="noopener noreferrer">카카오톡</a>으로 알려주세요. 확인 후 고치겠습니다. 개인 진료 기록이나 사진은 공개된 곳에 올리지 말아 주세요.</p>
+<p class="case-note">최종 확인 2026년 12월</p></section>'''
+    data = {'@type': 'WebPage', 'url': BASE + '/medical-info/', 'name': '의료정보 이용 안내', 'inLanguage': 'ko-KR', 'dateModified': '2026-12-15'}
+    return page('/medical-info/', '의료정보 이용 안내', '손창한 교정과 전문의 사이트의 글을 누가 쓰고 검토하는지, 근거와 이용 시 유의할 점을 안내합니다.', content, data)
+
+
 def doctor():
-    content = '''<section class="gal-head"><div class="content-width"><h1>의사 소개</h1><p>교정과 전문의 손창한 · 서울대학교치과병원 치과교정과 임상강사 · 치의학박사</p></div></section><section class="content-width doctor-layout doc-page" id="philosophy"><div class="doctor-portrait"><img src="/images/profile-outdoor.jpg" alt="교정과 전문의 손창한" decoding="async"></div><div><h2 class="big-heading">먼저 당신을 이해하고,<br>함께 답을 찾습니다.</h2><div class="doctor-letter"><p>비슷한 치열이라도 교정을 고민하는 이유는 저마다 다릅니다. 먼저 당신을 이해하고, 그 이해를 바탕으로 진단합니다.</p><p>치료를 시작할 때는 충분히 이해하고,<br>치료를 마칠 때는 서로 납득할 수 있는 것.</p><p>그리고 몇 년 뒤 정기검진에서<br>웃으며 다시 만날 수 있는 것.</p><p>저에게는, 그것이 좋은 교정입니다.</p></div></div></section><section class="content-width credentials-section doc-page" id="profile"><h2 class="big-heading">약력</h2><dl class="profile-facts"><div><dt>전문의</dt><dd>보건복지부 인증 치과교정과 전문의</dd></div><div><dt>현재</dt><dd>서울대학교치과병원 치과교정과 임상강사</dd></div><div><dt>수련</dt><dd>서울대학교치과병원 인턴<br>서울대학교치과병원 치과교정과 전공의 수료</dd></div><div><dt>학위</dt><dd>서울대학교 치의학대학원 치과교정학 박사</dd></div></dl></section><section class="principles doc-page" id="principles"><div class="content-width"><h2 class="big-heading">진료의 원칙</h2><div class="principle-grid"><div><span>01</span><h3>모든 판단에는 이유가 있습니다.</h3><p>발치와 비발치, 장치의 선택, 치료의 방향까지. 충분한 근거 위에서 판단하고 그 이유를 설명합니다.</p></div><div><span>02</span><h3>치료는 함께 결정합니다.</h3><p>충분한 설명을 바탕으로 치료의 방향을 함께 고민합니다. 환자가 무엇을 궁금해하는지 놓치지 않습니다.</p></div><div><span>03</span><h3>장치를 떼는 날이 끝이 아닙니다.</h3><p>장치를 제거한 뒤에도 유지와 변화를 함께 살핍니다.</p></div></div></div></section>'''
-    return page('/doctor/','의사 소개','교정과 전문의 손창한의 진료 철학과 약력. 서울대학교치과병원 치과교정과 임상강사, 치의학박사.',content,{'@type':'ProfilePage','url':BASE+'/doctor/','name':'교정과 전문의 손창한 소개','mainEntity':{'@id':BASE+'/#author'}})
+    content = '''<section class="gal-head"><div class="content-width"><h1>의료진 소개</h1><p class="doc-intro">손창한 원장은 서울대학교 치과대학을 수석 졸업하고, 서울대학교치과병원에서 치과교정과 전문의 수련을 마쳤습니다. 매년 배출되는 치과의사 가운데 <strong>0.5%<sup><a href="#note-1">1</a></sup></strong>만 거치는 과정입니다.</p></div></section><section class="content-width doctor-layout doc-page" id="philosophy"><div class="doctor-portrait"><img src="/images/profile-outdoor.jpg" alt="교정과 전문의 손창한" decoding="async"></div><div><h2 class="big-heading">먼저 당신을 이해하고,<br>함께 답을 찾습니다.</h2><div class="doctor-letter"><p>비슷한 치열이라도 교정을 고민하는 이유는 저마다 다릅니다. 먼저 당신을 이해하고, 그 이해를 바탕으로 진단합니다.</p><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p>그리고 몇 년 뒤 정기검진에서<br>웃으며 다시 만날 수 있는 것.</p><p>저에게는, 그것이 좋은 교정입니다.</p></div></div></section><section class="content-width credentials-section doc-page" id="profile"><h2 class="big-heading">약력</h2><dl class="profile-facts"><div><dt>학력</dt><dd>서울대학교 치과대학 수석 졸업 (총장상 수상)</dd></div><div><dt>전문의</dt><dd>보건복지부 인증 치과교정과 전문의</dd></div><div><dt>현재</dt><dd>서울대학교치과병원 치과교정과 임상강사</dd></div><div><dt>수련</dt><dd>서울대학교치과병원 인턴<br>서울대학교치과병원 치과교정과 전공의 수료</dd></div><div><dt>학위</dt><dd>서울대학교 치의학대학원 치과교정학 박사</dd></div></dl><p class="doc-note" id="note-1"><sup>1</sup> 매년 전국 11개 치과대학에서 배출되는 치과의사는 약 800명입니다. 그 가운데 서울대학교치과병원 치과교정과에서 수련받을 수 있는 교정과 전문의는 전국에서 단 4명입니다.</p></section><section class="principles doc-page" id="principles"><div class="content-width"><h2 class="big-heading">진료의 원칙</h2><div class="principle-grid"><div><span>01</span><h3>모든 판단에는 이유가 있습니다.</h3><p>발치와 비발치, 장치의 선택, 치료의 방향까지. 충분한 근거 위에서 판단하고 그 이유를 설명합니다.</p></div><div><span>02</span><h3>치료는 함께 결정합니다.</h3><p>충분한 설명을 바탕으로 치료의 방향을 함께 고민합니다. 환자가 무엇을 궁금해하는지 놓치지 않습니다.</p></div><div><span>03</span><h3>장치를 떼는 날이 끝이 아닙니다.</h3><p>장치를 제거한 뒤에도 유지와 변화를 함께 살핍니다.</p></div></div></div></section>'''
+    return page('/doctor/','의료진 소개','교정과 전문의 손창한의 진료 철학과 약력. 서울대학교 치과대학 수석 졸업, 서울대학교치과병원 치과교정과 전문의 수련, 치의학박사.',content,{'@type':'ProfilePage','url':BASE+'/doctor/','name':'교정과 전문의 손창한 소개','mainEntity':{'@id':BASE+'/#author'}})
 
 
-def decorate_article(text, active):
+def _guide_maps():
+    import guide_pages
+    names = {f'/guide/{g["slug"]}/': g['menu'] + ' 가이드' for g in guide_pages.GUIDES}
+    by_post = {}
+    for key in ('start', 'consults'):
+        for g in guide_pages.GUIDES:
+            for i in g[key]:
+                by_post.setdefault(i, f'/guide/{g["slug"]}/')
+    by_post.update({i: f'/guide/{slug}/' for i, slug in guide_pages.PRIMARY.items()})
+    return names, by_post
+
+
+def related_block(row, consultations):
+    groups = json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
+    mine = set(groups.get(row['id'], '').split())
+    picks = [r for r in consultations if r['id'] != row['id'] and mine & set(groups.get(r['id'], '').split())][:4]
+    GUIDE_NAMES, by_post = _guide_maps()
+    guide = by_post.get(row['id'])
+    if not picks and not guide: return ''
+    items = ''.join(f'<li><a href="/{E(r["path"])}">{E(r["title"])}</a></li>' for r in picks)
+    g = f'<p class="related-guide"><a href="{guide}">{E(GUIDE_NAMES[guide])} →</a></p>' if guide else ''
+    return f'<aside class="related-posts" data-related><h2>함께 읽으면 좋은 글</h2>{g}<ul>{items}</ul></aside>'
+
+
+def faq_ld(row):
+    if not row['title'].rstrip().endswith('?'): return ''
+    data = {'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':row['title'],'acceptedAnswer':{'@type':'Answer','text':row['summary']}}]}
+    return '<script type="application/ld+json" data-faq>'+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'</script>'
+
+
+def decorate_article(text, active, row=None, consultations=None):
     # Safe shell-only changes: keep all original clinical prose and images intact.
     text = text.replace(BASE+'/#about',BASE+'/doctor/').replace('href="/#about"','href="/doctor/"').replace('href="../index.html#about"','href="/doctor/"')
     if '/site.css' not in text: text = text.replace('</head>','<link rel="stylesheet" href="/site.css"></head>')
@@ -201,6 +295,18 @@ def decorate_article(text, active):
     text = re.sub(r'<div[^>]*class="fab"[^>]*>.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<script>\(function\(\)\{var n=document\.querySelectorAll\("\.site-nav a"\).*?</script>', '', text, flags=re.S)
     text = re.sub(r'<body[^>]*>', '<body class="article-page">'+navigation(active), text, count=1)
+    text = re.sub(r'<aside[^>]*class="related-posts"[^>]*>.*?</aside>', '', text, flags=re.S)
+    text = re.sub(r'<script[^>]*\bdata-faq\b[^>]*>.*?</script>', '', text, flags=re.S)
+    text = re.sub(r'<script[^>]*\bdata-clarity\b[^>]*>.*?</script>', '', text, flags=re.S)
+    text = text.replace('</head>', CLARITY + '</head>', 1)
+    if row is not None and row.get('category') == 'consultation':
+        text = text.replace('</head>', faq_ld(row)+'</head>', 1)
+        block = related_block(row, consultations or [])
+        if block and '</article>' in text: text = text.replace('</article>', block+'</article>', 1)
+        elif block:
+            from bs4 import BeautifulSoup as _BS
+            doc = _BS(text, 'html.parser'); wrap = doc.select_one('.wrap')
+            if wrap: wrap.append(_BS(block, 'html.parser')); text = str(doc)
     if 'id="main-content"' not in text:
         text = text.replace('<main>','<main id="main-content">',1) if '<main>' in text else text.replace('<div class="wrap">','<div class="wrap" id="main-content" role="main">',1)
     return text
@@ -213,6 +319,8 @@ def build(root, consultations, cases, case_titles, *, include_homepage=True):
     (root/'doctor/index.html').write_text(doctor())
     (root/'opening').mkdir(exist_ok=True)
     (root/'opening/index.html').write_text(opening())
+    (root/'medical-info').mkdir(exist_ok=True)
+    (root/'medical-info/index.html').write_text(medical_info())
     for kind, rows, directory in [('consultation',consultations,'consultation'),('case',cases,'cases')]:
         for number in range(1,2):
             destination=root/directory/('index.html' if number==1 else f'page/{number}/index.html')
@@ -220,4 +328,6 @@ def build(root, consultations, cases, case_titles, *, include_homepage=True):
             destination.write_text(archive(kind,rows,case_titles,number))
     for row in consultations+cases:
         path = root/row['path']
-        if path.exists(): path.write_text(decorate_article(path.read_text(), '/cases/' if row['category']=='case' else '/consultation/'))
+        if path.exists(): path.write_text(decorate_article(path.read_text(), '/cases/' if row['category']=='case' else '/consultation/', row, consultations))
+    import guide_pages
+    guide_pages.build(root, consultations+cases, case_titles, page, E, BASE)
