@@ -393,3 +393,10 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .site-header-inner{gap:20px}.site-nav{gap:26px}
 @media(max-width:1280px){.site-nav{gap:20px}}
 @media(max-width:430px){.site-header .site-nav{gap:2px;justify-content:space-between}.site-header .site-nav a{font-size:13.5px}}
+/* Brand: official logo image + branch badge matching network style */
+.site-header .site-brand.clinic-brand{gap:10px;align-items:flex-start}
+.cb-logo{display:block;height:50px;width:auto}
+.site-header .site-brand.clinic-brand .cb-branch{align-self:flex-start;margin-top:9px;height:20px;padding:0 9px;border-radius:6px;background:#95becb;color:#fff;font:500 13px/20px "Noto Sans KR","Pretendard Variable",Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:0}
+@media(max-width:620px){.cb-logo{height:38px}.site-header .site-brand.clinic-brand .cb-branch{margin-top:7px;height:16px;line-height:16px;font-size:11px;padding:0 7px}}
+.m-cta{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.m-cta a{min-height:46px!important;font-size:14px!important;padding:0 4px!important}

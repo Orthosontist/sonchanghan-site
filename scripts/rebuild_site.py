@@ -173,7 +173,7 @@ def render(row,body):
     label='교정증례' if row['category']=='case' else '상담일기'; section='cases' if row['category']=='case' else 'consultation'; data,image,citations=schema(row,body); url=BASE+'/'+row['path']; body=clean_article_body(row,body)
     sources=''
     if citations:sources='<section class="sources"><h2>근거와 출처</h2><ul>'+''.join('<li><a href="'+E(link)+'" target="_blank" rel="noopener noreferrer">'+E(urlsplit(link).hostname or link)+' ↗</a></li>' for link in citations)+'</ul></section>'
-    meta='<title>'+E(row['title'])+' | 손창한 교정과 전문의</title><meta name="description" content="'+E(row['summary'])+'"><meta name="author" content="손창한"><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="'+E(row['title'])+'"><meta property="og:description" content="'+E(row['summary'])+'"><meta property="og:url" content="'+url+'">'+(('<meta property="og:image" content="'+E(image)+'">') if image else '')+'<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'</script>'
+    meta='<title>'+E(row['title'])+' | 서울클리어치과교정과 광명점</title><meta name="description" content="'+E(row['summary'])+'"><meta name="author" content="손창한"><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="'+E(row['title'])+'"><meta property="og:description" content="'+E(row['summary'])+'"><meta property="og:url" content="'+url+'">'+(('<meta property="og:image" content="'+E(image)+'">') if image else '')+'<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'</script>'
     return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="stylesheet" href="/journal/style.css"><link rel="stylesheet" href="/journal/ai-readable.css"></head><body><header><a href="/">Dr. Son Chang Han</a><a href="/'+section+'/">'+label+' 목록</a></header><main><article><p class="eyebrow">'+('Clinical Case' if section=='cases' else 'Consultation Journal')+' · 손창한의 기록</p><h1>'+E(row['title'])+'</h1><p class="meta"><time datetime="'+E(row['date'])+'">'+E(row['date'][:10])+'</time> · <a href="/#about">교정과 전문의 손창한</a> · 홈페이지 업데이트 <time datetime="'+row['updated']+'">'+row['updated']+'</time></p><aside class="answer-box"><span>'+('증례 요약' if section=='cases' else '핵심 답변')+'</span><p>'+E(row['summary'])+'</p>'+duration_markup(row, include_note=True)+'</aside><div class="body">'+body+'</div>'+sources+'<aside class="author-card"><strong>작성자 · 손창한</strong><p>보건복지부 인증 치과교정과 전문의 · 치의학박사<br>서울대학교치과병원 치과교정과 임상강사</p></aside><footer><p>네이버 블로그에 게시한 글을 바탕으로 홈페이지에서 분류·요약한 기록입니다.</p><a href="'+row['source']+'" target="_blank" rel="noopener noreferrer">네이버 원문 보기 ↗</a><p><a href="/'+section+'/">← '+label+' 전체 보기</a></p></footer></article></main><script src="/journal/lightbox.js" defer></script></body></html>'
 
 def enhance_legacy(row,text):
@@ -197,18 +197,18 @@ def enhance_legacy(row,text):
     block=re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
     if block:
         try:
-            data=json.loads(block.group(1)); body=re.search(r'<div class="body">(.*)</div>',text,re.S); data.update(schema(row,body.group(1) if body else '')[0]); data['name']=row['title']+' | 손창한 교정과 전문의'; encoded=json.dumps(data,ensure_ascii=False).replace('</','<\\/'); text=text[:block.start(1)]+encoded+text[block.end(1):]
+            data=json.loads(block.group(1)); body=re.search(r'<div class="body">(.*)</div>',text,re.S); data.update(schema(row,body.group(1) if body else '')[0]); data['name']=row['title']+' | 서울클리어치과교정과 광명점'; encoded=json.dumps(data,ensure_ascii=False).replace('</','<\\/'); text=text[:block.start(1)]+encoded+text[block.end(1):]
         except json.JSONDecodeError:pass
     text=re.sub(r'(<meta name="description" content=")[^"]*(")',r'\1'+E(row['summary'])+r'\2',text,count=1)
     text=re.sub(r'(<meta property="og:description" content=")[^"]*(")',r'\1'+E(row['summary'])+r'\2',text,count=1)
     if row['id'] in TITLE_FIX:
-        page_title=E(row['title'])+' | 손창한 교정과 전문의'
+        page_title=E(row['title'])+' | 서울클리어치과교정과 광명점'
         text=re.sub(r'<title>.*?</title>','<title>'+page_title+'</title>',text,count=1,flags=re.S)
         text=re.sub(r'(<meta property="og:title" content=")[^"]*(")',r'\1'+E(row['title'])+r'\2',text,count=1)
         text=re.sub(r'<h1>.*?</h1>','<h1>'+E(row['title'])+'</h1>',text,count=1,flags=re.S)
     if row['id'] in COPY:
         doc=BeautifulSoup(text,'html.parser')
-        doc.title.string=row['title']+' | 손창한 교정과 전문의'
+        doc.title.string=row['title']+' | 서울클리어치과교정과 광명점'
         doc.h1.string=row['title']
         og=doc.select_one('meta[property="og:title"]')
         if og:og['content']=row['title']
@@ -252,8 +252,8 @@ def update_home(consultations,cases):
 
 def archive(kind,rows):
     is_case=kind=='case'; label='교정증례' if is_case else '상담일기'; section='cases' if is_case else 'consultation'; description='진단과 치료계획, 선택의 이유와 결과를 기록한 손창한 교정과 전문의의 교정증례입니다.' if is_case else '진료실에서 자주 만나는 교정 질문에 손창한 교정과 전문의가 먼저 답하고 그 이유를 설명합니다.'; url=BASE+'/'+section+'/'
-    data={'@context':'https://schema.org','@type':'CollectionPage','name':label+' | 손창한 교정과 전문의','description':description,'url':url,'inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}}
-    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+label+' | 손창한 교정과 전문의</title><meta name="description" content="'+description+'"><link rel="canonical" href="'+url+'"><script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script><link rel="stylesheet" href="/journal/style.css"><link rel="stylesheet" href="/journal/ai-readable.css"></head><body><header><a href="/">Dr. Son Chang Han</a><a href="/'+('consultation' if is_case else 'cases')+'/">'+('상담일기' if is_case else '교정증례')+'</a></header><main><p class="eyebrow">'+('Clinical Cases' if is_case else 'Consultation Journal')+'</p><h1>'+label+'</h1><p class="intro">'+description+'</p><div class="archive archive-rich '+('case-archive' if is_case else 'consultation-archive')+'">'+''.join(card(row) for row in rows)+'</div></main></body></html>'
+    data={'@context':'https://schema.org','@type':'CollectionPage','name':label+' | 서울클리어치과교정과 광명점','description':description,'url':url,'inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}}
+    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+label+' | 서울클리어치과교정과 광명점</title><meta name="description" content="'+description+'"><link rel="canonical" href="'+url+'"><script type="application/ld+json">'+json.dumps(data,ensure_ascii=False)+'</script><link rel="stylesheet" href="/journal/style.css"><link rel="stylesheet" href="/journal/ai-readable.css"></head><body><header><a href="/">Dr. Son Chang Han</a><a href="/'+('consultation' if is_case else 'cases')+'/">'+('상담일기' if is_case else '교정증례')+'</a></header><main><p class="eyebrow">'+('Clinical Cases' if is_case else 'Consultation Journal')+'</p><h1>'+label+'</h1><p class="intro">'+description+'</p><div class="archive archive-rich '+('case-archive' if is_case else 'consultation-archive')+'">'+''.join(card(row) for row in rows)+'</div></main></body></html>'
 
 def normalize_consultation_source(text, row):
     doc = BeautifulSoup(text, 'html.parser')
