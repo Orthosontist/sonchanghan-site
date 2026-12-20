@@ -631,3 +631,4 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .site-page .mf-hero h1{font-size:clamp(34px,9vw,52px);font-weight:700;line-height:1.35;margin:0 0 18px}
 .mf-hero h1 strong{padding:0 12px}
 .mf-sub{font-size:clamp(16px,4.2vw,19px);color:#4a525c;margin:0 0 40px}
+.mf-sub{font-size:clamp(15px,3.9vw,18px);line-height:1.75;word-break:keep-all}
