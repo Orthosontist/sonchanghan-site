@@ -400,3 +400,21 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 @media(max-width:620px){.cb-logo{height:38px}.site-header .site-brand.clinic-brand .cb-branch{margin-top:7px;height:16px;line-height:16px;font-size:11px;padding:0 7px}}
 .m-cta{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
 .m-cta a{min-height:46px!important;font-size:14px!important;padding:0 4px!important}
+/* Before/after case marquee (right → left) */
+.ba-section{padding:96px 0 0}
+.ba-marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ba-track{display:flex;gap:20px;width:max-content;animation:ba-flow 70s linear infinite}
+.ba-marquee:hover .ba-track{animation-play-state:paused}
+@keyframes ba-flow{to{transform:translateX(calc(-50% - 10px))}}
+.ba-item{flex:none;width:440px;color:var(--ink);text-decoration:none}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden}
+.ba-pair figure{position:relative;margin:0;aspect-ratio:4/3;background:#eee}
+.ba-pair img{width:100%;height:100%;object-fit:cover;display:block}
+.ba-pair figcaption{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:999px;background:#0008;color:#fff;font-size:12px;font-weight:600}
+.ba-pair figure+figure figcaption{background:#65aac3}
+.ba-item span{display:block;margin-top:12px;font-size:16px;font-weight:600}
+.ba-section .case-note{margin-top:20px}
+.ft-fax{font-size:.85em;color:#9aa0a8}
+@media(max-width:620px){.ba-section{padding-top:64px}.ba-item{width:300px}.ba-track{gap:12px;animation-duration:50s}@keyframes ba-flow{to{transform:translateX(calc(-50% - 6px))}}}
+@media(prefers-reduced-motion:reduce){.ba-track{animation:none}.ba-marquee{overflow-x:auto}}
+.ba-marquee{position:relative;z-index:6}

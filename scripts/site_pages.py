@@ -16,9 +16,10 @@ OPENING_PLACE = '광명사거리역(7호선) 3번 출구 · 해솔빌딩 6층'
 # Change '현' to '전' when the fellowship ends (before the March 2027 opening).
 CAREER_LINE = '현 서울대학교치과병원 치과교정과 임상강사'
 SITE_NAME = '서울클리어치과교정과 광명점'
-CLINIC_PHONE = '[대표번호]'
+CLINIC_PHONE = '02-2612-2828'
+CLINIC_FAX = '02-2612-2829'
 NAVER_BOOKING = '#'  # 네이버 예약 링크 (개원 시 입력)
-BIZ_NO = '[사업자등록번호]'
+BIZ_NO = '385-30-01907'
 OPENING_ADDRESS = '경기도 광명시 광명로 896, 해솔빌딩 6층'
 OPENING_WALK = '광명사거리역(7호선) 3번 출구에서 도보 1분'
 OPENING_MAP_QUERY = '광명로 896 해솔빌딩'
@@ -53,13 +54,13 @@ def navigation(active):
     mcta = '<div class="m-cta"><a href="tel:'+CLINIC_PHONE+'">전화</a><a href="/opening/#location">오시는 길</a><a href="'+NAVER_BOOKING+'">네이버 예약</a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" class="m-cta-kakao">카카오톡</a></div>'
     fab = mcta + '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 문의" title="카카오톡 문의" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
-    emblem_file = None  # 병원 사이트에서는 서울대 엠블럼을 쓰지 않음
+    emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
     return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand clinic-brand" href="/" aria-label="서울클리어치과교정과 광명점 홈"><img class="cb-logo" src="/images/seoulclear-logo.png" alt="서울 클리어 교정치과" width="618" height="111"><span class="cb-branch">광명점</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><a class="cb-network" href="https://seoulclear.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>공용 홈페이지</a><div class="header-ctas"><a class="header-cta" href="/opening/#location">오시는 길</a><a class="header-cta" href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
 
 
 def footer():
-    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표원장 손창한 · 사업자등록번호 '+BIZ_NO+' · 대표전화 '+CLINIC_PHONE+'</p><p>'+OPENING_ADDRESS+'</p></div><a href="/opening/">진료 안내</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
+    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p></div><a href="/opening/">진료 안내</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
 
 
 def person():
@@ -185,11 +186,12 @@ def concerns():
 
 
 HOME_CONSULTS = ['224413505279', '224412518452', '224477407880', '224244031894', '224254639310', '224317625460']
+HOME_BA = ['224342451500', '224379790553', '224353239670', '224348849201', '224363724085', '224347421988', '224367766837']
 HOME_CASES = ['224491607359', '224367766837', '224342451500']
 
 
 def home(consultations, cases, case_titles):
-    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">광명사거리역 3번 출구 · 교정 진료</p><h1 class="opening-hero-title"><strong>교정만</strong> 진료하는 치과,<br>처음 상담한 원장이 <strong>끝까지</strong> 봅니다.</h1><p class="lead">서울대학교치과병원 치과교정과 전임의 출신<br> 보건복지부 인증 교정과 전문의 손창한</p><div class="hero-actions"><a class="primary-link" href="'''+NAVER_BOOKING+'''">네이버 예약</a><a class="secondary-link" href="/opening/">진료 안내</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>위치</small><strong>광명사거리역 3번 출구<span class="m-only">, </span><br class="pc-only">투썸플레이스 건물 6층</strong></div><div><small>진료 시간</small><strong>월·수 야간진료 · 토요일 진료</strong></div><div><small>대표전화</small><strong>'''+CLINIC_PHONE+'''</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''
+    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">광명사거리역 3번 출구</p><h1 class="opening-hero-title">교정과 전문의 <strong>손창한</strong></h1><p class="lead">서울대학교치과병원 치과교정과 전임의 출신</p><div class="hero-actions"><a class="primary-link" href="'''+NAVER_BOOKING+'''">네이버 예약</a><a class="secondary-link" href="/opening/">진료 안내</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>위치</small><strong>광명사거리역 3번 출구<span class="m-only">, </span><br class="pc-only">투썸플레이스 건물 6층</strong></div><div><small>진료 시간</small><strong>월·수 야간진료 · 토요일 진료</strong></div><div><small>대표전화</small><strong><a href="tel:'''+CLINIC_PHONE+'''">'''+CLINIC_PHONE+'''</a></strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''
     from case_duration import markup as _dur
     cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
     by_id = {r['id']: r for r in consultations + cases}
@@ -205,10 +207,14 @@ def home(consultations, cases, case_titles):
         if pic and (_ROOT/face.lstrip('/')).exists(): pic += f'<img class="gal-alt" src="{face}" alt="{E(short)} 치료 전 얼굴 사진" loading="lazy" decoding="async">'
         return f'<a class="gal-item" href="/{E(r["path"])}"><div class="gal-img{" has-img" if pic else ""}">{pic}</div><h2>{E(short)}</h2><p>{E(label)}</p></a>'
     cards = ''.join(_card(r) for r in case_picks)
-    content += concerns() + '<section class="content-width big-section first-visit-section">' + first_visit(more=True) + '</section>' + f'''<section class="big-statement"><div class="content-width"><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의료진 소개 →</a></div></section>
+    def _ba(r):
+        label, short = case_titles.get(r['id'], ('치료 증례', r['title']))
+        return f'<a class="ba-item" href="/{E(r["path"])}"><div class="ba-pair"><figure><img src="/images/case-ba/{r["id"]}-b.webp" alt="{E(short)} 치료 전" loading="lazy" decoding="async"><figcaption>전</figcaption></figure><figure><img src="/images/case-ba/{r["id"]}-a.webp" alt="{E(short)} 치료 후" loading="lazy" decoding="async"><figcaption>후</figcaption></figure></div><span>{E(short)}</span></a>'
+    ba = ''.join(_ba(by_id[i]) for i in HOME_BA if i in by_id and (_ROOT/f'images/case-ba/{i}-a.webp').exists())
+    marquee = f'''<section class="ba-section"><div class="content-width big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="ba-marquee"><div class="ba-track">{ba}{ba.replace('<a class="ba-item"','<a aria-hidden="true" tabindex="-1" class="ba-item"')}</div></div><p class="content-width case-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>'''
+    content += marquee + concerns() + f'''<section class="big-statement"><div class="content-width"><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의료진 소개 →</a></div></section>
 <section class="content-width big-section location-section" id="location">{location_block()}</section>
-<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol><a class="home-all" href="/consultation/">상담 일기 {len(consultations)}편 전체 보기 →</a></section>
-<section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">전체 보기 →</a></div><div class="gal-grid">{cards}</div><a class="home-all" href="/cases/">치료 증례 {len(cases)}개 전체 보기 →</a><p class="case-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>'''
+<section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol></section>'''
     return page('/','광명사거리역 교정치과',f'{SITE_NAME}. 광명사거리역 3번 출구, 교정과 전문의 손창한 원장이 진단부터 유지관리까지 직접 진료하는 교정 치과입니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':SITE_NAME,'inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
 
 
