@@ -52,7 +52,7 @@ CLARITY = '<script data-clarity>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(
 def navigation(active):
     links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == active else '') + f'>{label}</a>' for url, label in NAV)
     mega = ''.join('<div>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in SUBMENU.get(url, [])) + '</div>' for url, _ in NAV)
-    fab = '<a class="talk-card" href="'+NAVER_TALK+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h.01M12 9h.01M16 9h.01"/></svg><strong>간편 1:1 상담</strong><span>나도 교정이<br>필요할까요?</span><em>문의하기</em></a>'
+    fab = '<a class="talk-card" href="'+NAVER_TALK+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M9 8v3M15 8v3"/></svg><strong>간편 1:1 상담</strong></a>'
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
@@ -205,13 +205,13 @@ def home(consultations, cases, case_titles):
     ba = ''.join(_ba(by_id[i]) for i in HOME_BA if i in by_id and (_ROOT/f'images/case-ba/{i}-a.webp').exists())
     tiles = ''.join(f'<a class="mf-tile mf-t{k}" href="{u}"><span class="mf-tile-no">0{k}</span><strong>{t}</strong><small>{E(d)}</small><i>→</i></a>' for k,(u,t,d) in enumerate(HOME_CONCERNS,1))
     content = f'''<div class="mf">
-<section class="mf-hero"><p class="mf-hello">언제 오시든,</p><h1>당신은 <strong>\'좋은\' 교정 치료</strong>를<br>받을 수 있습니다.</h1>
+<section class="mf-hero"><p class="mf-hello">언제 오시든,</p><h1><strong>\'좋은\' 교정 치료를</strong><br>받을 수 있습니다.</h1>
 <figure class="mf-doc"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"><figcaption><small>서울대학교 치과대학 수석 졸업<br>서울대학교치과병원 수련</small><strong>대표원장 <b>손창한</b></strong></figcaption></figure></section>
 <section class="mf-sec mf-cases"><div class="mf-bar"><h2>치료 증례</h2><a href="/cases/">전체 보기 →</a></div><div class="ba-marquee"><div class="ba-track">{ba}{ba.replace('<a class="ba-item"','<a aria-hidden="true" tabindex="-1" class="ba-item"')}</div></div><p class="mf-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>
-<section class="mf-sec mf-concerns"><h2>어떤 고민이 있으세요?</h2><div class="mf-tiles">{tiles}</div><a class="mf-more" href="/guide/"><span>다른 고민도<br>찾아보세요</span><i>→</i></a></section>
+<section class="mf-sec mf-concerns"><h2>어떤 고민이 있으세요?</h2><div class="mf-tiles">{tiles}</div><a class="mf-more" href="/guide/"><span>다른 고민이<br>있다면?</span><i>→</i></a></section>
 <section class="mf-sec mf-statement"><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p class="mf-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a href="/doctor/">의료진 소개 →</a></section>
 <section class="mf-sec mf-consult"><div class="mf-bar"><h2>상담 일기</h2><a href="/consultation/">전체 보기 →</a></div><ol>{rows}</ol></section>
-<section class="mf-sec mf-visit" id="location"><h2>오시는 길</h2><p class="mf-addr"><strong>광명사거리역 3번 출구</strong><br>{OPENING_ADDRESS}</p><dl class="mf-hours">{''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d,h in OPENING_HOURS)}</dl><div class="mf-visit-links"><a href="tel:{CLINIC_PHONE}">{CLINIC_PHONE}</a><a href="/opening/#location">지도 보기 →</a></div></section>
+<section class="mf-sec mf-visit" id="location"><h2>오시는 길</h2><p class="mf-addr"><strong>광명사거리역 3번 출구</strong><br>{OPENING_ADDRESS}</p><dl class="mf-hours">{''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d,h in OPENING_HOURS)}</dl><div class="mf-map">{mf_map()}</div><div class="mf-visit-links"><a href="tel:{CLINIC_PHONE}">{CLINIC_PHONE}</a><a href="https://map.naver.com/p/search/{OPENING_MAP_QUERY.replace(' ', '%20')}" target="_blank" rel="noopener noreferrer">네이버 지도 길찾기 →</a></div></section>
 </div>'''
     return page('/','광명사거리역 교정치과',f'{SITE_NAME}. 광명사거리역 3번 출구, 교정과 전문의 손창한 원장이 진단부터 유지관리까지 직접 진료하는 교정 치과입니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':SITE_NAME,'inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
 
@@ -229,6 +229,11 @@ def first_visit(heading_tag='h2', more=False):
     link = '<a class="big-more" href="/opening/#first-visit">첫 방문 안내 →</a>' if more else ''
     bring = '' if more else '<p class="first-visit-bring"><strong>오실 때</strong> 복용 중인 약을 알려주시고, 다른 치과에서 찍은 X-ray나 이전 교정 기록이 있다면 가져와 주세요. 아이는 보호자와 함께 와 주세요.</p>'
     return f'<div class="big-bar"><{heading_tag} class="big-heading">처음 오시면</{heading_tag}>{link}</div><p class="first-visit-lead">첫날 바로 치료를 정하지 않습니다. 검사 결과를 충분히 본 뒤 설명드립니다.</p><div class="fv-flow"><ol>{steps}</ol></div>{bring}'
+
+
+def mf_map():
+    t, k = KAKAO_MAP['timestamp'], KAKAO_MAP['key']
+    return f'''<div class="location-map"><button type="button" class="map-guard" onclick="this.parentNode.classList.add('is-active')">지도를 누르면 확대·이동할 수 있습니다</button><div id="daumRoughmapContainer{t}" class="root_daum_roughmap root_daum_roughmap_landing"></div><script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script><script charset="UTF-8">new daum.roughmap.Lander({{"timestamp":"{t}","key":"{k}","mapWidth":"680","mapHeight":"380"}}).render();</script></div>'''
 
 
 def location_block(heading_tag='h2'):
