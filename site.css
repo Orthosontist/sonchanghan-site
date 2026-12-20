@@ -366,3 +366,30 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .gal-head p.guide-line{font-size:clamp(22px,2.2vw,28px);font-weight:700;color:var(--blue);letter-spacing:-.03em;margin:-8px auto 20px}
 @media(max-width:620px){.gal-head p{font-size:17px}.gal-head p.guide-line{font-size:20px}}
 .guide-criteria .case-note{font-size:clamp(16px,1.3vw,18px);color:var(--ink);opacity:.75}
+/* Seoul Clear 광명점 brand */
+.site-header .site-brand.clinic-brand{display:flex;align-items:center;gap:12px;font:inherit;letter-spacing:0;color:#2b2f33}
+.cb-mark{width:44px;height:42px;flex:none}
+.cb-text{display:flex;flex-direction:column;line-height:1.15}
+.site-brand .cb-name{font:600 25px/1.2 "Pretendard Variable",Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.02em;color:#2b2f33;display:inline}
+.cb-name em{font-style:normal;color:#65aac3;position:relative;display:inline-block}
+.cb-name em::before{content:'';position:absolute;left:50%;top:-6px;width:4px;height:4px;border-radius:50%;background:#65aac3;transform:translateX(-50%);box-shadow:-12px 0 0 #65aac3,12px 0 0 #65aac3}
+.site-brand .cb-en{font:500 10.5px/1.4 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.06em;color:#a9adb3;display:inline;margin-top:3px}
+.site-brand .cb-branch{display:inline-flex;align-items:center;font:600 13px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#fff;background:#94becb;border-radius:6px;padding:6px 8px;align-self:flex-start;margin-top:4px}
+.cb-network{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#4f8ead;color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.cb-network:hover{background:#3f7895;color:#fff}
+.cb-network svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.site-nav a[aria-current=page]{color:#4f8ead;border-bottom-color:#4f8ead}.site-nav a:hover{color:#4f8ead}
+@media(max-width:1180px){.cb-network{display:none}}
+@media(max-width:900px){.site-brand.clinic-brand .cb-text span{display:inline}.site-brand.clinic-brand .cb-en{display:none}}
+@media(max-width:620px){.cb-mark{width:34px;height:32px}.site-brand .cb-name{font-size:20px}.site-brand .cb-branch{font-size:12px;padding:5px 7px}.site-header .site-brand.clinic-brand{gap:9px;margin-bottom:6px}}
+.site-header .site-brand.clinic-brand .cb-text{display:flex}
+.site-header .site-brand.clinic-brand .cb-name{display:inline}
+.site-header .site-brand.clinic-brand .cb-branch{display:inline-flex}
+.site-header .site-brand.clinic-brand .cb-en{display:inline}
+@media(max-width:900px){.site-header .site-brand.clinic-brand .cb-en{display:none}}
+.site-header .site-brand.clinic-brand{flex:none;white-space:nowrap}
+.site-header .site-brand.clinic-brand .cb-branch{align-self:center;margin-top:-14px}
+.header-ctas .header-cta[href^="/opening"]{display:none}
+.site-header-inner{gap:20px}.site-nav{gap:26px}
+@media(max-width:1280px){.site-nav{gap:20px}}
+@media(max-width:430px){.site-header .site-nav{gap:2px;justify-content:space-between}.site-header .site-nav a{font-size:13.5px}}
