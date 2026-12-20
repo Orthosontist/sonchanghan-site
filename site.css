@@ -624,3 +624,6 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .mf-tile:hover i{background:#3d8aa6;color:#fff}
 .mf-tile::before{background:radial-gradient(closest-side,#d6ebf2b0,transparent)}
 .dm-close{background:#ffffffe6;border-radius:50%;box-shadow:0 2px 10px #0001}
+.dm-list{margin-bottom:0}
+.mf-more{background:linear-gradient(135deg,#1f2a36 0%,#2c4a5e 55%,#3d8aa6 130%);position:relative;overflow:hidden;isolation:isolate}
+.mf-more::before{content:"";position:absolute;right:-20%;top:-60%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#65aac355,transparent);z-index:-1}
