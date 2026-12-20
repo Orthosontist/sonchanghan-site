@@ -191,7 +191,7 @@ HOME_BA = ['224342451500', '224379790553', '224353239670', '224348849201', '2243
 HOME_CASES = ['224491607359', '224367766837', '224342451500']
 
 
-HOME_CONCERNS = [('/guide/surgery/','주걱턱','교정만으로 될지, 수술이 필요할지'),('/guide/protrusion/','돌출입','앞니 각도와 옆모습의 균형'),('/guide/crowding/','덧니','부족한 공간을 어디서 만들지'),('/guide/clear-aligner/','투명교정','투명교정으로 충분한 경우')]
+HOME_CONCERNS = [('/guide/clear-aligner/','투명교정','투명교정으로 충분한 경우'),('/guide/kids/','우리 아이<br>첫 교정','지금 시작할지, 더 지켜볼지'),('/guide/protrusion/','돌출입','앞니 각도와 옆모습의 균형'),('/guide/surgery/','주걱턱','교정만으로 될지, 수술이 필요할지')]
 
 
 def home(consultations, cases, case_titles):

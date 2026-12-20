@@ -632,3 +632,32 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .mf-hero h1 strong{padding:0 12px}
 .mf-sub{font-size:clamp(16px,4.2vw,19px);color:#4a525c;margin:0 0 40px}
 .mf-sub{font-size:clamp(15px,3.9vw,18px);line-height:1.75;word-break:keep-all}
+/* ===== Home type scale: 4 levels ===== */
+:root{--t1:34px;--t2:24px;--t3:17px;--t4:14px}
+@media(min-width:621px){:root{--t1:44px;--t2:28px;--t3:18px;--t4:14px}}
+/* L1 */
+.site-page .mf-hero h1{font-size:var(--t1)}
+/* L2 */
+.mf h2,.mf-docname strong,.mf-tile strong,.mf-more span,.dm-body h2{font-size:var(--t2)!important;line-height:1.3}
+.mf-tile strong{font-weight:800;letter-spacing:-.04em;word-break:keep-all}
+.mf-more span{font-weight:800}
+/* L3 */
+.mf-hello,.mf-sub,.mf-docline,.mf-tile small,.mf-cases .ba-item span,.mf-consult li a,.mf-addr,.mf-hours div{font-size:var(--t3)!important}
+.mf-hello{margin-bottom:8px}
+/* L4 */
+.mf-bar a,.mf-docname small,.mf-tile-no,.mf-note,.mf-visit-links a{font-size:var(--t4)!important}
+/* tighter concern cards */
+.mf-tiles{gap:10px;margin-top:20px}
+.mf-tile{aspect-ratio:auto!important;min-height:150px;padding:18px;border-radius:22px;justify-content:flex-end}
+.mf-tile-no{left:18px;top:16px}
+.mf-tile i{width:30px;height:30px;font-size:15px;right:14px;top:12px}
+.mf-tile small{margin-top:6px;line-height:1.45}
+.mf-more{margin-top:10px;padding:22px 24px;border-radius:22px}
+.mf-more i{font-size:26px}
+.mf-sec{padding-top:64px}
+@media(min-width:621px){.mf-tile{min-height:170px}.mf-sec{padding-top:80px}}
+.mf-tile{justify-content:flex-start;min-height:0}
+.mf-tile-no{position:static;margin-bottom:26px}
+.mf-tile strong{margin-top:auto}
+@media(min-width:621px){.mf-tile{min-height:180px}}
+.mf-tile-no{margin-bottom:18px}@media(min-width:621px){.mf-tile{min-height:160px}}
