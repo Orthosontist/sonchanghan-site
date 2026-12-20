@@ -661,3 +661,19 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .mf-tile strong{margin-top:auto}
 @media(min-width:621px){.mf-tile{min-height:180px}}
 .mf-tile-no{margin-bottom:18px}@media(min-width:621px){.mf-tile{min-height:160px}}
+/* network section */
+.mf-network{text-align:center}
+.nw-claim{font-size:var(--t2);line-height:1.45;letter-spacing:-.04em;margin:0;color:var(--ink);font-weight:400}
+.nw-claim strong{font-weight:800}
+.nw-note{font-size:var(--t4);color:#8b939c;line-height:1.6;margin:14px auto 0;max-width:30em;word-break:keep-all}
+.nw-logo{display:inline-block;margin:44px 0 26px}
+.nw-logo img{width:min(300px,78vw);height:auto;display:block}
+.nw-marquee{margin:0 -20px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);padding-bottom:30px;border-bottom:1px solid var(--line)}
+.nw-track{display:flex;width:max-content;animation:nw-flow 40s linear infinite}
+.nw-track span{font-size:var(--t4);color:#7d8792;padding:0 14px;white-space:nowrap;position:relative}
+.nw-track span::after{content:"·";position:absolute;right:-3px;color:#c2c8cf}
+.nw-track .nw-here{color:#3d8aa6;font-weight:700}
+@keyframes nw-flow{to{transform:translateX(-50%)}}
+@media(min-width:621px){.nw-logo img{width:360px}.nw-marquee{margin:0}}
+@media(prefers-reduced-motion:reduce){.nw-track{animation:none}}
+.nw-track span{font-weight:400}.nw-track .nw-here{font-weight:700}
