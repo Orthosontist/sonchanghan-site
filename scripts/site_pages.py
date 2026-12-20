@@ -20,6 +20,7 @@ CLINIC_PHONE = '02-2612-2828'
 CLINIC_FAX = '02-2612-2829'
 NAVER_BOOKING = '#'  # 네이버 예약 링크 (개원 시 입력)
 BIZ_NO = '385-30-01907'
+NAVER_TALK = '#'  # 네이버 톡톡 링크 (talk.naver.com/...)
 OPENING_ADDRESS = '경기도 광명시 광명로 896, 해솔빌딩 6층'
 OPENING_WALK = '광명사거리역(7호선) 3번 출구에서 도보 1분'
 OPENING_MAP_QUERY = '광명로 896 해솔빌딩'
@@ -51,8 +52,7 @@ CLARITY = '<script data-clarity>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(
 def navigation(active):
     links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == active else '') + f'>{label}</a>' for url, label in NAV)
     mega = ''.join('<div>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in SUBMENU.get(url, [])) + '</div>' for url, _ in NAV)
-    mcta = '<div class="m-cta"><a href="tel:'+CLINIC_PHONE+'">전화</a><a href="/opening/#location">오시는 길</a><a href="'+NAVER_BOOKING+'">네이버 예약</a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" class="m-cta-kakao">카카오톡</a></div>'
-    fab = mcta + '<div class="fab" aria-label="바로가기"><a href="/opening/#location" aria-label="오시는 길" title="오시는 길"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 문의" title="카카오톡 문의" class="fab-q"><span>?</span></a><a href="#main-content" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a></div>'
+    fab = '<a class="talk-card" href="'+NAVER_TALK+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h.01M12 9h.01M16 9h.01"/></svg><strong>간편 1:1 상담</strong><span>나도 교정이<br>필요할까요?</span><em>문의하기</em></a>'
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
@@ -191,40 +191,28 @@ HOME_BA = ['224342451500', '224379790553', '224353239670', '224348849201', '2243
 HOME_CASES = ['224491607359', '224367766837', '224342451500']
 
 
+HOME_CONCERNS = [('/guide/surgery/','주걱턱','교정만으로 될지, 수술이 필요할지'),('/guide/protrusion/','돌출입','앞니 각도와 옆모습의 균형'),('/guide/crowding/','덧니','부족한 공간을 어디서 만들지'),('/guide/clear-aligner/','투명교정','투명교정으로 충분한 경우')]
+
+
 def home(consultations, cases, case_titles):
-    content = '''<section class="dk-hero"><div class="content-width dk-hero-grid"><div class="dk-copy"><p class="dk-eyebrow">광명사거리역 3번 출구</p><h1>교정과 전문의 <strong>손창한</strong></h1><p class="dk-lead">서울대학교치과병원 치과교정과 전임의 출신</p><div class="dk-actions"><a class="dk-primary" href="'''+NAVER_BOOKING+'''">네이버 예약</a><a class="dk-ghost" href="/doctor/">의료진 소개</a></div></div><div class="dk-portrait"><img src="/images/doctor-cutout.webp" alt="교정과 전문의 손창한" width="654" height="2019" fetchpriority="high"></div></div><div class="dk-facts"><div class="content-width dk-facts-grid"><div><strong>수석 졸업</strong><span>서울대학교 치과대학 · 총장상</span></div><div><strong>교정과 5년</strong><span>서울대학교치과병원 수련·전임의</span></div><div><strong>치의학박사</strong><span>서울대학교 치의학대학원 교정학</span></div><div><strong>학회 위원</strong><span>대한치과교정학회 교육위원회·임상저널 편집위원회</span></div></div></div></section><div class="dk-infobar"><div class="content-width"><span>광명로 896 해솔빌딩 6층</span><span>월·수 야간진료 · 토요일 진료</span><a href="tel:'''+CLINIC_PHONE+'''">'''+CLINIC_PHONE+'''</a><a href="/opening/">진료 안내 →</a></div></div>'''
-    from case_duration import markup as _dur
-    cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
     by_id = {r['id']: r for r in consultations + cases}
     names = dict(CONSULT_GROUPS); groups = json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
-    picks = [by_id[i] for i in HOME_CONSULTS if i in by_id]
-    rows = ''.join(f'<li><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><span class="consult-meta">{E(names.get(groups.get(r["id"], "").split()[0] if groups.get(r["id"]) else "", ""))}</span></a></li>' for r in picks)
-    case_picks = [by_id[i] for i in HOME_CASES if i in by_id]
-    def _card(r):
-        label, short = case_titles.get(r['id'], ('치료 증례', r['title']))
-        img = f'/images/case-grid/{r["id"]}.webp'
-        pic = f'<img src="{img}" alt="{E(short)} 치료 전 사진" loading="lazy" decoding="async">' if (_ROOT/img.lstrip('/')).exists() else ''
-        face = f'/images/case-grid/{r["id"]}-face.webp'
-        if pic and (_ROOT/face.lstrip('/')).exists(): pic += f'<img class="gal-alt" src="{face}" alt="{E(short)} 치료 전 얼굴 사진" loading="lazy" decoding="async">'
-        return f'<a class="gal-item" href="/{E(r["path"])}"><div class="gal-img{" has-img" if pic else ""}">{pic}</div><h2>{E(short)}</h2><p>{E(label)}</p></a>'
-    cards = ''.join(_card(r) for r in case_picks)
+    picks = [by_id[i] for i in HOME_CONSULTS if i in by_id][:4]
+    rows = ''.join(f'<li><a href="/{E(r["path"])}">{E(r["title"])}</a></li>' for r in picks)
     def _ba(r):
         label, short = case_titles.get(r['id'], ('치료 증례', r['title']))
         return f'<a class="ba-item" href="/{E(r["path"])}"><div class="ba-pair"><figure><img src="/images/case-ba/{r["id"]}-b.webp" alt="{E(short)} 치료 전" loading="lazy" decoding="async"><figcaption>전</figcaption></figure><figure><img src="/images/case-ba/{r["id"]}-a.webp" alt="{E(short)} 치료 후" loading="lazy" decoding="async"><figcaption>후</figcaption></figure></div><span>{E(short)}</span></a>'
     ba = ''.join(_ba(by_id[i]) for i in HOME_BA if i in by_id and (_ROOT/f'images/case-ba/{i}-a.webp').exists())
-    from case_duration import label as _dlabel
-    hv=[(i, by_id[i]) for i in HOME_HERO_CASES if i in by_id]
-    def _hv_data(i, r):
-        lab, short = case_titles.get(i, ('', r['title']))
-        return {'b':f'/images/case-hero/{i}-b.webp','a':f'/images/case-hero/{i}-a.webp','t':short,'m':lab+' · 치료 기간 '+_dlabel(r),'u':'/'+r['path']}
-    hvd=[_hv_data(i,r) for i,r in hv]
-    thumbs=''.join(f'<button type="button" class="cv-thumb{" on" if k==0 else ""}" data-k="{k}" aria-label="{E(d["t"])}"><img src="{d["a"]}" alt="" loading="lazy"><span>{E(d["t"])}</span></button>' for k,d in enumerate(hvd))
-    d0=hvd[0]
-    viewer=f'''<section class="cv-section"><div class="content-width"><div class="cv-bar"><h2>치료 결과</h2><a href="/cases/">증례 {len(cases)}개 전체 보기 →</a></div><a class="cv-main" id="cv-link" href="{d0['u']}"><figure><img id="cv-b" src="{d0['b']}" alt="치료 전"><figcaption>치료 전</figcaption></figure><figure><img id="cv-a" src="{d0['a']}" alt="치료 후"><figcaption>치료 후</figcaption></figure></a><p class="cv-cap"><strong id="cv-t">{E(d0['t'])}</strong> <span id="cv-m">{E(d0['m'])}</span></p><div class="cv-thumbs">{thumbs}</div></div><script>(()=>{{const D={json.dumps(hvd,ensure_ascii=False)};document.querySelectorAll('.cv-thumb').forEach(b=>b.onclick=()=>{{const d=D[b.dataset.k];document.getElementById('cv-b').src=d.b;document.getElementById('cv-a').src=d.a;document.getElementById('cv-t').textContent=d.t;document.getElementById('cv-m').textContent=d.m;document.getElementById('cv-link').href=d.u;document.querySelectorAll('.cv-thumb').forEach(x=>x.classList.toggle('on',x===b))}})}})()</script>'''
-    marquee = viewer + f'''<div class="ba-section"><div class="ba-marquee"><div class="ba-track">{ba}{ba.replace('<a class="ba-item"','<a aria-hidden="true" tabindex="-1" class="ba-item"')}</div></div><p class="content-width case-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></div></section>'''
-    content += marquee + concerns() + f'''<section class="big-statement"><div class="content-width"><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p class="big-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a class="big-more" href="/doctor/">의료진 소개 →</a></div></section>
-<section class="content-width big-section location-section" id="location">{location_block()}</section>
-<section class="content-width big-section big-section-last"><div class="big-bar"><h2 class="big-heading">상담 일기</h2><a class="big-more" href="/consultation/">전체 보기 →</a></div><ol class="big-list">{rows}</ol></section>'''
+    tiles = ''.join(f'<a class="mf-tile mf-t{k}" href="{u}"><span class="mf-tile-no">0{k}</span><strong>{t}</strong><small>{E(d)}</small><i>→</i></a>' for k,(u,t,d) in enumerate(HOME_CONCERNS,1))
+    content = f'''<div class="mf">
+<section class="mf-hero"><p class="mf-hello">언제 오시든,</p><h1>당신은 <strong>\'좋은\' 교정 치료</strong>를<br>받을 수 있습니다.</h1>
+<figure class="mf-doc"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"><figcaption><small>서울대학교 치과대학 수석 졸업<br>서울대학교치과병원 수련</small><strong>대표원장 <b>손창한</b></strong></figcaption></figure></section>
+<section class="mf-sec mf-cases"><div class="mf-bar"><h2>치료 증례</h2><a href="/cases/">전체 보기 →</a></div><div class="ba-marquee"><div class="ba-track">{ba}{ba.replace('<a class="ba-item"','<a aria-hidden="true" tabindex="-1" class="ba-item"')}</div></div><p class="mf-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>
+<section class="mf-sec mf-concerns"><h2>어떤 고민이 있으세요?</h2><div class="mf-tiles">{tiles}</div><a class="mf-more" href="/guide/"><span>다른 고민도<br>찾아보세요</span><i>→</i></a></section>
+<section class="mf-sec mf-statement"><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p class="mf-statement-sub">그것이 제가 생각하는 \'좋은\' 교정 치료입니다.</p><a href="/doctor/">의료진 소개 →</a></section>
+<section class="mf-sec mf-consult"><div class="mf-bar"><h2>상담 일기</h2><a href="/consultation/">전체 보기 →</a></div><ol>{rows}</ol></section>
+<section class="mf-sec mf-visit" id="location"><h2>오시는 길</h2><p class="mf-addr"><strong>광명사거리역 3번 출구</strong><br>{OPENING_ADDRESS}</p><dl class="mf-hours">{''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d,h in OPENING_HOURS)}</dl><div class="mf-visit-links"><a href="tel:{CLINIC_PHONE}">{CLINIC_PHONE}</a><a href="/opening/#location">지도 보기 →</a></div></section>
+</div>'''
     return page('/','광명사거리역 교정치과',f'{SITE_NAME}. 광명사거리역 3번 출구, 교정과 전문의 손창한 원장이 진단부터 유지관리까지 직접 진료하는 교정 치과입니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':SITE_NAME,'inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
 
 
@@ -312,6 +300,7 @@ def decorate_article(text, active, row=None, consultations=None):
     # Remove shell pieces injected by earlier builds so repeated rebuilds stay idempotent.
     text = re.sub(r'<div[^>]*class="side-emblems"[^>]*>.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<div class="m-cta">.*?</div>', '', text, flags=re.S)
+    text = re.sub(r'<a class="talk-card".*?</a>', '', text, flags=re.S)
     text = re.sub(r'<div[^>]*class="fab"[^>]*>.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<script>\(function\(\)\{var n=document\.querySelectorAll\("\.site-nav a"\).*?</script>', '', text, flags=re.S)
     text = re.sub(r'<body[^>]*>', '<body class="article-page">'+navigation(active), text, count=1)
