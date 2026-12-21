@@ -60,7 +60,7 @@ def navigation(active):
 
 
 def footer():
-    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어 교정치과 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/about/">광명점 기본 정보</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
+    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어 교정치과 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/about/">치과 기본 정보</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
 
 
 def person():
@@ -303,7 +303,7 @@ def about(n_consult, n_case):
         ('연락처', f'대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
     ]
     dl = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
-    content = f'''<section class="gal-head"><div class="content-width"><h1>광명점 기본 정보 <small class="fx-asof">({FACTS_AS_OF} 기준)</small></h1><p>{SITE_NAME}과 대표원장에 관한 확인 가능한 사실을 정리했습니다.</p></div></section>
+    content = f'''<section class="gal-head"><div class="content-width"><h1>치과 기본 정보 <small class="fx-asof">({FACTS_AS_OF} 기준)</small></h1><p>{SITE_NAME}과 대표원장에 관한 확인 가능한 사실을 정리했습니다.</p></div></section>
 <section class="content-width doc-page fx-page"><dl class="fx-list">{dl}</dl><p class="case-note">논문과 학회 기록은 대표원장의 연구·발표 이력이며, 개별 환자의 치료 결과를 보장하지 않습니다. 내용이 바뀌면 기준 날짜와 함께 고칩니다.</p></section>'''
     person = {'@type': 'Person', '@id': BASE + '/#author', 'name': '손창한', 'alternateName': 'Chang-Han Son', 'jobTitle': '대표원장, 치과교정과 전문의',
               'alumniOf': {'@type': 'CollegeOrUniversity', 'name': '서울대학교 치의학대학원'},
@@ -314,8 +314,8 @@ def about(n_consult, n_case):
     clinic = {'@type': 'Dentist', 'name': SITE_NAME, 'url': BASE + '/', 'telephone': CLINIC_PHONE, 'medicalSpecialty': 'Orthodontic',
               'address': {'@type': 'PostalAddress', 'streetAddress': '광명로 896, 해솔빌딩 6층', 'addressLocality': '광명시', 'addressRegion': '경기도', 'addressCountry': 'KR'},
               'founder': {'@id': BASE + '/#author'}, 'parentOrganization': {'@type': 'Organization', 'name': '서울클리어 교정치과 네트워크', 'url': 'https://seoulclear.com'}}
-    data = {'@type': 'AboutPage', 'url': BASE + '/about/', 'name': '광명점 기본 정보', 'inLanguage': 'ko-KR', 'dateModified': '2026-12-21', 'mainEntity': [clinic, person]}
-    return page('/about/', '광명점 기본 정보', f'{SITE_NAME} 위치, 개원, 진료시간과 대표원장 손창한의 자격·논문·학회 활동을 {FACTS_AS_OF} 기준으로 정리했습니다.', content, data)
+    data = {'@type': 'AboutPage', 'url': BASE + '/about/', 'name': '치과 기본 정보', 'inLanguage': 'ko-KR', 'dateModified': '2026-12-21', 'mainEntity': [clinic, person]}
+    return page('/about/', '치과 기본 정보', f'{SITE_NAME} 위치, 개원, 진료시간과 대표원장 손창한의 자격·논문·학회 활동을 {FACTS_AS_OF} 기준으로 정리했습니다.', content, data)
 
 
 def medical_info():
