@@ -33,17 +33,32 @@ for el in s.select('.mf-concerns'): el.decompose()
 
 # records section replaces consult list
 rec = s.select_one('.mf-consult')
-rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그<br>놀러가기😄</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
+rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그 놀러가기😄</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
 <a class="rec-c" href="{CAT_CONSULT}" target="_blank" rel="noopener"><span class="rec-k">Q&amp;A</span><strong>상담 일기</strong><small>자주 받는 질문에 직접 답합니다</small><i>→</i></a>
 <a class="rec-c" href="{CAT_CASES}" target="_blank" rel="noopener"><span class="rec-k">Cases</span><strong>치료 증례</strong><small>직접 진단하고 치료한 기록</small><i>→</i></a>
-<a class="rec-c rec-new" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
+<a class="rec-c" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
 </div><a class="rec-all" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a></section>''', 'html.parser'))
 
+# order: hero -> blog -> visit -> tour
+_mf = s.select_one('.mf'); _rec = s.select_one('.rec'); _visit = s.select_one('.mf-visit'); _tour = s.select_one('.mf-tour')
+for el in (_rec, _visit, _tour): el.extract()
+_hero = s.select_one('.mf-hero'); _dlg = s.select_one('#doc-modal')
+(_dlg or _hero).insert_after(_rec); _rec.insert_after(_visit); _visit.insert_after(_tour)
 # visit: drop hours / phone / internal links
 for el in s.select('.mf-hours'): el.decompose()
 for a in s.select('.mf-visit-links a'):
     if not a['href'].startswith('https://map.naver'): a.decompose()
-for a in s.select('.dm-more'): a['href'] = PERSONAL + '/about/'; a['target'] = '_blank'
+sys.path.insert(0, str(ROOT/'scripts'))
+from site_pages import PAPERS
+def _paper(p):
+    role, authors, title, journal, year, url, doi, note = p
+    link = f'<a href="{doi or url}" target="_blank" rel="noopener">{"DOI" if doi else "원문"} ↗</a>'
+    return f'<li><span class="dm-tag">{role}</span><b>{title}</b><small>{journal}, {year} · {link}</small></li>'
+CONF = [('2026', 'APOC 2026 싱가포르 · Scientific Poster Competition 결선 진출', 'Non-surgical Orthodontic Treatment of Open Bite Using Two Types of Absolute Anchorage: A Case Report'),
+        ('2024', '2024 TAO · APOC 타이베이 · 전자포스터 발표', 'Differences in Bone Mineral Density at Buccal Interradicular Sites: A Quantitative Computed Tomography Study')]
+extra = ('<div class="dm-sec"><h4>논문</h4><ul class="dm-pubs">' + ''.join(_paper(p) for p in PAPERS) + '</ul></div>'
+         '<div class="dm-sec"><h4>학회 발표</h4><ul class="dm-pubs">' + ''.join(f'<li><span class="dm-tag">{y}</span><b>{t}</b><small>{d}</small></li>' for y, d, t in CONF) + '</ul></div>')
+for a in s.select('.dm-more'): a.replace_with(BeautifulSoup(extra, 'html.parser'))
 ft = s.select_one('.site-footer')
 for a in ft.select(':scope > a'):
     if a['href'].startswith('/'): a.decompose()
@@ -82,12 +97,23 @@ css = '''<style>
 @keyframes cdb{50%{opacity:.15}}
 .rec-lead{font-size:var(--t4);color:#5b6470;margin:4px 0 16px;line-height:1.6}
 .rec-grid{display:grid;gap:10px}
-.rec-c{position:relative;display:block;padding:20px 54px 20px 22px;border-radius:18px;background:#fff;box-shadow:0 1px 2px #0000000a;text-decoration:none;color:var(--ink)}
-.rec-k{display:block;font-size:var(--t5);font-weight:700;letter-spacing:.08em;color:#3d8aa6;text-transform:uppercase;margin-bottom:4px}
-.rec-c strong{display:block;font-size:var(--t3);margin-bottom:2px}.rec-c small{font-size:var(--t4);color:#5b6470}
-.rec-c i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:var(--t3);color:#8b939c}
+.rec-c{position:relative;display:block;padding:20px 54px 20px 22px;border-radius:18px;text-decoration:none;overflow:hidden;transition:transform .2s}
+.rec-c:active{transform:scale(.99)}
+.rec-c::after{content:"";position:absolute;right:-30px;bottom:-50px;width:140px;height:140px;border-radius:50%;background:radial-gradient(#ffffff40,#fff0 70%);pointer-events:none}
+.rec-k{display:block;font-size:var(--t5);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;opacity:.8}
+.rec-c strong{display:block;font-size:var(--t3);margin-bottom:2px}.rec-c small{font-size:var(--t4);opacity:.85}
+.rec-c i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:var(--t3);opacity:.7}
+.rec-c:nth-child(1){background:linear-gradient(120deg,#e6f1f6,#cfe5ee);color:#1d3a4e}
+.rec-c:nth-child(2){background:linear-gradient(120deg,#5a9fbb,#3d8aa6);color:#fff}
+.rec-c:nth-child(3){background:linear-gradient(120deg,#24465c,#16303f);color:#fff}
 .rec-all{display:inline-block;margin-top:16px;font-size:var(--t4);font-weight:600;color:#2f7290;text-decoration:none}
-.rec-new{background:linear-gradient(100deg,#24465c,#2f7290 45%,#4c9fbd);color:#fff}.rec-new .rec-k,.rec-new small,.rec-new i{color:#ffffffcc}
+.dm-sec{margin-top:28px;padding-top:24px;border-top:1px solid #e4e7ec}
+.dm-sec h4{margin:0 0 12px;font-size:var(--t3)}
+.dm-pubs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.dm-pubs li{display:grid;gap:4px;font-size:var(--t4);line-height:1.5}
+.dm-pubs b{font-weight:600;color:#1d2731}
+.dm-pubs small{font-size:var(--t5);color:#6b747e}.dm-pubs a{color:#2f7290;font-weight:600}
+.dm-tag{justify-self:start;font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;border-radius:99px;padding:2px 9px}
 @media(min-width:720px){.rec-grid{grid-template-columns:repeat(3,1fr)}.rec-c{padding:22px 22px 52px}.rec-c i{top:auto;bottom:18px;transform:none}}
 </style>'''
 s.head.append(BeautifulSoup(css, 'html.parser'))
