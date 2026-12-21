@@ -9,13 +9,13 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1])
 OPEN_AT = '2027-03-08T09:00:00+09:00'   # 개원 일시 (확정되면 수정)
-OPEN_LABEL = '2027년 3월 8일 개원'
+OPEN_LABEL = '3월 8일 개원'
 PERSONAL = 'https://drsonchanghan.com'
 BLOG = 'https://blog.naver.com/ckdtgks'
 # 네이버 블로그 카테고리 주소
 CAT_CONSULT = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=15'
 CAT_CASES = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=20'
-CAT_DIARY = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=8'
+CAT_DIARY = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=21'
 
 s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
 for sel in ['.site-nav', '.mega-menu', '.talk-card', '.mf-cases', '.side-emblems ~ script', 'script[data-clarity]', '.cb-branch']:
@@ -27,7 +27,7 @@ hdr.append(BeautifulSoup(f'<span class="cs-open-badge">{OPEN_LABEL}</span>', 'ht
 
 # countdown under hero copy
 sub = s.select_one('.mf-sub')
-sub.insert_after(BeautifulSoup(f'''<div class="cd" data-open="{OPEN_AT}"><p class="cd-l"><i></i>개원까지</p><div class="cd-n"><span><b data-k="d">--</b><small>일</small></span><span><b data-k="h">--</b><small>시간</small></span><span><b data-k="m">--</b><small>분</small></span><span><b data-k="s">--</b><small>초</small></span></div></div>''', 'html.parser'))
+sub.insert_after(BeautifulSoup(f'''<div class="cd" data-open="{OPEN_AT}"><div class="cd-l"><span class="cd-dot"></span><span>개원까지</span><small>2027. 3. 8 (월)</small></div><div class="cd-n"><b data-k="d">--</b><em>일</em><b data-k="h">--</b><i>:</i><b data-k="m">--</b><i>:</i><b data-k="s">--</b></div></div>''', 'html.parser'))
 
 for el in s.select('.mf-concerns'): el.decompose()
 
@@ -53,7 +53,7 @@ ft.select_one('strong').string = '서울클리어치과교정과의원'
 for a in s.select('a[href="/"]'): a['href'] = '/'
 
 # meta
-s.title.string = f'서울클리어치과교정과 광명 · {OPEN_LABEL} 예정'
+s.title.string = '서울클리어치과교정과 광명 · 2027년 3월 8일 개원 예정'
 for m in s.select('meta[name=description], meta[property="og:description"]'): m['content'] = '광명사거리역 3번 출구 해솔빌딩 6층. 치과교정과 전문의 손창한 원장이 2027년 3월 개원합니다.'
 for m in s.select('link[rel=canonical]'): m['href'] = 'https://seoulclear-gm.com/'
 for m in s.select('meta[property="og:url"]'): m['content'] = 'https://seoulclear-gm.com/'
@@ -62,20 +62,24 @@ ld = s.select_one('script[type="application/ld+json"]')
 ld.string = '{"@context":"https://schema.org","@type":"Dentist","name":"서울클리어치과교정과의원","url":"https://seoulclear-gm.com/","image":"https://seoulclear-gm.com/images/interior-01.webp","medicalSpecialty":"Orthodontic","address":{"@type":"PostalAddress","streetAddress":"광명로 896 해솔빌딩 6층","addressLocality":"광명시","addressRegion":"경기도","addressCountry":"KR"},"founder":{"@type":"Person","name":"손창한","jobTitle":"치과교정과 전문의","url":"https://drsonchanghan.com/","sameAs":["https://blog.naver.com/ckdtgks"]}}'
 
 css = '''<style>
-:root{--t5:12px}
+:root{--t1:36px;--t2:28px;--t3:18px;--t4:16px;--t5:13px}
+@media(min-width:720px){:root{--t1:46px;--t2:32px;--t3:19px;--t4:16px;--t5:13px}}
 .site-footer,.site-footer p{font-size:var(--t4)}.site-footer strong{font-size:var(--t3)}.ft-network{font-size:var(--t5)!important}
 .mf-tour figcaption,.mf-visit-links a{font-size:var(--t4)}
-.site-header .site-header-inner{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap}
+.site-header .site-header-inner{display:flex!important;padding-bottom:12px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap}
 .cs-open-badge{font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
-.cd{margin:30px 0 34px;padding:20px 20px 18px;border-radius:20px;background:#fff;box-shadow:0 1px 2px #0000000a,0 14px 30px -20px #24465c55}
-.cd-l{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:var(--t4);font-weight:600;color:var(--ink)}
-.cd-l i{width:8px;height:8px;border-radius:50%;background:#3d8aa6;animation:cdp 2s infinite}
-@keyframes cdp{0%{box-shadow:0 0 0 0 #3d8aa680}70%{box-shadow:0 0 0 10px #3d8aa600}100%{box-shadow:0 0 0 0 #3d8aa600}}
-.cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.cd-n span{text-align:center;padding:12px 0 10px;border-radius:14px;background:#f3f6f8}
-.cd-n span:first-child{background:linear-gradient(100deg,#24465c,#2f7290 45%,#4c9fbd);color:#fff}
-.cd-n b{display:block;font-size:var(--t2);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.cd-n small{font-size:var(--t5);opacity:.75}
+.mf-hero .mf-sub{margin-bottom:22px!important;word-break:keep-all!important;font-size:var(--t4)!important}
+.rec h2{margin-bottom:10px}
+.cd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 30px;padding:16px 20px;border-radius:20px;background:linear-gradient(100deg,#1d3a4e,#2f7290 55%,#4c9fbd);color:#fff;box-shadow:0 14px 30px -16px #24465caa;position:relative;overflow:hidden}
+.cd::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(#ffffff26,#fff0 70%);pointer-events:none}
+.cd-l{display:grid;gap:2px;font-size:var(--t4);font-weight:600;line-height:1.3}
+.cd-l small{font-size:var(--t5);font-weight:500;opacity:.75}
+.cd-dot{display:none}
+.cd-n{display:flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-n b{font-size:var(--t2);font-weight:800;letter-spacing:-.02em;line-height:1}
+.cd-n em{font-style:normal;font-size:var(--t4);font-weight:600;margin:0 8px 0 2px;opacity:.85}
+.cd-n i{font-style:normal;font-size:var(--t3);opacity:.5;margin:0 1px;animation:cdb 1s steps(2) infinite}
+@keyframes cdb{50%{opacity:.15}}
 .rec-lead{font-size:var(--t4);color:#5b6470;margin:4px 0 16px;line-height:1.6}
 .rec-grid{display:grid;gap:10px}
 .rec-c{position:relative;display:block;padding:20px 54px 20px 22px;border-radius:18px;background:#fff;box-shadow:0 1px 2px #0000000a;text-decoration:none;color:var(--ink)}
