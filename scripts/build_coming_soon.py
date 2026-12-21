@@ -12,10 +12,10 @@ OPEN_AT = '2027-03-08T09:00:00+09:00'   # 개원 일시 (확정되면 수정)
 OPEN_LABEL = '2027년 3월 8일 개원'
 PERSONAL = 'https://drsonchanghan.com'
 BLOG = 'https://blog.naver.com/ckdtgks'
-# 네이버 블로그 카테고리 주소 (categoryNo 확인되면 교체)
-CAT_CONSULT = BLOG
-CAT_CASES = BLOG
-CAT_DIARY = BLOG
+# 네이버 블로그 카테고리 주소
+CAT_CONSULT = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=15'
+CAT_CASES = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=20'
+CAT_DIARY = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=8'
 
 s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
 for sel in ['.site-nav', '.mega-menu', '.talk-card', '.mf-cases', '.side-emblems ~ script', 'script[data-clarity]', '.cb-branch']:
