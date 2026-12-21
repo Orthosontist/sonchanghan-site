@@ -693,3 +693,14 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .fx-papers em{font-style:italic}
 .fx-tag{display:inline-block;font-size:12px;font-weight:700;color:#3d8aa6;border:1px solid #bcdbe6;border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:1px}
 @media(max-width:620px){.fx-list>div{grid-template-columns:1fr;gap:6px;padding:18px 0}.fx-list dt,.fx-list dd{font-size:16px}}
+/* interior tour */
+.mf-tour-img{margin:0}
+.mf-tour-img img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+.mf-tour-img figcaption{font-size:var(--t4);color:#8b939c;margin-top:10px}
+/* equipment */
+.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.eq-item{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(160deg,#fbfbfc,#eef1f4)}
+.eq-item small{font-size:14px;color:#3d8aa6;font-weight:700}
+.eq-item strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin:6px 0 8px}
+.eq-item p{margin:0;font-size:16px;line-height:1.65;color:#4a525c;word-break:keep-all}
+@media(max-width:620px){.eq-grid{grid-template-columns:1fr}}
