@@ -8,11 +8,14 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1])
-OPEN_AT = '2027-03-02T09:00:00+09:00'   # 개원 일시 (확정되면 수정)
-OPEN_LABEL = '2027년 3월 개원'
+OPEN_AT = '2027-03-08T09:00:00+09:00'   # 개원 일시 (확정되면 수정)
+OPEN_LABEL = '2027년 3월 8일 개원'
 PERSONAL = 'https://drsonchanghan.com'
 BLOG = 'https://blog.naver.com/ckdtgks'
-DIARY = BLOG                             # 개원 일기 카테고리 주소가 정해지면 교체
+# 네이버 블로그 카테고리 주소 (categoryNo 확인되면 교체)
+CAT_CONSULT = BLOG
+CAT_CASES = BLOG
+CAT_DIARY = BLOG
 
 s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
 for sel in ['.site-nav', '.mega-menu', '.talk-card', '.mf-cases', '.side-emblems ~ script', 'script[data-clarity]', '.cb-branch']:
@@ -26,17 +29,15 @@ hdr.append(BeautifulSoup(f'<span class="cs-open-badge">{OPEN_LABEL}</span>', 'ht
 sub = s.select_one('.mf-sub')
 sub.insert_after(BeautifulSoup(f'''<div class="cd" data-open="{OPEN_AT}"><p class="cd-l"><i></i>개원까지</p><div class="cd-n"><span><b data-k="d">--</b><small>일</small></span><span><b data-k="h">--</b><small>시간</small></span><span><b data-k="m">--</b><small>분</small></span><span><b data-k="s">--</b><small>초</small></span></div></div>''', 'html.parser'))
 
-# concerns tiles -> personal site guide pages
-for a in s.select('.mf-concerns a'):
-    if a.get('href', '').startswith('/'): a['href'] = PERSONAL + a['href']; a['target'] = '_blank'; a['rel'] = 'noopener'
+for el in s.select('.mf-concerns'): el.decompose()
 
 # records section replaces consult list
 rec = s.select_one('.mf-consult')
-rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장의 기록</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정, 개원을 준비하는 하루하루를 기록하고 있습니다.</p><div class="rec-grid">
-<a class="rec-c" href="{PERSONAL}/consultation/" target="_blank" rel="noopener"><span class="rec-k">Q&amp;A</span><strong>상담 일기</strong><small>자주 받는 질문에 직접 답합니다</small><i>→</i></a>
-<a class="rec-c" href="{PERSONAL}/cases/" target="_blank" rel="noopener"><span class="rec-k">Cases</span><strong>치료 증례</strong><small>직접 진단하고 치료한 기록</small><i>→</i></a>
-<a class="rec-c rec-new" href="{DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
-</div></section>''', 'html.parser'))
+rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그<br>놀러 오세요</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
+<a class="rec-c" href="{CAT_CONSULT}" target="_blank" rel="noopener"><span class="rec-k">Q&amp;A</span><strong>상담 일기</strong><small>자주 받는 질문에 직접 답합니다</small><i>→</i></a>
+<a class="rec-c" href="{CAT_CASES}" target="_blank" rel="noopener"><span class="rec-k">Cases</span><strong>치료 증례</strong><small>직접 진단하고 치료한 기록</small><i>→</i></a>
+<a class="rec-c rec-new" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
+</div><a class="rec-all" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a></section>''', 'html.parser'))
 
 # visit: drop hours / phone / internal links
 for el in s.select('.mf-hours'): el.decompose()
@@ -78,6 +79,7 @@ css = '''<style>
 .rec-k{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#3d8aa6;text-transform:uppercase;margin-bottom:4px}
 .rec-c strong{display:block;font-size:19px;margin-bottom:2px}.rec-c small{font-size:14.5px;color:#5b6470}
 .rec-c i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:#8b939c}
+.rec-all{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:#2f7290;text-decoration:none}
 .rec-new{background:linear-gradient(100deg,#24465c,#2f7290 45%,#4c9fbd);color:#fff}.rec-new .rec-k,.rec-new small,.rec-new i{color:#ffffffcc}
 @media(min-width:720px){.rec-grid{grid-template-columns:repeat(3,1fr)}.rec-c{padding:22px 22px 52px}.rec-c i{top:auto;bottom:18px;transform:none}}
 </style>'''
