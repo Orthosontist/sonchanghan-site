@@ -1,0 +1,101 @@
+"""Build the pre-opening page (clinic-live branch) from the full home page.
+Usage: python3 scripts/build_coming_soon.py <out_dir>
+Same layout as the clinic home; cases marquee removed, nav/booking removed,
+countdown added, records (상담 일기·치료 증례·개원 일기) section added."""
+import re, shutil, sys
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = Path(sys.argv[1])
+OPEN_AT = '2027-03-02T09:00:00+09:00'   # 개원 일시 (확정되면 수정)
+OPEN_LABEL = '2027년 3월 개원'
+PERSONAL = 'https://drsonchanghan.com'
+BLOG = 'https://blog.naver.com/ckdtgks'
+DIARY = BLOG                             # 개원 일기 카테고리 주소가 정해지면 교체
+
+s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
+for sel in ['.site-nav', '.mega-menu', '.talk-card', '.mf-cases', '.side-emblems ~ script', 'script[data-clarity]', '.cb-branch']:
+    for el in s.select(sel): el.decompose()
+for sc in s.select('header ~ script'):
+    if 'mega-grid' in (sc.string or ''): sc.decompose()
+hdr = s.select_one('.site-header-inner')
+hdr.append(BeautifulSoup(f'<span class="cs-open-badge">{OPEN_LABEL}</span>', 'html.parser'))
+
+# countdown under hero copy
+sub = s.select_one('.mf-sub')
+sub.insert_after(BeautifulSoup(f'''<div class="cd" data-open="{OPEN_AT}"><p class="cd-l"><i></i>개원까지</p><div class="cd-n"><span><b data-k="d">--</b><small>일</small></span><span><b data-k="h">--</b><small>시간</small></span><span><b data-k="m">--</b><small>분</small></span><span><b data-k="s">--</b><small>초</small></span></div></div>''', 'html.parser'))
+
+# concerns tiles -> personal site guide pages
+for a in s.select('.mf-concerns a'):
+    if a.get('href', '').startswith('/'): a['href'] = PERSONAL + a['href']; a['target'] = '_blank'; a['rel'] = 'noopener'
+
+# records section replaces consult list
+rec = s.select_one('.mf-consult')
+rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장의 기록</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정, 개원을 준비하는 하루하루를 기록하고 있습니다.</p><div class="rec-grid">
+<a class="rec-c" href="{PERSONAL}/consultation/" target="_blank" rel="noopener"><span class="rec-k">Q&amp;A</span><strong>상담 일기</strong><small>자주 받는 질문에 직접 답합니다</small><i>→</i></a>
+<a class="rec-c" href="{PERSONAL}/cases/" target="_blank" rel="noopener"><span class="rec-k">Cases</span><strong>치료 증례</strong><small>직접 진단하고 치료한 기록</small><i>→</i></a>
+<a class="rec-c rec-new" href="{DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
+</div></section>''', 'html.parser'))
+
+# visit: drop hours / phone / internal links
+for el in s.select('.mf-hours'): el.decompose()
+for a in s.select('.mf-visit-links a'):
+    if not a['href'].startswith('https://map.naver'): a.decompose()
+for a in s.select('.dm-more'): a['href'] = PERSONAL + '/about/'; a['target'] = '_blank'
+ft = s.select_one('.site-footer')
+for a in ft.select(':scope > a'):
+    if a['href'].startswith('/'): a.decompose()
+for p in ft.select('p'):
+    if '대표전화' in p.text: p.decompose()
+ft.select_one('strong').string = '서울클리어치과교정과의원'
+for a in s.select('a[href="/"]'): a['href'] = '/'
+
+# meta
+s.title.string = f'서울클리어치과교정과 광명 · {OPEN_LABEL} 예정'
+for m in s.select('meta[name=description], meta[property="og:description"]'): m['content'] = '광명사거리역 3번 출구 해솔빌딩 6층. 치과교정과 전문의 손창한 원장이 2027년 3월 개원합니다.'
+for m in s.select('link[rel=canonical]'): m['href'] = 'https://seoulclear-gm.com/'
+for m in s.select('meta[property="og:url"]'): m['content'] = 'https://seoulclear-gm.com/'
+for m in s.select('meta[property="og:title"]'): m['content'] = s.title.string
+ld = s.select_one('script[type="application/ld+json"]')
+ld.string = '{"@context":"https://schema.org","@type":"Dentist","name":"서울클리어치과교정과의원","url":"https://seoulclear-gm.com/","image":"https://seoulclear-gm.com/images/interior-01.webp","medicalSpecialty":"Orthodontic","address":{"@type":"PostalAddress","streetAddress":"광명로 896 해솔빌딩 6층","addressLocality":"광명시","addressRegion":"경기도","addressCountry":"KR"},"founder":{"@type":"Person","name":"손창한","jobTitle":"치과교정과 전문의","url":"https://drsonchanghan.com/","sameAs":["https://blog.naver.com/ckdtgks"]}}'
+
+css = '''<style>
+.site-header .site-header-inner{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap}
+.cs-open-badge{font-size:12.5px;font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.cd{margin:30px 0 34px;padding:20px 20px 18px;border-radius:20px;background:#fff;box-shadow:0 1px 2px #0000000a,0 14px 30px -20px #24465c55}
+.cd-l{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.cd-l i{width:8px;height:8px;border-radius:50%;background:#3d8aa6;animation:cdp 2s infinite}
+@keyframes cdp{0%{box-shadow:0 0 0 0 #3d8aa680}70%{box-shadow:0 0 0 10px #3d8aa600}100%{box-shadow:0 0 0 0 #3d8aa600}}
+.cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd-n span{text-align:center;padding:12px 0 10px;border-radius:14px;background:#f3f6f8}
+.cd-n span:first-child{background:linear-gradient(100deg,#24465c,#2f7290 45%,#4c9fbd);color:#fff}
+.cd-n b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd-n small{font-size:12.5px;opacity:.75}
+.rec-lead{font-size:var(--t4,15px);color:#5b6470;margin:4px 0 16px;line-height:1.6}
+.rec-grid{display:grid;gap:10px}
+.rec-c{position:relative;display:block;padding:20px 54px 20px 22px;border-radius:18px;background:#fff;box-shadow:0 1px 2px #0000000a;text-decoration:none;color:var(--ink)}
+.rec-k{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#3d8aa6;text-transform:uppercase;margin-bottom:4px}
+.rec-c strong{display:block;font-size:19px;margin-bottom:2px}.rec-c small{font-size:14.5px;color:#5b6470}
+.rec-c i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:#8b939c}
+.rec-new{background:linear-gradient(100deg,#24465c,#2f7290 45%,#4c9fbd);color:#fff}.rec-new .rec-k,.rec-new small,.rec-new i{color:#ffffffcc}
+@media(min-width:720px){.rec-grid{grid-template-columns:repeat(3,1fr)}.rec-c{padding:22px 22px 52px}.rec-c i{top:auto;bottom:18px;transform:none}}
+</style>'''
+s.head.append(BeautifulSoup(css, 'html.parser'))
+s.body.append(BeautifulSoup('''<script>(function(){var e=document.querySelector('.cd');if(!e)return;var t=new Date(e.dataset.open).getTime(),q=function(k){return e.querySelector('[data-k='+k+']')};function f(){var d=Math.max(0,t-Date.now()),s=Math.floor(d/1e3);q('d').textContent=Math.floor(s/86400);q('h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');q('m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');q('s').textContent=String(s%60).padStart(2,'0')}f();setInterval(f,1000)})();</script>''', 'html.parser'))
+
+html = str(s)
+html = re.sub(r'\s*<!--.*?-->', '', html, flags=re.S)
+# keep only files the page references
+keep = {'index.html', 'robots.txt'}
+for d in list(OUT.iterdir()):
+    if d.name in ('.git',) : continue
+    shutil.rmtree(d) if d.is_dir() else d.unlink()
+(OUT/'index.html').write_text(html)
+(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n')
+shutil.copy(ROOT/'site.css', OUT/'site.css')
+for ref in set(re.findall(r'(?:src|href)="/(images/[^"]+)"', html)) | set(re.findall(r'url\(/?(images/[^)]+)\)', (ROOT/'site.css').read_text())):
+    src = ROOT/ref
+    if src.exists():
+        (OUT/ref).parent.mkdir(parents=True, exist_ok=True); shutil.copy(src, OUT/ref)
+print('ok', len(html))
