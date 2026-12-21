@@ -26,10 +26,10 @@ OPENING_WALK = '광명사거리역(7호선) 3번 출구에서 도보 1분'
 OPENING_MAP_QUERY = '광명로 896 해솔빌딩'
 OPENING_HOURS = [('월 · 수', '14:00 – 20:30 (야간진료)'), ('화 · 금', '10:00 – 19:00 (점심시간 13:00 – 14:00)'), ('토', '09:00 – 14:00 (점심시간 없음)'), ('휴진', '목요일 · 일요일 · 공휴일')]
 CARE_AREAS = [
-    ('6–12세', '소아 교정', '유치와 영구치가 섞여 있는 시기에 턱 성장 조절, 영구치가 나올 공간 확보, 구강 습관 개선을 위한 치료를 합니다. 검진 결과에 따라 바로 치료하거나 경과를 관찰합니다.'),
-    ('12–19세', '청소년 교정', '영구치가 모두 난 뒤 치아 배열과 위아래 물림을 바로잡습니다. 발치 여부는 공간 부족량, 앞니 돌출 정도, 입술 위치를 보고 정합니다.'),
-    ('20세 이상', '성인 교정 · 재교정', '치료 전에 잇몸과 치조골 상태를 확인합니다. 증상에 따라 전체 교정, 부분교정, 미니스크류를 이용한 교정을 합니다.'),
-    ('전 연령', '투명 · 심미 교정', '투명교정 장치, 세라믹 브라켓, 설측 장치 중에서 치아 이동 양상과 생활 패턴에 맞는 장치를 선택합니다.'),
+    ('6–12세', '소아 교정', '턱 성장 조절, 영구치 나올 공간 확보'),
+    ('12–19세', '청소년 교정', '치아 배열과 위아래 물림'),
+    ('20세 이상', '성인 교정 · 재교정', '잇몸과 뼈 상태 확인 후 전체 · 부분 교정'),
+    ('전 연령', '투명 · 심미 교정', '투명교정, 세라믹 · 설측 장치'),
 ]
 # Kakao Map embed ('지도 퍼가기') for 광명로 896, labelled 해솔빌딩 6층. Regenerate on map.kakao.com if the location changes.
 KAKAO_MAP = {'timestamp': '1796307885299', 'key': '648zypwyhvb'}
@@ -42,7 +42,7 @@ SUBMENU = {
     '/guide/': [('/guide/#symptom', '증상별'), ('/guide/#method', '치료 방법별'), ('/guide/#people', '나이·상황별')],
     '/consultation/': [(f'/consultation/#{k}', v) for k, v in CONSULT_GROUPS],
     '/cases/': [(f'/cases/#{k}', v) for k, v in CASE_GROUPS],
-    '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#care', '진료 분야')],
+    '/opening/': [('/opening/#hours', '진료 시간'), ('/opening/#location', '오시는 길'), ('/opening/#first-visit', '처음 오시면'), ('/opening/#equipment', '진단 장비'), ('/opening/#care', '진료 분야')],
 }
 
 
@@ -219,9 +219,9 @@ def home(consultations, cases, case_titles):
 
 
 FIRST_VISIT = [
-    ('상담', '기본 X-ray와 입안 사진을 찍고, 지금 상태와 궁금한 점을 함께 이야기하는 시간.'),
-    ('정밀 검사 준비', '교정이 필요하면 추가 X-ray, 얼굴 사진, 구강 스캔 등 진단에 필요한 자료를 기록하는 절차.'),
-    ('다음 내원 시', '정밀 검사 결과를 바탕으로 진단과 치료 계획, 예상 기간을 설명드리고 함께 결정하는 시간.'),
+    ('상담', '기본 X-ray와 입안 사진을 찍고 상담합니다.'),
+    ('정밀 검사', '교정이 필요하면 X-ray, 얼굴 사진, 구강 스캔을 기록합니다.'),
+    ('진단 설명', '다음 내원 때 진단과 치료 계획, 기간을 설명드립니다.'),
 ]
 
 
@@ -230,7 +230,7 @@ def first_visit(heading_tag='h2', more=False):
     steps = ''.join(f'<li><div class="fv-head"><span class="fv-dot">{n}</span>{arrow if n < len(FIRST_VISIT) else ""}</div><strong>{E(t)}</strong><p>{E(d)}</p></li>' for n, (t, d) in enumerate(FIRST_VISIT, 1))
     link = '<a class="big-more" href="/opening/#first-visit">첫 방문 안내 →</a>' if more else ''
     bring = '' if more else '<p class="first-visit-bring"><strong>오실 때</strong> 복용 중인 약을 알려주시고, 다른 치과에서 찍은 X-ray나 이전 교정 기록이 있다면 가져와 주세요. 아이는 보호자와 함께 와 주세요.</p>'
-    return f'<div class="big-bar"><{heading_tag} class="big-heading">처음 오시면</{heading_tag}>{link}</div><p class="first-visit-lead">첫날 바로 치료를 정하지 않습니다. 검사 결과를 충분히 본 뒤 설명드립니다.</p><div class="fv-flow"><ol>{steps}</ol></div>{bring}'
+    return f'<div class="big-bar"><{heading_tag} class="big-heading">처음 오시면</{heading_tag}>{link}</div><div class="fv-flow"><ol>{steps}</ol></div>'
 
 
 def mf_map():
@@ -260,7 +260,7 @@ def equipment_block():
 def opening():
     hours = '<br>'.join(f'<span class="hours-day">{d}</span> {h}' for d, h in OPENING_HOURS)
     areas = ''.join(f'<div><span>{a}</span><h3>{t}</h3><p>{d}</p></div>' for a, t, d in CARE_AREAS)
-    content = f'''<section class="gal-head"><div class="content-width"><h1>진료 안내</h1><p>진료 시간, 예약 방법, 오시는 길을 안내합니다.</p></div></section><section class="content-width credentials-section opening-facts-section doc-page"><h2 class="big-heading">진료 시간과 예약</h2><dl class="profile-facts"><div id="hours"><dt>진료 시간</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>전화 {CLINIC_PHONE} · <a href="{NAVER_BOOKING}">네이버 예약</a> · <a href="{KAKAO_CHAT}" target="_blank" rel="noopener noreferrer">카카오톡</a><br>교정 상담은 예약제로 진행합니다.</dd></div><div><dt>위치</dt><dd>{OPENING_ADDRESS}<br>{OPENING_WALK}</dd></div><div><dt>주차</dt><dd>[주차 안내]</dd></div><div><dt>진료</dt><dd>치과교정과 전문의 손창한 원장 직접 진료</dd></div></dl></section><section class="content-width big-section doc-page" id="first-visit">{first_visit()}</section><section class="content-width location-section opening-location" id="location">{location_block()}</section>{equipment_block()}<section class="content-width care-areas doc-page" id="care"><h2 class="big-heading">진료 분야</h2><p class="care-areas-lead">교정 진료만 합니다.</p><div class="care-grid">{areas}</div></section><section class="principles doc-page"><div class="content-width"><h2 class="big-heading">진료 방식</h2><div class="principle-grid"><div><span>01</span><h3>치료 전 설명</h3><p>치료를 시작하기 전에 진단 결과, 치료 방법, 예상 기간과 비용, 부작용 가능성을 설명합니다.</p></div><div><span>02</span><h3>치료 계획 결정</h3><p>발치와 비발치처럼 선택지가 있으면 각 치료 계획을 비교해 설명하고, 환자와 상의해 정합니다.</p></div><div><span>03</span><h3>유지관리</h3><p>장치를 뗀 뒤에도 정기적으로 내원해 유지장치와 치열 상태를 확인합니다.</p></div></div></div></section>'''
+    content = f'''<section class="gal-head"><div class="content-width"><h1>진료 안내</h1></div></section><section class="content-width credentials-section opening-facts-section doc-page" id="hours"><h2 class="big-heading">진료 시간</h2><dl class="profile-facts"><div><dt>진료 시간</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>전화 {CLINIC_PHONE} · <a href="{NAVER_BOOKING}">네이버 예약</a></dd></div><div><dt>주차</dt><dd>[주차 안내]</dd></div></dl></section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width big-section doc-page" id="first-visit">{first_visit()}</section>{equipment_block()}<section class="content-width care-areas doc-page big-section-last" id="care"><h2 class="big-heading">진료 분야</h2><div class="care-grid">{areas}</div></section>'''
     return page('/opening/','진료 안내',f'{SITE_NAME} 진료 시간, 예약 방법, 주차, 첫 방문 안내와 오시는 길. 광명사거리역 3번 출구 도보 1분.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'진료 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
 
 
