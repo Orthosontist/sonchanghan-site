@@ -8,7 +8,7 @@ _ROOT = _PathForRoot(__file__).resolve().parents[1]
 BASE = 'https://drsonchanghan.com'
 KAKAO_CHAT = 'https://pf.kakao.com/_dvxkeX/chat'
 E = lambda value: html.escape(str(value), quote=True)
-NAV = [('/doctor/', '주치의 손창한'), ('/guide/', '교정 고민'), ('/cases/', '치료 증례'), ('/consultation/', '상담 일기')]
+NAV = [('/doctor/', '주치의 손창한'), ('/opening/', '진료 안내'), ('/guide/', '교정 고민'), ('/cases/', '치료 증례'), ('/consultation/', '상담 일기')]
 
 # Clinic opening facts shared by the homepage section and /opening/.
 OPENING_MONTH = '2027년 3월'

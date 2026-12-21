@@ -742,3 +742,14 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 @media(max-width:620px){.site-nav{gap:0;justify-content:space-between}.site-nav a{font-size:15px}.site-nav .nav-book{padding:6px 14px!important;margin-left:0}}
 .site-nav .nav-book{display:inline-flex!important;align-items:center;justify-content:center;height:38px;padding:0 20px!important;line-height:1;align-self:center}
 @media(max-width:620px){.site-nav .nav-book{height:32px;padding:0 14px!important}}
+@media(max-width:620px){
+.site-nav{justify-content:flex-start;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-right:20px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{flex:none}
+}
+@media(max-width:620px){
+.site-nav{gap:0!important;-webkit-mask:none;mask:none;padding-right:0}
+.site-nav a{margin-right:16px;font-size:14.5px}
+.site-nav .nav-book{position:sticky;right:0;margin:0 0 0 auto!important;box-shadow:-14px 0 12px 2px #fff}
+}
+@media(max-width:620px){.site-header .site-nav a{margin-right:18px;font-size:15px}.site-header .site-nav a.nav-book{margin:0 0 0 auto;font-size:14.5px}}
