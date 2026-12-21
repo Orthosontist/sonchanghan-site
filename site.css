@@ -770,3 +770,7 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .eq-card.eq-it::before{display:none}
 .eq-it-img{display:block;position:absolute;right:0;top:0;height:100%;width:auto;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 35%);mask:linear-gradient(90deg,transparent 0%,#000 35%)}
 }
+.eq-spec{margin:16px 0 0!important;font-size:12px!important;line-height:1.5!important;color:#8b939c!important}
+.eq-ct .eq-spec,.eq-it .eq-spec{color:#7d8a99!important}
+.eq-ct strong,.eq-it strong{font-size:28px}
+@media(min-width:621px){.eq-card.eq-it{min-height:360px}}

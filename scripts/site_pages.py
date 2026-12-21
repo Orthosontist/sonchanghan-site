@@ -246,9 +246,8 @@ def location_block(heading_tag='h2'):
 
 def equipment_block():
     def card(e):
-        key, name, head, desc, stats = e
-        st = ''.join(f'<li><b>{a}</b>{b}</li>' for a, b in stats)
-        st = f'<ul class="eq-stats">{st}</ul>' if st else ''
+        key, name, head, desc, spec = e
+        st = f'<p class="eq-spec">{spec}</p>' if spec else ''
         if key == 'scan':
             return f'<div class="eq-card eq-it"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img class="eq-it-img" src="/images/equip-itero.webp" alt="iTero Lumina Pro 구강 스캐너" loading="lazy" decoding="async"></div>'
         if key == 'ct':
@@ -267,10 +266,10 @@ def opening():
 
 FACTS_AS_OF = '2026년 12월'
 EQUIPMENT = [
-    ('ct', 'CT · RAYQuantum SC 5D', '턱뼈와 치아 뿌리를 3차원으로 봅니다.', '16×10cm 범위로 위아래 턱과 턱관절까지 한 번에 촬영합니다. 세팔로(측면 두부 방사선) 촬영을 함께 할 수 있어 교정 진단에 필요한 영상을 한 장비에서 찍습니다.', [('16×10cm', '촬영 범위'), ('150μm', '고해상도'), ('세팔로', '측면 촬영 겸용')]),
-    ('scan', '구강 스캐너 · iTero Lumina Pro', '본을 뜨지 않고 스캔합니다.', '6개의 카메라로 입안을 촬영해 치열을 3차원 모델로 기록합니다. 이전 모델보다 3배 넓은 시야로 전체 치열을 2배 빠르게 스캔하고, 같은 스캔으로 구강 카메라 사진과 근적외선 영상까지 얻습니다. 투명교정 계획을 화면에서 함께 보며 설명드립니다.', [('3배', '넓은 시야'), ('2배', '빠른 스캔'), ('NIRI', '근적외선 영상')]),
-    ('ai', 'WebCeph AI 분석', '옆모습 X-ray를 AI로 계측합니다.', '측면 두부 방사선 사진에서 계측점을 찾아 치아와 턱의 위치, 옆모습 균형을 수치로 보여드립니다. 원장이 결과를 확인한 뒤 진단에 반영합니다.', []),
-    ('bone', 'VUNO Med-BoneAge', '손 X-ray로 뼈 나이를 확인합니다.', '성장기 아이의 손 X-ray로 뼈 나이를 측정해 남은 성장을 그래프로 설명드립니다. 아이 교정을 지금 시작할지, 더 지켜볼지 판단하는 근거가 됩니다.', []),
+    ('ct', 'Ray CT', '저선량 CT', '매복치아, 안면 골격 분석, 얼굴 균형(E-line) 분석 등의 목적으로 사용합니다.', 'RAYQuantum SC 5D · 촬영 범위 16×10cm · 150μm 고해상도 · 측면 두부(세팔로) 촬영 겸용'),
+    ('scan', 'iTero Lumina 구강 스캐너', '본뜨기 대신 디지털 스캔', '불편한 본뜨기 대신 디지털로 치열을 기록하고, 치료 후 모습을 미리 확인합니다.', 'iTero Lumina · Multi-Direct Capture · 이전 모델 대비 3배 넓은 시야, 2배 빠른 스캔'),
+    ('ai', 'WebCeph AI 분석', '옆모습 X-ray를 AI로 계측합니다.', '측면 두부 방사선 사진에서 계측점을 찾아 치아와 턱의 위치, 옆모습 균형을 수치로 보여드립니다. 원장이 결과를 확인한 뒤 진단에 반영합니다.', ''),
+    ('bone', 'VUNO Med-BoneAge', '손 X-ray로 뼈 나이를 확인합니다.', '성장기 아이의 손 X-ray로 뼈 나이를 측정해 남은 성장을 그래프로 설명드립니다. 아이 교정을 지금 시작할지, 더 지켜볼지 판단하는 근거가 됩니다.', ''),
 ]
 EQUIP_ICONS = {
     'scan': '<svg viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="18" rx="3"/><path d="M14 21v6a2 2 0 0 0 4 0v-6M12 8h8"/></svg>',
@@ -299,7 +298,7 @@ def about(n_consult, n_case):
         ('학력·수련', '서울대학교 치의학대학원 수석 졸업 (서울대학교 총장상)<br>서울대학교 치의학대학원 치과교정학 박사<br>서울대학교치과병원 인턴 수료<br>서울대학교치과병원 치과교정과 전공의(레지던트)·전임의(펠로우) 수료'),
         ('논문', f'<ul class="fx-papers">{papers}</ul>'),
         ('학회 활동', '대한치과교정학회 교육위원회 위원, 임상저널편집위원회 위원, 정회원<br><br>APOC 2026(15th Asian Pacific Orthodontic Congress, 싱가포르) Scientific Poster Competition 결선 진출 — <cite>Non-surgical Orthodontic Treatment of Open Bite Using Two Types of Absolute Anchorage: A Case Report</cite><br><br>2024 TAO APOC Taipei(제37회 대만교정학회 연차대회·제14회 APOC, 2024.12.03–05) 전자포스터 R007 발표 — <cite>Differences in Bone Mineral Density at Buccal Interradicular Sites: A Quantitative Computed Tomography Study</cite>'),
-        ('진단 장비', 'CT — RAYQuantum SC 5D (촬영 범위 16×10cm, 세팔로 겸용)<br>구강 스캐너 — iTero Lumina Pro<br>측면 두부 방사선 AI 계측 — WebCeph<br>골연령 분석 — VUNO Med-BoneAge'),
+        ('진단 장비', '저선량 CT — RAYQuantum SC 5D (촬영 범위 16×10cm, 세팔로 겸용)<br>구강 스캐너 — iTero Lumina<br>측면 두부 방사선 AI 계측 — WebCeph<br>골연령 분석 — VUNO Med-BoneAge'),
         ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어 교정치과 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
         ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">교정 고민</a>'),
         ('연락처', f'대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
