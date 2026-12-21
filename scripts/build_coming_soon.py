@@ -39,6 +39,21 @@ rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직
 <a class="rec-c" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
 </div><a class="rec-all" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a></section>''', 'html.parser'))
 
+# space progress replaces the tour section
+PROGRESS = [  # (날짜, 한 줄 설명, 사진) 최신이 마지막
+    ('2026.12.22', '공사 전 · 비어 있는 6층', 'images/progress/2026-12-22.webp'),
+]
+STAGES = ['공사 전', '철거·설비', '내부 마감', '장비·가구', '완공']
+STAGE_NOW = 0
+_now = PROGRESS[-1]
+_steps = ''.join(f'<li class="{"on" if i == STAGE_NOW else ("done" if i < STAGE_NOW else "")}">{t}</li>' for i, t in enumerate(STAGES))
+_log = ''.join(f'<figure class="pg-i"><img src="/{img}" alt="{d} {t}" loading="lazy"><figcaption><b>{d}</b>{t}</figcaption></figure>' for d, t, img in reversed(PROGRESS))
+_tour_new = BeautifulSoup(f'''<section class="mf-sec mf-tour pg"><div class="mf-bar"><h2>공간이 만들어지는 중</h2></div>
+<p class="pg-lead">1월 5일 공사를 시작합니다. 바뀌는 모습을 이곳에 하나씩 올립니다.</p>
+<div class="pg-cmp" style="--x:50%"><img src="/images/interior-01.webp" alt="완성 시안" class="pg-a"><img src="/{_now[2]}" alt="현재 모습" class="pg-b"><span class="pg-tag pg-tl">지금 · {_now[0]}</span><span class="pg-tag pg-tr">완성 시안</span><i class="pg-h" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="지금 모습과 완성 시안 비교" oninput="this.parentNode.style.setProperty('--x',this.value+'%')"></div>
+<ol class="pg-steps">{_steps}</ol>
+{("<div class=\"pg-log\">" + _log + "</div>") if len(PROGRESS) > 1 else ""}</section>''', 'html.parser')
+s.select_one('.mf-tour').replace_with(_tour_new)
 # order: hero -> blog -> visit -> tour
 _mf = s.select_one('.mf'); _rec = s.select_one('.rec'); _visit = s.select_one('.mf-visit'); _tour = s.select_one('.mf-tour')
 for el in (_rec, _visit, _tour): el.extract()
@@ -95,6 +110,26 @@ css = '''<style>
 .cd-n em{font-style:normal;font-size:var(--t4);font-weight:600;margin:0 8px 0 2px;opacity:.85}
 .cd-n i{font-style:normal;font-size:var(--t3);opacity:.5;margin:0 1px;animation:cdb 1s steps(2) infinite}
 @keyframes cdb{50%{opacity:.15}}
+.pg-lead{font-size:var(--t4);color:#5b6470;margin:-4px 0 14px;line-height:1.6}
+.pg-cmp{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#ddd;user-select:none;touch-action:pan-y}
+.pg-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg-b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.pg-h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px #0006;pointer-events:none}
+.pg-h::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#24465c;font-style:normal;font-weight:800;font-size:var(--t3);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0004;letter-spacing:2px}
+.pg-cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.pg-tag{position:absolute;top:12px;font-size:var(--t5);font-weight:700;color:#fff;background:#121a2299;padding:5px 10px;border-radius:99px;pointer-events:none;backdrop-filter:blur(4px)}
+.pg-tl{left:12px}.pg-tr{right:12px;background:linear-gradient(100deg,#24465c,#2f7290)}
+.pg-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;counter-reset:s}
+.pg-steps li{position:relative;padding-top:14px;font-size:var(--t5);color:#8b939c;text-align:center;line-height:1.35;word-break:keep-all}
+.pg-steps li::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:9px;background:#e4e9ed}
+.pg-steps li.done::before{background:#9cc6d6}.pg-steps li.on{color:#1d3a4e;font-weight:700}
+.pg-steps li.on::before{background:linear-gradient(90deg,#2f7290,#4c9fbd);animation:pgp 1.6s ease-in-out infinite alternate}
+@keyframes pgp{from{opacity:.55}to{opacity:1}}
+.pg-log{display:flex;gap:10px;overflow-x:auto;margin-top:18px;padding-bottom:4px;scroll-snap-type:x mandatory}
+.pg-i{flex:0 0 64%;margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 2px #0000000a}
+.pg-i img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pg-i figcaption{padding:10px 14px 12px;font-size:var(--t4);color:#3a424c}.pg-i b{display:block;font-size:var(--t5);color:#2f7290;margin-bottom:2px}
+@media(min-width:720px){.pg-i{flex-basis:40%}}
 .rec-lead{font-size:var(--t4);color:#5b6470;margin:4px 0 16px;line-height:1.6}
 .rec-grid{display:grid;gap:10px}
 .rec-c{position:relative;display:block;padding:20px 54px 20px 22px;border-radius:18px;text-decoration:none;overflow:hidden;transition:transform .2s}
