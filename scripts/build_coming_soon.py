@@ -48,12 +48,13 @@ STAGE_NOW = 0
 _now = PROGRESS[-1]
 _steps = ''.join(f'<li class="{"on" if i == STAGE_NOW else ("done" if i < STAGE_NOW else "")}">{t}</li>' for i, t in enumerate(STAGES))
 _log = ''.join(f'<figure class="pg-i"><img src="/{img}" alt="{d} {t}" loading="lazy"><figcaption><b>{d}</b>{t}</figcaption></figure>' for d, t, img in reversed(PROGRESS))
-_tour_new = BeautifulSoup(f'''<section class="mf-sec mf-tour pg"><div class="mf-bar"><h2>공간이 만들어지는 중</h2></div>
-<p class="pg-lead">1월 5일 공사를 시작합니다. 바뀌는 모습을 이곳에 하나씩 올립니다.</p>
+_tour_new = BeautifulSoup(f'''<section class="mf-sec mf-tour pg"><div class="mf-bar"><h2>지금 우리 치과는🏗️</h2></div>
+<p class="pg-lead">1월 5일 공사를 시작합니다.</p>
 <div class="pg-cmp" style="--x:50%"><img src="/images/interior-01.webp" alt="완성 시안" class="pg-a"><img src="/{_now[2]}" alt="현재 모습" class="pg-b"><span class="pg-tag pg-tl">지금 · {_now[0]}</span><span class="pg-tag pg-tr">완성 시안</span><i class="pg-h" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="지금 모습과 완성 시안 비교" oninput="this.parentNode.style.setProperty('--x',this.value+'%')"></div>
 <ol class="pg-steps">{_steps}</ol>
 {("<div class=\"pg-log\">" + _log + "</div>") if len(PROGRESS) > 1 else ""}</section>''', 'html.parser')
 s.select_one('.mf-tour').replace_with(_tour_new)
+for h in s.select('.mf-visit h2'): h.string = '오시는 길📍'
 # order: hero -> blog -> visit -> tour
 _mf = s.select_one('.mf'); _rec = s.select_one('.rec'); _visit = s.select_one('.mf-visit'); _tour = s.select_one('.mf-tour')
 for el in (_rec, _visit, _tour): el.extract()
