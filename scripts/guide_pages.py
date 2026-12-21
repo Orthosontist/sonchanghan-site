@@ -316,23 +316,23 @@ def build(root, rows, case_titles, page, E, BASE):
         items = ['복용 중인 약과 전신질환', '다른 치과에서 찍은 X-ray나 진단 자료가 있다면 함께'] + BRING.get(g['slug'], [])
         bring = '<div class="guide-bring"><h3>상담 때 알려주시거나 가져오시면 좋은 것</h3><ul>' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul></div>'
         others = ''.join(f'<a href="/guide/{o["slug"]}/">{E(o["menu"])} →</a>' for o in GUIDES if o is not g and o['cat'] == g['cat'])
-        content = f'''<section class="gal-head"><div class="content-width"><p class="guide-crumb"><a href="/">홈</a> / <a href="/guide/">진료 가이드</a></p><h1>{E(g["menu"])}</h1><p class="guide-line">{E(g["line"])}</p><p>{E(g["lead"])}</p><p class="guide-byline">작성·검토 <a href="/doctor/">교정과 전문의 손창한</a> · 최종 확인 {REVIEWED} · <a href="/medical-info/">의료정보 이용 안내</a></p></div></section>
+        content = f'''<section class="gal-head"><div class="content-width"><p class="guide-crumb"><a href="/">홈</a> / <a href="/guide/">교정 고민</a></p><h1>{E(g["menu"])}</h1><p class="guide-line">{E(g["line"])}</p><p>{E(g["lead"])}</p><p class="guide-byline">작성·검토 <a href="/doctor/">교정과 전문의 손창한</a> · 최종 확인 {REVIEWED} · <a href="/medical-info/">의료정보 이용 안내</a></p></div></section>
 <section class="principles doc-page guide-criteria"><div class="content-width"><h2 class="big-heading">먼저 확인할 것</h2><div class="principle-grid guide-grid">{crit}</div><p class="case-note">{E(g["next_note"])}</p></div></section>{table}
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">처음 읽는다면</h2></div>{consult_links(g["start"])}</section>
 <section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">함께 읽으면 좋은 글</h2><a class="big-more" href="/consultation/">상담 일기 전체 →</a></div>{consult_links(g["consults"])}</section>
 {cases_section}
-{faq}<section class="content-width big-section big-section-last guide-next"><h2 class="big-heading">내 경우는 어떨까요?</h2><p>이 글은 판단 기준을 설명한 것이고, 실제 치료 여부와 방법은 검사 결과를 보고 정합니다. 첫 방문에서 기본 검사와 상담을 하고, 필요하면 정밀 검사 뒤 다음 내원 때 진단 결과를 설명드립니다. <a href="/opening/#first-visit">첫 방문 안내 →</a></p>{bring}<div class="hero-actions"><a class="primary-link" href="/opening/">진료 안내</a><a class="secondary-link" href="https://pf.kakao.com/_dvxkeX/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div><p class="guide-others">다른 가이드 · {others}</p></section>'''
+{faq}<section class="content-width big-section big-section-last guide-next"><h2 class="big-heading">내 경우는 어떨까요?</h2><p>이 글은 판단 기준을 설명한 것이고, 실제 치료 여부와 방법은 검사 결과를 보고 정합니다. 첫 방문에서 기본 검사와 상담을 하고, 필요하면 정밀 검사 뒤 다음 내원 때 진단 결과를 설명드립니다. <a href="/opening/#first-visit">첫 방문 안내 →</a></p>{bring}<div class="hero-actions"><a class="primary-link" href="/opening/">진료 안내</a><a class="secondary-link" href="https://pf.kakao.com/_dvxkeX/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div><p class="guide-others">다른 고민 · {others}</p></section>'''
         data = {'@type': 'MedicalWebPage', 'lastReviewed': '2026-12-15', 'dateModified': '2026-12-15', 'url': BASE + path, 'name': g['menu'] + ' — ' + g['line'], 'description': g['description'], 'inLanguage': 'ko-KR', 'author': {'@id': BASE + '/#author'}, 'reviewedBy': {'@id': BASE + '/#author'},
-                'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '홈', 'item': BASE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': '진료 가이드', 'item': BASE + '/guide/'}, {'@type': 'ListItem', 'position': 3, 'name': g['menu'], 'item': BASE + path}]}}
+                'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '홈', 'item': BASE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': '교정 고민', 'item': BASE + '/guide/'}, {'@type': 'ListItem', 'position': 3, 'name': g['menu'], 'item': BASE + path}]}}
         if qa: data = {'@graph': [data, {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': t}} for q, t in qa]}]}
         (root / 'guide' / g['slug']).mkdir(parents=True, exist_ok=True)
-        (root / 'guide' / g['slug'] / 'index.html').write_text(page(path, f"{g['menu']} · 광명 교정 가이드", g['description'], content, data))
-        cards += f'<a class="big-case" href="{path}"><span class="big-case-no">{E(g["menu"])}</span><h3>{E(g["title"])}</h3><span class="big-case-go">가이드 읽기 →</span></a>'
+        (root / 'guide' / g['slug'] / 'index.html').write_text(page(path, f"{g['menu']} · 광명 교정 고민", g['description'], content, data))
+        cards += f'<a class="big-case" href="{path}"><span class="big-case-no">{E(g["menu"])}</span><h3>{E(g["title"])}</h3><span class="big-case-go">자세히 보기 →</span></a>'
     sections = ''
     for key, name in CATEGORIES:
         tiles = ''.join(f'<a class="concern-tile" href="/guide/{g["slug"]}/"><strong>{E(g["menu"])}</strong><span>{E(g["line"])}</span><em>→</em></a>' for g in GUIDES if g['cat'] == key)
         sections += f'<section class="content-width big-section guide-group" id="{key}"><div class="big-bar"><h2 class="big-heading">{name}</h2></div><div class="concern-grid">{tiles}</div></section>'
-    content = f'''<section class="gal-head"><div class="content-width"><h1>진료 가이드</h1><p>자주 받는 고민마다 판단 기준을 먼저 정리하고, 관련 상담 일기와 치료 증례를 한곳에 모았습니다.</p></div></section>{sections}<div class="big-section-last"></div>'''
+    content = f'''<section class="gal-head"><div class="content-width"><h1>교정 고민</h1><p>자주 받는 고민마다 판단 기준을 먼저 정리하고, 관련 상담 일기와 치료 증례를 한곳에 모았습니다.</p></div></section>{sections}<div class="big-section-last"></div>'''
     (root / 'guide').mkdir(exist_ok=True)
-    (root / 'guide' / 'index.html').write_text(page('/guide/', '진료 가이드', '주걱턱·안면비대칭, 돌출입, 덧니, 투명교정, 발치, 부분교정, 아이·성인 교정 등 고민별 판단 기준과 관련 글을 정리한 진료 가이드입니다.', content, {'@type': 'CollectionPage', 'url': BASE + '/guide/', 'name': '진료 가이드', 'inLanguage': 'ko-KR'}))
+    (root / 'guide' / 'index.html').write_text(page('/guide/', '교정 고민', '주걱턱·안면비대칭, 돌출입, 덧니, 투명교정, 발치, 부분교정, 아이·성인 교정 등 고민별 판단 기준과 관련 글을 정리했습니다.', content, {'@type': 'CollectionPage', 'url': BASE + '/guide/', 'name': '교정 고민', 'inLanguage': 'ko-KR'}))
     return ['/guide/'] + [f'/guide/{g["slug"]}/' for g in GUIDES]

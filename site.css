@@ -735,3 +735,10 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 @media(max-width:620px){.eq-grid4{grid-template-columns:1fr}.eq-card.eq-ct{grid-template-columns:1fr}.eq-ct .eq-ct-copy{padding:26px 22px 0}.eq-ct img{width:92%;margin:10px auto -4px}.eq-card{padding:22px}.eq-icon{margin-bottom:20px}}
 @media(min-width:621px){.eq-grid4{grid-template-columns:repeat(3,1fr)}}
 .eq-ct .eq-stats{margin-top:20px}
+/* nav: 5 items with booking pill */
+.site-nav .nav-book{background:var(--ink);color:#fff!important;border-radius:999px;padding:8px 18px!important;font-weight:700;margin-left:6px}
+.site-nav .nav-book::after{display:none!important}
+.mf-visit-links{flex-wrap:wrap;gap:10px 20px}
+@media(max-width:620px){.site-nav{gap:0;justify-content:space-between}.site-nav a{font-size:15px}.site-nav .nav-book{padding:6px 14px!important;margin-left:0}}
+.site-nav .nav-book{display:inline-flex!important;align-items:center;justify-content:center;height:38px;padding:0 20px!important;line-height:1;align-self:center}
+@media(max-width:620px){.site-nav .nav-book{height:32px;padding:0 14px!important}}

@@ -8,7 +8,7 @@ _ROOT = _PathForRoot(__file__).resolve().parents[1]
 BASE = 'https://drsonchanghan.com'
 KAKAO_CHAT = 'https://pf.kakao.com/_dvxkeX/chat'
 E = lambda value: html.escape(str(value), quote=True)
-NAV = [('/', '홈'), ('/doctor/', '의료진'), ('/guide/', '가이드'), ('/consultation/', '상담 일기'), ('/cases/', '치료 증례'), ('/opening/', '진료 안내')]
+NAV = [('/doctor/', '주치의 손창한'), ('/guide/', '교정 고민'), ('/cases/', '치료 증례'), ('/consultation/', '상담 일기')]
 
 # Clinic opening facts shared by the homepage section and /opening/.
 OPENING_MONTH = '2027년 3월'
@@ -56,7 +56,7 @@ def navigation(active):
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
-    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand clinic-brand" href="/" aria-label="서울클리어치과교정과 광명점 홈"><img class="cb-logo" src="/images/seoulclear-logo.png" alt="서울 클리어 교정치과" width="618" height="111"><span class="cb-branch">광명점</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'</nav><a class="cb-network" href="https://seoulclear.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>공용 홈페이지</a><div class="header-ctas"><a class="header-cta" href="/opening/#location">오시는 길</a><a class="header-cta" href="'+KAKAO_CHAT+'" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></div></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
+    return side+'<a class="skip-link" href="#main-content">본문 바로가기</a><header class="site-header"><div class="site-header-inner"><a class="site-brand clinic-brand" href="/" aria-label="서울클리어치과교정과 광명점 홈"><img class="cb-logo" src="/images/seoulclear-logo.png" alt="서울 클리어 교정치과" width="618" height="111"><span class="cb-branch">광명점</span></a><nav class="site-nav" aria-label="주 메뉴">'+links+'<a class="nav-book" href="'+NAVER_BOOKING+'">예약</a></nav></div><div class="mega-menu"><div class="mega-grid">'+mega+'</div></div></header><script>(function(){var n=document.querySelectorAll(".site-nav a"),c=document.querySelectorAll(".mega-grid>div"),g=document.querySelector(".mega-grid");function f(){if(!g)return;var b=g.getBoundingClientRect().left;var h=0;n.forEach(function(a,i){if(c[i]){c[i].style.left=(a.getBoundingClientRect().left-b)+"px";h=Math.max(h,c[i].scrollHeight)}});if(h)g.style.height=(h+44)+"px"}f();addEventListener("resize",f);document.querySelector(".site-header").addEventListener("mouseenter",f)})();</script>'+fab
 
 
 def footer():
@@ -182,7 +182,7 @@ CONCERNS = [
 def concerns():
     tiles = ''.join(f'<a class="concern-tile" href="{u}"><strong>{E(t)}</strong><span>{E(d)}</span><em>→</em></a>' for u, t, d in CONCERNS)
     chips = ''.join(f'<a href="/guide/#{k}">{v} →</a>' for k, v in (('symptom', '증상별'), ('method', '치료 방법별'), ('people', '나이·상황별')))
-    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">전체 가이드 →</a></div><div class="concern-grid">{tiles}</div><div class="concern-more"><span>다른 고민도 찾아보세요</span>{chips}</div></section>'
+    return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">교정 고민 전체 →</a></div><div class="concern-grid">{tiles}</div><div class="concern-more"><span>다른 고민도 찾아보세요</span>{chips}</div></section>'
 
 
 HOME_CONSULTS = ['224413505279', '224412518452', '224477407880', '224244031894', '224254639310', '224317625460']
@@ -213,7 +213,7 @@ def home(consultations, cases, case_titles):
 <section class="mf-sec mf-tour"><div class="mf-bar"><h2>광명점</h2></div><figure class="mf-tour-img"><img src="/images/interior-01.webp" alt="서울클리어치과교정과 광명점 입구와 대기실" loading="lazy" decoding="async"><figcaption>인테리어 시안 이미지 · 개원 후 실제 사진으로 바뀝니다</figcaption></figure></section>
 <section class="mf-sec mf-concerns"><h2>어떤 고민이 있으세요?</h2><div class="mf-tiles">{tiles}</div><a class="mf-more" href="/guide/"><span>다른 고민이<br>있다면?</span><i>→</i></a></section>
 <section class="mf-sec mf-consult"><div class="mf-bar"><h2>상담 일기</h2><a href="/consultation/">전체 보기 →</a></div><ol>{rows}</ol></section>
-<section class="mf-sec mf-visit" id="location"><h2>오시는 길</h2><p class="mf-addr"><strong>광명사거리역 3번 출구</strong><br>{OPENING_ADDRESS}</p><dl class="mf-hours">{''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d,h in OPENING_HOURS)}</dl><div class="mf-map">{mf_map()}</div><div class="mf-visit-links"><a href="tel:{CLINIC_PHONE}">{CLINIC_PHONE}</a><a href="https://map.naver.com/p/search/{OPENING_MAP_QUERY.replace(' ', '%20')}" target="_blank" rel="noopener noreferrer">네이버 지도 길찾기 →</a></div></section>
+<section class="mf-sec mf-visit" id="location"><h2>오시는 길</h2><p class="mf-addr"><strong>광명사거리역 3번 출구</strong><br>{OPENING_ADDRESS}</p><dl class="mf-hours">{''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d,h in OPENING_HOURS)}</dl><div class="mf-map">{mf_map()}</div><div class="mf-visit-links"><a href="tel:{CLINIC_PHONE}">{CLINIC_PHONE}</a><a href="https://map.naver.com/p/search/{OPENING_MAP_QUERY.replace(' ', '%20')}" target="_blank" rel="noopener noreferrer">네이버 지도 길찾기 →</a><a href="/opening/">진료 안내·장비 →</a></div></section>
 </div>'''
     return page('/','광명사거리역 교정치과',f'{SITE_NAME}. 광명사거리역 3번 출구, 교정과 전문의 손창한 원장이 진단부터 유지관리까지 직접 진료하는 교정 치과입니다.',content,{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':SITE_NAME,'inLanguage':'ko-KR','author':{'@id':BASE+'/#author'}})
 
@@ -299,7 +299,7 @@ def about(n_consult, n_case):
         ('학회 활동', '대한치과교정학회 교육위원회 위원, 임상저널편집위원회 위원, 정회원<br><br>APOC 2026(15th Asian Pacific Orthodontic Congress, 싱가포르) Scientific Poster Competition 결선 진출 — <cite>Non-surgical Orthodontic Treatment of Open Bite Using Two Types of Absolute Anchorage: A Case Report</cite><br><br>2024 TAO APOC Taipei(제37회 대만교정학회 연차대회·제14회 APOC, 2024.12.03–05) 전자포스터 R007 발표 — <cite>Differences in Bone Mineral Density at Buccal Interradicular Sites: A Quantitative Computed Tomography Study</cite>'),
         ('진단 장비', 'CT — RAYQuantum SC 5D (촬영 범위 16×10cm, 세팔로 겸용)<br>구강 스캐너 — iTero Lumina<br>측면 두부 방사선 AI 계측 — WebCeph<br>골연령 분석 — VUNO Med-BoneAge'),
         ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어 교정치과 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
-        ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">진료 가이드</a>'),
+        ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">교정 고민</a>'),
         ('연락처', f'대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
     ]
     dl = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
@@ -320,7 +320,7 @@ def about(n_consult, n_case):
 
 def medical_info():
     content = '''<section class="gal-head"><div class="content-width"><h1>의료정보 이용 안내</h1><p>이 사이트의 글이 어떻게 만들어지고, 어떻게 읽으시면 좋은지 안내합니다.</p></div></section>
-<section class="content-width big-section doc-page medical-info"><h2 class="big-heading">누가 쓰고 검토하나요</h2><p>상담 일기, 치료 증례, 진료 가이드는 치과교정과 전문의 손창한이 직접 쓰고 검토합니다. 진료 가이드에는 최종 확인 시점을 함께 적고, 내용이 바뀌면 날짜를 고칩니다.</p>
+<section class="content-width big-section doc-page medical-info"><h2 class="big-heading">누가 쓰고 검토하나요</h2><p>상담 일기, 치료 증례, 교정 고민 안내는 치과교정과 전문의 손창한이 직접 쓰고 검토합니다. 교정 고민 안내에는 최종 확인 시점을 함께 적고, 내용이 바뀌면 날짜를 고칩니다.</p>
 <h2 class="big-heading">어떤 근거로 쓰나요</h2><p>교정학 교과서와 학술 문헌, 학회 권고, 진료 경험을 바탕으로 씁니다. 근거가 분명하지 않은 내용은 단정하지 않고, 개인에 따라 달라질 수 있는 부분은 그렇다고 적습니다.</p>
 <h2 class="big-heading">일반 정보이며 진단을 대신하지 않습니다</h2><p>이 사이트의 글은 이해를 돕기 위한 일반적인 정보입니다. 치료가 필요한지, 어떤 방법이 맞는지, 기간과 비용은 직접 검사한 뒤에 정해집니다.</p>
 <h2 class="big-heading">치료 증례에 대해</h2><p>치료 증례는 서울대학교치과병원에서 진료한 증례입니다. 개인을 알아볼 수 있는 정보는 가렸으며, 같은 결과를 보장하지 않습니다. 교정치료는 치근흡수, 잇몸퇴축, 충치, 재발 등의 부작용이 생길 수 있습니다.</p>
