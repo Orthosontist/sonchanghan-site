@@ -60,7 +60,7 @@ def navigation(active):
 
 
 def footer():
-    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어 교정치과 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
+    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어 교정치과 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/about/">광명점 기본 정보</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
 
 
 def person():
@@ -208,7 +208,7 @@ def home(consultations, cases, case_titles):
     content = f'''<div class="mf">
 <section class="mf-hero"><p class="mf-hello">언제 오시든,</p><h1>나의 <strong>교정 주치의</strong></h1><p class="mf-sub">아이 교정은 언제가 좋은지, 어른도 늦지 않았는지<br>광명에서, 서울대 교정과의 기준으로 답해 드립니다.</p>
 <button type="button" class="mf-doccard" onclick="document.getElementById('doc-modal').showModal()" aria-haspopup="dialog"><figure class="mf-doc"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></figure><span class="mf-docname"><small>Dr. Son Changhan</small><strong><b>손창한</b> 대표원장</strong><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></i></span><span class="mf-docline">서울대학교 치과대학 수석 졸업 · 서울대학교치과병원 수련</span></button></section>
-<dialog id="doc-modal" class="doc-modal" onclick="if(event.target===this)this.close()"><div class="dm-inner"><button type="button" class="dm-close" onclick="this.closest('dialog').close()" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="dm-body"><div class="dm-quote" tabindex="-1" autofocus><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p>그것이 제가 생각하는<br><strong>\'좋은\' 교정 치료입니다.</strong></p></div><h2><small>Dr. Son Changhan</small><b>손창한</b> 대표원장</h2><ul class="dm-pills"><li>서울대학교 치의학대학원 수석 졸업</li><li>서울대학교 치의학대학원 치과교정학 박사</li><li>서울대학교치과병원 치과교정과 전공의(레지던트)·전임의(펠로우) 수료</li><li>보건복지부 인증 치과교정과 전문의</li></ul><ul class="dm-list"><li>서울대학교 총장상 수상</li><li>서울대학교치과병원 인턴 수료</li><li>대한치과교정학회 인정의</li><li>대한치과교정학회 정회원</li><li>대한치과교정학회 교육위원회 위원</li><li>대한치과교정학회 임상저널편집위원회 위원</li></ul></div><div class="dm-photo"><img src="/images/doctor-cutout.webp" alt="" loading="lazy"></div></div></dialog>
+<dialog id="doc-modal" class="doc-modal" onclick="if(event.target===this)this.close()"><div class="dm-inner"><button type="button" class="dm-close" onclick="this.closest('dialog').close()" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="dm-body"><div class="dm-quote" tabindex="-1" autofocus><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p>그것이 제가 생각하는<br><strong>\'좋은\' 교정 치료입니다.</strong></p></div><h2><small>Dr. Son Changhan</small><b>손창한</b> 대표원장</h2><ul class="dm-pills"><li>서울대학교 치의학대학원 수석 졸업</li><li>서울대학교 치의학대학원 치과교정학 박사</li><li>서울대학교치과병원 치과교정과 전공의(레지던트)·전임의(펠로우) 수료</li><li>보건복지부 인증 치과교정과 전문의</li></ul><ul class="dm-list"><li>서울대학교 총장상 수상</li><li>서울대학교치과병원 인턴 수료</li><li>대한치과교정학회 인정의</li><li>대한치과교정학회 정회원</li><li>대한치과교정학회 교육위원회 위원</li><li>대한치과교정학회 임상저널편집위원회 위원</li></ul><a class="dm-more" href="/about/">논문·학회 활동 자세히 →</a></div><div class="dm-photo"><img src="/images/doctor-cutout.webp" alt="" loading="lazy"></div></div></dialog>
 <section class="mf-sec mf-cases"><div class="mf-bar"><h2>치료 증례</h2><a href="/cases/">전체 보기 →</a></div><div class="ba-marquee"><div class="ba-track">{ba}{ba.replace('<a class="ba-item"','<a aria-hidden="true" tabindex="-1" class="ba-item"')}</div></div><p class="mf-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>
 <section class="mf-sec mf-concerns"><h2>어떤 고민이 있으세요?</h2><div class="mf-tiles">{tiles}</div><a class="mf-more" href="/guide/"><span>다른 고민이<br>있다면?</span><i>→</i></a></section>
 <section class="mf-sec mf-consult"><div class="mf-bar"><h2>상담 일기</h2><a href="/consultation/">전체 보기 →</a></div><ol>{rows}</ol></section>
@@ -248,6 +248,49 @@ def opening():
     areas = ''.join(f'<div><span>{a}</span><h3>{t}</h3><p>{d}</p></div>' for a, t, d in CARE_AREAS)
     content = f'''<section class="gal-head"><div class="content-width"><h1>진료 안내</h1><p>진료 시간, 예약 방법, 오시는 길을 안내합니다.</p></div></section><section class="content-width credentials-section opening-facts-section doc-page"><h2 class="big-heading">진료 시간과 예약</h2><dl class="profile-facts"><div id="hours"><dt>진료 시간</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>전화 {CLINIC_PHONE} · <a href="{NAVER_BOOKING}">네이버 예약</a> · <a href="{KAKAO_CHAT}" target="_blank" rel="noopener noreferrer">카카오톡</a><br>교정 상담은 예약제로 진행합니다.</dd></div><div><dt>위치</dt><dd>{OPENING_ADDRESS}<br>{OPENING_WALK}</dd></div><div><dt>주차</dt><dd>[주차 안내]</dd></div><div><dt>진료</dt><dd>치과교정과 전문의 손창한 원장 직접 진료</dd></div></dl></section><section class="content-width big-section doc-page" id="first-visit">{first_visit()}</section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width care-areas doc-page" id="care"><h2 class="big-heading">진료 분야</h2><p class="care-areas-lead">교정 진료만 합니다.</p><div class="care-grid">{areas}</div></section><section class="principles doc-page"><div class="content-width"><h2 class="big-heading">진료 방식</h2><div class="principle-grid"><div><span>01</span><h3>치료 전 설명</h3><p>치료를 시작하기 전에 진단 결과, 치료 방법, 예상 기간과 비용, 부작용 가능성을 설명합니다.</p></div><div><span>02</span><h3>치료 계획 결정</h3><p>발치와 비발치처럼 선택지가 있으면 각 치료 계획을 비교해 설명하고, 환자와 상의해 정합니다.</p></div><div><span>03</span><h3>유지관리</h3><p>장치를 뗀 뒤에도 정기적으로 내원해 유지장치와 치열 상태를 확인합니다.</p></div></div></div></section>'''
     return page('/opening/','진료 안내',f'{SITE_NAME} 진료 시간, 예약 방법, 주차, 첫 방문 안내와 오시는 길. 광명사거리역 3번 출구 도보 1분.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'진료 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
+
+
+FACTS_AS_OF = '2026년 12월'
+PAPERS = [
+    ('제1저자', 'Son CH, An JS, Yi WJ, Ahn SJ.', 'Bone mineral density and anatomic limitations of miniscrew placement at buccal interradicular sites: A quantitative computed tomography study.', 'American Journal of Orthodontics and Dentofacial Orthopedics', '2025', 'https://pubmed.ncbi.nlm.nih.gov/40029233/', 'https://doi.org/10.1016/j.ajodo.2025.01.014', '박사 학위 연구'),
+    ('공저자', 'An JS, Son CH, Ahn SJ.', 'In situ evaluation of oral pathogen adhesion to orthodontic bracket materials: a split-mouth design with balanced allocation.', 'The Angle Orthodontist', '2026', 'https://pubmed.ncbi.nlm.nih.gov/42730540/', 'https://doi.org/10.2319/042426-385.1', ''),
+    ('제1저자', '손창한, 안석준.', '하악 측절치 결손과 하악 제1대구치 유착을 보이는 환자에서 자가치아이식을 이용한 치험례', '대한치과교정학회 임상저널 15권 3호, 250–259', '2025', 'https://scholar.kyobobook.co.kr/article/detail/4050071572106', '', '증례 보고'),
+]
+
+
+def about(n_consult, n_case):
+    hours = '<br>'.join(f'{d} {h}' for d, h in OPENING_HOURS)
+    def paper(p):
+        role, authors, title, journal, year, url, doi, note = p
+        links = f'<a href="{url}" target="_blank" rel="noopener noreferrer">원문</a>' + (f' · <a href="{doi}" target="_blank" rel="noopener noreferrer">DOI</a>' if doi else '')
+        return f'<li><span class="fx-tag">{role}</span>{E(authors)} <cite>{E(title)}</cite> <em>{E(journal)}</em>, {year}.{(" " + note + ".") if note else ""} {links}</li>'
+    papers = ''.join(paper(p) for p in PAPERS)
+    rows = [
+        ('위치', f'{OPENING_ADDRESS} — {OPENING_WALK} (<a href="https://map.naver.com/p/search/{OPENING_MAP_QUERY.replace(" ", "%20")}" target="_blank" rel="noopener noreferrer">네이버 지도</a>)'),
+        ('개원·진료', '2027년 3월 개원 · 치과교정 진료만 합니다'),
+        ('진료시간', hours),
+        ('대표원장', '손창한 — 보건복지부 인증 치과교정과 전문의 · 대한치과교정학회 인정의 (<a href="/doctor/">의료진 소개</a>)'),
+        ('학력·수련', '서울대학교 치의학대학원 수석 졸업 (서울대학교 총장상)<br>서울대학교 치의학대학원 치과교정학 박사<br>서울대학교치과병원 인턴 수료<br>서울대학교치과병원 치과교정과 전공의(레지던트)·전임의(펠로우) 수료'),
+        ('논문', f'<ul class="fx-papers">{papers}</ul>'),
+        ('학회 활동', '대한치과교정학회 교육위원회 위원, 임상저널편집위원회 위원, 정회원<br><br>APOC 2026(15th Asian Pacific Orthodontic Congress, 싱가포르) Scientific Poster Competition 결선 진출 — <cite>Non-surgical Orthodontic Treatment of Open Bite Using Two Types of Absolute Anchorage: A Case Report</cite>'),
+        ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어 교정치과 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
+        ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">진료 가이드</a>'),
+        ('연락처', f'대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
+    ]
+    dl = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
+    content = f'''<section class="gal-head"><div class="content-width"><h1>광명점 기본 정보 <small class="fx-asof">({FACTS_AS_OF} 기준)</small></h1><p>{SITE_NAME}과 대표원장에 관한 확인 가능한 사실을 정리했습니다.</p></div></section>
+<section class="content-width doc-page fx-page"><dl class="fx-list">{dl}</dl><p class="case-note">논문과 학회 기록은 대표원장의 연구·발표 이력이며, 개별 환자의 치료 결과를 보장하지 않습니다. 내용이 바뀌면 기준 날짜와 함께 고칩니다.</p></section>'''
+    person = {'@type': 'Person', '@id': BASE + '/#author', 'name': '손창한', 'alternateName': 'Chang-Han Son', 'jobTitle': '대표원장, 치과교정과 전문의',
+              'alumniOf': {'@type': 'CollegeOrUniversity', 'name': '서울대학교 치의학대학원'},
+              'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'credentialCategory': '전문의', 'name': '보건복지부 인증 치과교정과 전문의'}, {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'degree', 'name': '치의학박사 (치과교정학)'}],
+              'memberOf': {'@type': 'Organization', 'name': '대한치과교정학회'},
+              'sameAs': ['https://pubmed.ncbi.nlm.nih.gov/?term=Son+Chang-Han%5BAuthor%5D'],
+              'subjectOf': [{'@type': 'ScholarlyArticle', 'headline': p[2], 'isPartOf': p[3], 'datePublished': p[4], 'url': p[5]} for p in PAPERS]}
+    clinic = {'@type': 'Dentist', 'name': SITE_NAME, 'url': BASE + '/', 'telephone': CLINIC_PHONE, 'medicalSpecialty': 'Orthodontic',
+              'address': {'@type': 'PostalAddress', 'streetAddress': '광명로 896, 해솔빌딩 6층', 'addressLocality': '광명시', 'addressRegion': '경기도', 'addressCountry': 'KR'},
+              'founder': {'@id': BASE + '/#author'}, 'parentOrganization': {'@type': 'Organization', 'name': '서울클리어 교정치과 네트워크', 'url': 'https://seoulclear.com'}}
+    data = {'@type': 'AboutPage', 'url': BASE + '/about/', 'name': '광명점 기본 정보', 'inLanguage': 'ko-KR', 'dateModified': '2026-12-21', 'mainEntity': [clinic, person]}
+    return page('/about/', '광명점 기본 정보', f'{SITE_NAME} 위치, 개원, 진료시간과 대표원장 손창한의 자격·논문·학회 활동을 {FACTS_AS_OF} 기준으로 정리했습니다.', content, data)
 
 
 def medical_info():
@@ -336,6 +379,8 @@ def build(root, consultations, cases, case_titles, *, include_homepage=True):
     (root/'opening/index.html').write_text(opening())
     (root/'medical-info').mkdir(exist_ok=True)
     (root/'medical-info/index.html').write_text(medical_info())
+    (root/'about').mkdir(exist_ok=True)
+    (root/'about/index.html').write_text(about(len(consultations), len(cases)))
     for kind, rows, directory in [('consultation',consultations,'consultation'),('case',cases,'cases')]:
         for number in range(1,2):
             destination=root/directory/('index.html' if number==1 else f'page/{number}/index.html')

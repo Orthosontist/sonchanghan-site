@@ -678,3 +678,18 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 @media(prefers-reduced-motion:reduce){.nw-track{animation:none}}
 .nw-track span{font-weight:400}.nw-track .nw-here{font-weight:700}
 .ft-network{font-size:13px;color:#9aa0a8;margin-top:6px}
+/* about / facts page */
+.fx-asof{font-size:.45em;font-weight:400;color:#8b939c;letter-spacing:0}
+.fx-page{padding-bottom:60px}
+.fx-list{margin:0;border-top:1px solid var(--line)}
+.fx-list>div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fx-list dt{font-weight:800;color:#1f2a44;font-size:17px}
+.fx-list dd{margin:0;font-size:17px;line-height:1.75;color:#3a424c;word-break:keep-all}
+.fx-list a{color:#3d6fa6;text-decoration:underline;text-underline-offset:3px}
+.fx-list cite{font-style:normal}
+.fx-papers{list-style:none;margin:0;padding:0}
+.fx-papers li{margin:0 0 14px;line-height:1.7}
+.fx-papers li:last-child{margin:0}
+.fx-papers em{font-style:italic}
+.fx-tag{display:inline-block;font-size:12px;font-weight:700;color:#3d8aa6;border:1px solid #bcdbe6;border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:1px}
+@media(max-width:620px){.fx-list>div{grid-template-columns:1fr;gap:6px;padding:18px 0}.fx-list dt,.fx-list dd{font-size:16px}}
