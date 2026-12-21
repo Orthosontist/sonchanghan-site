@@ -753,3 +753,20 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .site-nav .nav-book{position:sticky;right:0;margin:0 0 0 auto!important;box-shadow:-14px 0 12px 2px #fff}
 }
 @media(max-width:620px){.site-header .site-nav a{margin-right:18px;font-size:15px}.site-header .site-nav a.nav-book{margin:0 0 0 auto;font-size:14.5px}}
+.eq-card.eq-it{grid-column:1/-1;padding:0;border:0;min-height:420px;color:#fff;background:#120e1c url(/images/equip-itero.webp) right center/auto 100% no-repeat;position:relative;overflow:hidden}
+.eq-card.eq-it::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120e1c 0%,#120e1cf2 42%,#120e1c00 70%)}
+.eq-it .eq-ct-copy{position:relative;max-width:560px;padding:36px 30px}
+.eq-it small{color:#7cd8e6}.eq-it strong{color:#fff}.eq-it p{color:#cfcbe0}
+.eq-it .eq-stats{border-top-color:#ffffff22}.eq-it .eq-stats li{color:#a9a3c2}.eq-it .eq-stats b{color:#fff}
+@media(max-width:620px){.eq-card.eq-it{min-height:0;background-size:auto 100%;background-position:right -60px center;padding-bottom:0}.eq-card.eq-it::before{background:linear-gradient(90deg,#120e1cf5 0%,#120e1ce0 60%,#120e1c66 100%)}.eq-it .eq-ct-copy{padding:26px 22px}}
+.eq-card.eq-it{justify-content:center}
+.eq-it .eq-ct-copy{align-self:flex-start}
+.eq-card.eq-it::before{background:linear-gradient(90deg,#120e1c 0%,#120e1c 55%,#120e1c00 82%)}
+.eq-it-img{display:none}
+@media(min-width:621px){.eq-grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.eq-card.eq-it{background:#120e1c}.eq-card.eq-it::before{display:none}.eq-it .eq-ct-copy{padding-bottom:0}.eq-it-img{display:block;position:relative;width:100%;height:300px;object-fit:cover;object-position:62% 20%;-webkit-mask:linear-gradient(180deg,transparent,#000 25%);mask:linear-gradient(180deg,transparent,#000 25%)}}
+@media(min-width:621px){
+.eq-card.eq-it{background:#120e1c}
+.eq-card.eq-it::before{display:none}
+.eq-it-img{display:block;position:absolute;right:0;top:0;height:100%;width:auto;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 35%);mask:linear-gradient(90deg,transparent 0%,#000 35%)}
+}
