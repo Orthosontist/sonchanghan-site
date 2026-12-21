@@ -15,8 +15,10 @@ def duration(row):
     return ((f'{y}년 ' if y else '') + (f'{mo}개월' if mo else '')).strip()
 
 def _pair(cid, b, a, cls=''):
-    return (f'<div class="cs-ba{cls}"><figure><img src="/images/case-ba/{cid}-{b}.webp" alt="치료 전" loading="lazy"><figcaption>치료 전</figcaption></figure>'
-            f'<figure><img src="/images/case-ba/{cid}-{a}.webp" alt="치료 후" loading="lazy"><figcaption>치료 후</figcaption></figure></div>')
+    dt = SUMMARY.get(cid, {}).get('photo_dates') or ['', '']
+    cap = lambda k, x: k + (f' · {x}' if x else '')
+    return (f'<div class="cs-ba{cls}"><figure><img src="/images/case-ba/{cid}-{b}.webp" alt="치료 전" loading="lazy"><figcaption>{cap("치료 전", dt[0])}</figcaption></figure>'
+            f'<figure><img src="/images/case-ba/{cid}-{a}.webp" alt="치료 후" loading="lazy"><figcaption>{cap("치료 후", dt[1])}</figcaption></figure></div>')
 
 def render(cid, tag, title, dur, url, out, summary=''):
     d = SUMMARY[cid]
