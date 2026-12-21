@@ -245,8 +245,10 @@ def location_block(heading_tag='h2'):
 
 
 def equipment_block():
-    items = ''.join(f'<div class="eq-item"><small>{k}</small><strong>{n}</strong><p>{d}</p></div>' for k, n, d in EQUIPMENT)
-    return f'<section class="content-width big-section doc-page" id="equipment"><h2 class="big-heading">진료 장비</h2><div class="eq-grid">{items}</div></section>'
+    ct, scan = EQUIPMENT
+    return f'''<section class="content-width big-section doc-page" id="equipment"><h2 class="big-heading">진료 장비</h2>
+<div class="eq-ct"><div class="eq-ct-copy"><small>{ct[0]}</small><strong>{ct[1]}</strong><p>{ct[2]}</p><ul><li><b>16×10cm</b>촬영 범위</li><li><b>150μm</b>고해상도 영상</li></ul></div><img src="/images/equip-ct.webp" alt="{ct[1]} CT 장비" loading="lazy" decoding="async"></div>
+<div class="eq-item"><small>{scan[0]}</small><strong>{scan[1]}</strong><p>{scan[2]}</p></div></section>'''
 
 
 def opening():
@@ -257,7 +259,7 @@ def opening():
 
 
 FACTS_AS_OF = '2026년 12월'
-EQUIPMENT = [('CT', 'RAYQuantum SC 5D', '촬영 범위 16×10cm. 위아래 턱뼈와 치아 뿌리, 턱관절을 3차원으로 확인합니다.'), ('구강 스캐너', 'iTero Lumina', '본을 뜨는 대신 치아를 디지털로 스캔합니다. 투명교정 계획과 치료 경과 비교에 씁니다.')]
+EQUIPMENT = [('CT', 'RAYQuantum SC 5D', '위아래 턱뼈와 치아 뿌리, 턱관절을 3차원으로 확인합니다.'), ('구강 스캐너', 'iTero Lumina', '본을 뜨는 대신 치아를 디지털로 스캔합니다. 투명교정 계획과 치료 경과 비교에 씁니다.')]
 PAPERS = [
     ('제1저자', 'Son CH, An JS, Yi WJ, Ahn SJ.', 'Bone mineral density and anatomic limitations of miniscrew placement at buccal interradicular sites: A quantitative computed tomography study.', 'American Journal of Orthodontics and Dentofacial Orthopedics', '2025', 'https://pubmed.ncbi.nlm.nih.gov/40029233/', 'https://doi.org/10.1016/j.ajodo.2025.01.014', '박사 학위 연구'),
     ('공저자', 'An JS, Son CH, Ahn SJ.', 'In situ evaluation of oral pathogen adhesion to orthodontic bracket materials: a split-mouth design with balanced allocation.', 'The Angle Orthodontist', '2026', 'https://pubmed.ncbi.nlm.nih.gov/42730540/', 'https://doi.org/10.2319/042426-385.1', ''),
