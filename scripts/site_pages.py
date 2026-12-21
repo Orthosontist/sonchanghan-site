@@ -245,10 +245,15 @@ def location_block(heading_tag='h2'):
 
 
 def equipment_block():
-    ct, scan = EQUIPMENT
-    return f'''<section class="content-width big-section doc-page" id="equipment"><h2 class="big-heading">진료 장비</h2>
-<div class="eq-ct"><div class="eq-ct-copy"><small>{ct[0]}</small><strong>{ct[1]}</strong><p>{ct[2]}</p><ul><li><b>16×10cm</b>촬영 범위</li><li><b>150μm</b>고해상도 영상</li></ul></div><img src="/images/equip-ct.webp" alt="{ct[1]} CT 장비" loading="lazy" decoding="async"></div>
-<div class="eq-item"><small>{scan[0]}</small><strong>{scan[1]}</strong><p>{scan[2]}</p></div></section>'''
+    def card(e):
+        key, name, head, desc, stats = e
+        st = ''.join(f'<li><b>{a}</b>{b}</li>' for a, b in stats)
+        st = f'<ul class="eq-stats">{st}</ul>' if st else ''
+        if key == 'ct':
+            return f'<div class="eq-card eq-ct"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img src="/images/equip-ct.webp" alt="RAYQuantum CT 장비" loading="lazy" decoding="async"></div>'
+        return f'<div class="eq-card"><span class="eq-icon">{EQUIP_ICONS[key]}</span><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div>'
+    cards = ''.join(card(e) for e in EQUIPMENT)
+    return f'<section class="content-width big-section doc-page" id="equipment"><h2 class="big-heading">진단 장비</h2><div class="eq-grid4">{cards}</div></section>'
 
 
 def opening():
@@ -259,7 +264,17 @@ def opening():
 
 
 FACTS_AS_OF = '2026년 12월'
-EQUIPMENT = [('CT', 'RAYQuantum SC 5D', '위아래 턱뼈와 치아 뿌리, 턱관절을 3차원으로 확인합니다.'), ('구강 스캐너', 'iTero Lumina', '본을 뜨는 대신 치아를 디지털로 스캔합니다. 투명교정 계획과 치료 경과 비교에 씁니다.')]
+EQUIPMENT = [
+    ('ct', 'CT · RAYQuantum SC 5D', '턱뼈와 치아 뿌리를 3차원으로 봅니다.', '16×10cm 범위로 위아래 턱과 턱관절까지 한 번에 촬영합니다. 세팔로(측면 두부 방사선) 촬영을 함께 할 수 있어 교정 진단에 필요한 영상을 한 장비에서 찍습니다.', [('16×10cm', '촬영 범위'), ('150μm', '고해상도'), ('세팔로', '측면 촬영 겸용')]),
+    ('scan', '구강 스캐너 · iTero Lumina', '본을 뜨지 않고 스캔합니다.', '입안을 디지털로 스캔해 치열을 3차원 모델로 기록합니다. 이전 모델보다 3배 넓은 범위를 2배 빠르게 스캔하고, 투명교정 계획과 치료 경과 비교에 씁니다.', [('3배', '넓은 촬영 범위'), ('2배', '빠른 스캔')]),
+    ('ai', 'WebCeph AI 분석', '옆모습 X-ray를 AI로 계측합니다.', '측면 두부 방사선 사진에서 계측점을 찾아 치아와 턱의 위치, 옆모습 균형을 수치로 보여드립니다. 원장이 결과를 확인한 뒤 진단에 반영합니다.', []),
+    ('bone', 'VUNO Med-BoneAge', '손 X-ray로 뼈 나이를 확인합니다.', '성장기 아이의 손 X-ray로 뼈 나이를 측정해 남은 성장을 그래프로 설명드립니다. 아이 교정을 지금 시작할지, 더 지켜볼지 판단하는 근거가 됩니다.', []),
+]
+EQUIP_ICONS = {
+    'scan': '<svg viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="18" rx="3"/><path d="M14 21v6a2 2 0 0 0 4 0v-6M12 8h8"/></svg>',
+    'ai': '<svg viewBox="0 0 32 32"><path d="M5 27h22M9 23V14M15 23V8M21 23v-6M27 23V11"/></svg>',
+    'bone': '<svg viewBox="0 0 32 32"><path d="M10 28v-9l-3-5a1.6 1.6 0 0 1 2.8-1.6L12 15V6a1.6 1.6 0 0 1 3.2 0v8V4.5a1.6 1.6 0 0 1 3.2 0V14V6a1.6 1.6 0 0 1 3.2 0v9V9a1.6 1.6 0 0 1 3.2 0v11c0 4.5-2.5 8-7 8z"/></svg>',
+}
 PAPERS = [
     ('제1저자', 'Son CH, An JS, Yi WJ, Ahn SJ.', 'Bone mineral density and anatomic limitations of miniscrew placement at buccal interradicular sites: A quantitative computed tomography study.', 'American Journal of Orthodontics and Dentofacial Orthopedics', '2025', 'https://pubmed.ncbi.nlm.nih.gov/40029233/', 'https://doi.org/10.1016/j.ajodo.2025.01.014', '박사 학위 연구'),
     ('공저자', 'An JS, Son CH, Ahn SJ.', 'In situ evaluation of oral pathogen adhesion to orthodontic bracket materials: a split-mouth design with balanced allocation.', 'The Angle Orthodontist', '2026', 'https://pubmed.ncbi.nlm.nih.gov/42730540/', 'https://doi.org/10.2319/042426-385.1', ''),
@@ -282,7 +297,7 @@ def about(n_consult, n_case):
         ('학력·수련', '서울대학교 치의학대학원 수석 졸업 (서울대학교 총장상)<br>서울대학교 치의학대학원 치과교정학 박사<br>서울대학교치과병원 인턴 수료<br>서울대학교치과병원 치과교정과 전공의(레지던트)·전임의(펠로우) 수료'),
         ('논문', f'<ul class="fx-papers">{papers}</ul>'),
         ('학회 활동', '대한치과교정학회 교육위원회 위원, 임상저널편집위원회 위원, 정회원<br><br>APOC 2026(15th Asian Pacific Orthodontic Congress, 싱가포르) Scientific Poster Competition 결선 진출 — <cite>Non-surgical Orthodontic Treatment of Open Bite Using Two Types of Absolute Anchorage: A Case Report</cite><br><br>2024 TAO APOC Taipei(제37회 대만교정학회 연차대회·제14회 APOC, 2024.12.03–05) 전자포스터 R007 발표 — <cite>Differences in Bone Mineral Density at Buccal Interradicular Sites: A Quantitative Computed Tomography Study</cite>'),
-        ('진료 장비', 'CT — RAYQuantum SC 5D (촬영 범위 16×10cm)<br>구강 스캐너 — iTero Lumina'),
+        ('진단 장비', 'CT — RAYQuantum SC 5D (촬영 범위 16×10cm, 세팔로 겸용)<br>구강 스캐너 — iTero Lumina<br>측면 두부 방사선 AI 계측 — WebCeph<br>골연령 분석 — VUNO Med-BoneAge'),
         ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어 교정치과 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
         ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">진료 가이드</a>'),
         ('연락처', f'대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
