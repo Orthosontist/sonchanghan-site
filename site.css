@@ -778,3 +778,11 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .doc-cred .dm-pills{margin-bottom:28px}
 .doc-cred .dm-list{font-size:17px}
 @media(max-width:760px){.doc-cred .dm-pills,.doc-cred .dm-list{grid-template-columns:1fr}.doc-cred .dm-pills li{font-size:16px;min-height:56px}}
+.gal-head .gal-note{font-size:13px;color:#8b939c;margin-top:8px}
+.profile-facts dd strong{font-weight:800;color:var(--ink)}
+.hrs{display:grid;gap:10px}
+.hr-row{display:grid;grid-template-columns:64px 1fr;align-items:baseline}
+.hr-d{color:#5b6470}
+.hr-t small{display:block;font-size:13px;color:#8b939c;margin-top:2px}
+.hr-b .hr-d,.hr-b .hr-t{font-weight:800;color:var(--ink)}
+.hr-b .hr-t small{color:#3d8aa6;font-weight:700}

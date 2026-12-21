@@ -332,7 +332,7 @@ def build(root, rows, case_titles, page, E, BASE):
     for key, name in CATEGORIES:
         tiles = ''.join(f'<a class="concern-tile" href="/guide/{g["slug"]}/"><strong>{E(g["menu"])}</strong><span>{E(g["line"])}</span><em>→</em></a>' for g in GUIDES if g['cat'] == key)
         sections += f'<section class="content-width big-section guide-group" id="{key}"><div class="big-bar"><h2 class="big-heading">{name}</h2></div><div class="concern-grid">{tiles}</div></section>'
-    content = f'''<section class="gal-head"><div class="content-width"><h1>교정 고민</h1><p>자주 받는 고민마다 판단 기준을 먼저 정리하고, 관련 상담 일기와 치료 증례를 한곳에 모았습니다.</p></div></section>{sections}<div class="big-section-last"></div>'''
+    content = f'''<section class="gal-head"><div class="content-width"><h1>교정 고민</h1><p>내 고민을 고르면, 먼저 확인할 것과 관련 글을 볼 수 있습니다.</p></div></section>{sections}<div class="big-section-last"></div>'''
     (root / 'guide').mkdir(exist_ok=True)
     (root / 'guide' / 'index.html').write_text(page('/guide/', '교정 고민', '주걱턱·안면비대칭, 돌출입, 덧니, 투명교정, 발치, 부분교정, 아이·성인 교정 등 고민별 판단 기준과 관련 글을 정리했습니다.', content, {'@type': 'CollectionPage', 'url': BASE + '/guide/', 'name': '교정 고민', 'inLanguage': 'ko-KR'}))
     return ['/guide/'] + [f'/guide/{g["slug"]}/' for g in GUIDES]
