@@ -18,7 +18,7 @@ CAT_CASES = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&
 CAT_DIARY = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=21'
 
 s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
-for sel in ['.site-nav', '.mega-menu', '.talk-card', '.mf-cases', '.side-emblems ~ script', 'script[data-clarity]', '.cb-branch']:
+for sel in ['.site-nav', '.mega-menu', '.talk-card', '.mf-cases', '.side-emblems ~ script', 'script[data-clarity]']:
     for el in s.select(sel): el.decompose()
 for sc in s.select('header ~ script'):
     if 'mega-grid' in (sc.string or ''): sc.decompose()
@@ -94,11 +94,12 @@ ld.string = '{"@context":"https://schema.org","@type":"Dentist","name":"서울�
 
 css = '''<style>
 :root{--t1:36px;--t2:28px;--t3:18px;--t4:16px;--t5:13px}
+@media(min-width:520px){.cs-open-badge{display:inline-block}}
 @media(min-width:720px){:root{--t1:46px;--t2:32px;--t3:19px;--t4:16px;--t5:13px}}
 .site-footer,.site-footer p{font-size:var(--t4)}.site-footer strong{font-size:var(--t3)}.ft-network{font-size:var(--t5)!important}
 .mf-tour figcaption,.mf-visit-links a{font-size:var(--t4)}
 .site-header .site-header-inner{display:flex!important;padding-bottom:12px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap}
-.cs-open-badge{font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.cs-open-badge{display:none;font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
 .mf-hero .mf-sub{margin-bottom:22px!important;word-break:keep-all!important;font-size:var(--t4)!important}
 .rec h2{margin-bottom:10px}
 .cd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 30px;padding:16px 20px;border-radius:20px;background:linear-gradient(100deg,#1d3a4e,#2f7290 55%,#4c9fbd);color:#fff;box-shadow:0 14px 30px -16px #24465caa;position:relative;overflow:hidden}
