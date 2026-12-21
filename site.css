@@ -677,3 +677,4 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 @media(min-width:621px){.nw-logo img{width:360px}.nw-marquee{margin:0}}
 @media(prefers-reduced-motion:reduce){.nw-track{animation:none}}
 .nw-track span{font-weight:400}.nw-track .nw-here{font-weight:700}
+.ft-network{font-size:13px;color:#9aa0a8;margin-top:6px}
