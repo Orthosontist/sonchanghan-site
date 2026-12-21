@@ -774,3 +774,7 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .eq-ct .eq-spec,.eq-it .eq-spec{color:#7d8a99!important}
 .eq-ct strong,.eq-it strong{font-size:28px}
 @media(min-width:621px){.eq-card.eq-it{min-height:360px}}
+.doc-cred{margin-top:24px}
+.doc-cred .dm-pills{margin-bottom:28px}
+.doc-cred .dm-list{font-size:17px}
+@media(max-width:760px){.doc-cred .dm-pills,.doc-cred .dm-list{grid-template-columns:1fr}.doc-cred .dm-pills li{font-size:16px;min-height:56px}}
