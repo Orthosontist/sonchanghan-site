@@ -802,5 +802,5 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .cs-back{display:inline-block;margin-top:14px;font-size:14px;color:#5b6470}
 @media(max-width:600px){.cs-ba{grid-template-columns:1fr}.cs h1{font-size:24px}}
 .cs-more,.cs-more:hover{text-decoration:none}
-.cs-face img{aspect-ratio:2/3;object-fit:cover}
+.cs-face img{aspect-ratio:63/40;object-fit:cover}
 @media(max-width:600px){.cs-ba.cs-face{grid-template-columns:1fr 1fr}}
