@@ -1,0 +1,155 @@
+{
+ "224512337746": {
+  "complaint": "앞니 하나가 거꾸로 물려요",
+  "patient": "초등 1학년 여아",
+  "diagnosis": "앞니 반대교합 · 송곳니 나올 공간 부족",
+  "appliance": "투명교정",
+  "extraction": "비발치",
+  "aux": "",
+  "extra": ""
+ },
+ "224502716966": {
+  "complaint": "윗니가 튀어나와 보여요",
+  "patient": "10대 여성",
+  "diagnosis": "덧니 · 벌어진 대문니",
+  "appliance": "투명교정",
+  "extraction": "비발치",
+  "aux": "미니스크류",
+  "extra": ""
+ },
+ "224491607359": {
+  "complaint": "얼굴이 한쪽으로 틀어져 보여요",
+  "patient": "20대 남성",
+  "diagnosis": "골격성 안면비대칭",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "",
+  "extra": "악교정 수술"
+ },
+ "224484715402": {
+  "complaint": "아래 앞니가 겹쳐 보여요",
+  "patient": "20대 남성",
+  "diagnosis": "1급 부정교합 · 아래 앞니 덧니",
+  "appliance": "브라켓교정 (부분)",
+  "extraction": "비발치",
+  "aux": "",
+  "extra": ""
+ },
+ "224449557010": {
+  "complaint": "앞니와 어금니가 안 닿아요",
+  "patient": "20대 여성",
+  "diagnosis": "개방교합 · 뼈에 붙은 유치",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "미니스크류",
+  "extra": "교정 후 임플란트"
+ },
+ "224420749586": {
+  "complaint": "앞니 사이가 벌어져 있어요",
+  "patient": "30대 남성",
+  "diagnosis": "과개교합 · 앞니 사이 공간 · 작은 앞니",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "미니스크류",
+  "extra": "교정 후 크라운"
+ },
+ "224406063417": {
+  "complaint": "입이 튀어나와 보여요",
+  "patient": "20대 여성",
+  "diagnosis": "돌출입 · 송곳니 위치 이상",
+  "appliance": "브라켓교정",
+  "extraction": "발치 (위 송곳니 2개, 아래 작은어금니 2개)",
+  "aux": "",
+  "extra": ""
+ },
+ "224389591858": {
+  "complaint": "앞니 사이가 벌어져 있어요",
+  "patient": "20대 남성",
+  "diagnosis": "앞니 사이 공간 · 정중선 불일치 · 작은어금니 회전",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "미니스크류",
+  "extra": ""
+ },
+ "224379790553": {
+  "complaint": "앞니로 음식이 안 끊겨요",
+  "patient": "20대 남성",
+  "diagnosis": "골격성 3급 · 반대교합 · 개방교합",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "미니스크류",
+  "extra": "악교정 수술"
+ },
+ "224367766837": {
+  "complaint": "어금니가 안 나와요",
+  "patient": "10대",
+  "diagnosis": "작은어금니 수평 매복",
+  "appliance": "악궁 확장 장치 + 견인 장치",
+  "extraction": "비발치",
+  "aux": "",
+  "extra": ""
+ },
+ "224363724085": {
+  "complaint": "아래 송곳니 두 개가 없고 덧니가 심해요",
+  "patient": "20대 여성",
+  "diagnosis": "아래 앞니·송곳니 결손 · 과개교합",
+  "appliance": "브라켓교정",
+  "extraction": "발치 (위 작은어금니 2개)",
+  "aux": "",
+  "extra": "교정 후 임플란트"
+ },
+ "224353239670": {
+  "complaint": "앞니가 삐뚤어요, 뿌리가 짧아요",
+  "patient": "20대 남성",
+  "diagnosis": "덧니 · 짧은 앞니 뿌리",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "",
+  "extra": ""
+ },
+ "224348849201": {
+  "complaint": "앞니가 나비 모양이에요",
+  "patient": "20대 남성",
+  "diagnosis": "앞니 회전 · 앞니 반대교합",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "",
+  "extra": ""
+ },
+ "224347421988": {
+  "complaint": "앞니가 삐뚤고 중앙선이 안 맞아요",
+  "patient": "20대 남성",
+  "diagnosis": "1급 부정교합 · 덧니 · 정중선 불일치",
+  "appliance": "브라켓교정",
+  "extraction": "비발치",
+  "aux": "미니스크류",
+  "extra": ""
+ },
+ "224342451500": {
+  "complaint": "덧니가 심해요",
+  "patient": "10대 남성",
+  "diagnosis": "골격성 2급 · 심한 덧니 · 과개교합",
+  "appliance": "브라켓교정",
+  "extraction": "발치 (작은어금니 4개)",
+  "aux": "미니스크류",
+  "extra": ""
+ },
+ "224341965456": {
+  "complaint": "임플란트 할 자리가 없대요",
+  "patient": "60대 여성",
+  "diagnosis": "어금니 결손 · 위 어금니 내려옴",
+  "appliance": "브라켓교정 (부분)",
+  "extraction": "비발치",
+  "aux": "입천장 장치",
+  "extra": "어금니 함입 후 임플란트"
+ },
+ "224298737298": {
+  "complaint": "어금니가 안 나와요",
+  "patient": "20대 여성",
+  "diagnosis": "아래 큰어금니 매복 · 위 어금니 내려옴",
+  "appliance": "브라켓교정 (부분)",
+  "extraction": "비발치",
+  "aux": "미니스크류",
+  "extra": "어금니 함입"
+ }
+}
