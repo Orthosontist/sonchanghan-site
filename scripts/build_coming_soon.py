@@ -33,7 +33,7 @@ for el in s.select('.mf-concerns'): el.decompose()
 
 # records section replaces consult list
 rec = s.select_one('.mf-consult')
-rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그<br>놀러 오세요</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
+rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그<br>놀러가기😄</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
 <a class="rec-c" href="{CAT_CONSULT}" target="_blank" rel="noopener"><span class="rec-k">Q&amp;A</span><strong>상담 일기</strong><small>자주 받는 질문에 직접 답합니다</small><i>→</i></a>
 <a class="rec-c" href="{CAT_CASES}" target="_blank" rel="noopener"><span class="rec-k">Cases</span><strong>치료 증례</strong><small>직접 진단하고 치료한 기록</small><i>→</i></a>
 <a class="rec-c rec-new" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
@@ -62,24 +62,27 @@ ld = s.select_one('script[type="application/ld+json"]')
 ld.string = '{"@context":"https://schema.org","@type":"Dentist","name":"서울클리어치과교정과의원","url":"https://seoulclear-gm.com/","image":"https://seoulclear-gm.com/images/interior-01.webp","medicalSpecialty":"Orthodontic","address":{"@type":"PostalAddress","streetAddress":"광명로 896 해솔빌딩 6층","addressLocality":"광명시","addressRegion":"경기도","addressCountry":"KR"},"founder":{"@type":"Person","name":"손창한","jobTitle":"치과교정과 전문의","url":"https://drsonchanghan.com/","sameAs":["https://blog.naver.com/ckdtgks"]}}'
 
 css = '''<style>
+:root{--t5:12px}
+.site-footer,.site-footer p{font-size:var(--t4)}.site-footer strong{font-size:var(--t3)}.ft-network{font-size:var(--t5)!important}
+.mf-tour figcaption,.mf-visit-links a{font-size:var(--t4)}
 .site-header .site-header-inner{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap}
-.cs-open-badge{font-size:12.5px;font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.cs-open-badge{font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
 .cd{margin:30px 0 34px;padding:20px 20px 18px;border-radius:20px;background:#fff;box-shadow:0 1px 2px #0000000a,0 14px 30px -20px #24465c55}
-.cd-l{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.cd-l{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:var(--t4);font-weight:600;color:var(--ink)}
 .cd-l i{width:8px;height:8px;border-radius:50%;background:#3d8aa6;animation:cdp 2s infinite}
 @keyframes cdp{0%{box-shadow:0 0 0 0 #3d8aa680}70%{box-shadow:0 0 0 10px #3d8aa600}100%{box-shadow:0 0 0 0 #3d8aa600}}
 .cd-n{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cd-n span{text-align:center;padding:12px 0 10px;border-radius:14px;background:#f3f6f8}
 .cd-n span:first-child{background:linear-gradient(100deg,#24465c,#2f7290 45%,#4c9fbd);color:#fff}
-.cd-n b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.cd-n small{font-size:12.5px;opacity:.75}
-.rec-lead{font-size:var(--t4,15px);color:#5b6470;margin:4px 0 16px;line-height:1.6}
+.cd-n b{display:block;font-size:var(--t2);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd-n small{font-size:var(--t5);opacity:.75}
+.rec-lead{font-size:var(--t4);color:#5b6470;margin:4px 0 16px;line-height:1.6}
 .rec-grid{display:grid;gap:10px}
 .rec-c{position:relative;display:block;padding:20px 54px 20px 22px;border-radius:18px;background:#fff;box-shadow:0 1px 2px #0000000a;text-decoration:none;color:var(--ink)}
-.rec-k{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#3d8aa6;text-transform:uppercase;margin-bottom:4px}
-.rec-c strong{display:block;font-size:19px;margin-bottom:2px}.rec-c small{font-size:14.5px;color:#5b6470}
-.rec-c i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:#8b939c}
-.rec-all{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:#2f7290;text-decoration:none}
+.rec-k{display:block;font-size:var(--t5);font-weight:700;letter-spacing:.08em;color:#3d8aa6;text-transform:uppercase;margin-bottom:4px}
+.rec-c strong{display:block;font-size:var(--t3);margin-bottom:2px}.rec-c small{font-size:var(--t4);color:#5b6470}
+.rec-c i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:var(--t3);color:#8b939c}
+.rec-all{display:inline-block;margin-top:16px;font-size:var(--t4);font-weight:600;color:#2f7290;text-decoration:none}
 .rec-new{background:linear-gradient(100deg,#24465c,#2f7290 45%,#4c9fbd);color:#fff}.rec-new .rec-k,.rec-new small,.rec-new i{color:#ffffffcc}
 @media(min-width:720px){.rec-grid{grid-template-columns:repeat(3,1fr)}.rec-c{padding:22px 22px 52px}.rec-c i{top:auto;bottom:18px;transform:none}}
 </style>'''
