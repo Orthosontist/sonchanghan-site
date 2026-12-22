@@ -23,7 +23,7 @@ h2{margin:0 0 10px;font-size:16px}
 .tg{display:flex;gap:6px;flex-wrap:wrap}.tg button.on{background:#24465c;color:#fff}
 textarea{width:100%;height:100px;font:12px monospace}
 </style></head><body>
-<header><b>증례 사진 맞추기</b><select id="sel"></select><button onclick="go(-1)">◀ 이전</button><button onclick="go(1)">다음 ▶</button><button onclick="resetCase()">이 증례 처음값으로</button><span class="saved" id="saved"></span><span style="flex:1"></span><button class="p" onclick="exportAll()">전체 결과 복사</button></header>
+<header><b>증례 사진 맞추기</b><select id="sel"></select><button onclick="go(-1)">◀ 이전</button><button onclick="go(1)">다음 ▶</button><button onclick="resetCase()">이 증례 처음값으로</button><span class="saved" id="saved"></span><span style="flex:1"></span><button class="p" onclick="exportAll()">결과 저장 (파일 + 복사)</button></header>
 <main><section>
 <h2 id="ttl"></h2>
 <div class="pair"><div class="pv" id="vB" data-t="b"><span>치료 전</span><img id="pB"><div class="g"></div></div><div class="pv on" id="vA" data-t="a"><span>치료 후</span><img id="pA"><img id="gB" class="ghost"><div class="g"></div></div></div>
@@ -81,6 +81,10 @@ function move(t,dx,dy){const v=cur(),kp=$('vB').clientWidth/v.cw,ux=dx/kp,uy=dy/
   save();render()},{passive:false})});
 document.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m||e.target.tagName=='SELECT')return;e.preventDefault();const k=e.shiftKey?10:1;move(tgt,m[0]*k,m[1]*k)};
 window.onresize=render;$('pB').onload=render;
-function exportAll(){const o={};CASES.forEach(c=>{const v=S[c.key];if(v)o[c.k=='io'?c.n:c.n+'-'+c.k]=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,+(+x).toFixed(2)]))});const t=JSON.stringify(o);$('out').value=t;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){};$('saved').textContent='복사됨 — 채팅에 붙여 주세요'}
+function exportAll(){const o={};CASES.forEach(c=>{const v=S[c.key];if(v)o[c.k=='io'?c.n:c.n+'-'+c.k]=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,+(+x).toFixed(2)]))});const t=JSON.stringify(o);$('out').value=t;
+ const bl=new Blob([t],{type:'application/json'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='증례조정값.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+ const ta=$('out');ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ try{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{},()=>{})}catch(e){}
+ $('saved').textContent='파일(증례조정값.json) 저장됨'+(ok?' · 복사됨':'')}
 render();
 </script></body></html>
