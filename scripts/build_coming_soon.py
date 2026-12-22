@@ -15,7 +15,8 @@ BLOG = 'https://blog.naver.com/ckdtgks'
 # 네이버 블로그 카테고리 주소
 CAT_CONSULT = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=15'
 CAT_CASES = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=20'
-NAVER_VERIFY = '<meta name="naver-site-verification" content="d9e45db5972881e3cb7b0c9acb448e6ab2b5d44b">'
+NAVER_VERIFY = ('<meta name="naver-site-verification" content="d9e45db5972881e3cb7b0c9acb448e6ab2b5d44b">'
+                '<meta name="google-site-verification" content="ktSUqbYjz_Q_yDZkvAcou-wnkS4qIbIwVmAgq5QKFhI">')
 CAT_DIARY = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=21'
 
 s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
