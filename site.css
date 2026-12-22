@@ -805,3 +805,9 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .cs-face img{aspect-ratio:63/40;object-fit:cover}
 @media(max-width:600px){.cs-ba.cs-face{grid-template-columns:1fr 1fr}}
 .cs-nophoto{padding:48px 0;text-align:center;border-radius:14px;background:#f2f4f6;color:#8b939c;font-size:14px;margin-bottom:26px}
+.cs-cap{margin:18px 0 6px;font-size:13px;font-weight:700;color:#5b6470}
+.cs-cap:first-of-type{margin-top:0}
+.cs-ba.cs-pano img{aspect-ratio:2/1}
+.cs-ba.cs-prof img{aspect-ratio:4/3}
+.cs-ba.cs-face img{aspect-ratio:3/2}
+.cs-ba.cs-pano{grid-template-columns:1fr!important}

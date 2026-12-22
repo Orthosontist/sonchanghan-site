@@ -27,9 +27,11 @@ def render(cid, tag, title, dur, url, out, summary=''):
     if d['extra']: rows.append(('추가 치료', d['extra']))
     dl = ''.join(f'<div class="cs-r"><dt>{k}</dt><dd>{E(v)}</dd></div>' for k, v in rows if v)
     photos = ''
-    if (ROOT/f'images/case-ba/{cid}-fb.webp').exists(): photos += _pair(cid, 'fb', 'fa', ' cs-face')
-    if (ROOT/f'images/case-ba/{cid}-b.webp').exists(): photos += _pair(cid, 'b', 'a')
-    else: photos += '<div class="cs-nophoto">치료 전후 사진 준비 중</div>'
+    for ph in d.get('photos', [{'k': 'io', 'label': '구내 정면'}]):
+        k = ph['k']
+        if not (ROOT/f'images/case-ba/{cid}-{k}-b.webp').exists(): continue
+        photos += f'<p class="cs-cap">{E(ph["label"])}</p>' + _pair(cid, f'{k}-b', f'{k}-a', f' cs-{k}')
+    if not photos: photos = '<div class="cs-nophoto">치료 전후 사진 준비 중</div>'
     content = (f'<article class="cs content-width"><p class="cs-tag">{E(tag)}</p><h1>{E(title)}</h1>{photos}'
                f'<dl class="cs-dl">{dl}</dl><p class="cs-note">{NOTE}</p><a class="cs-back" href="/cases/">← 치료 증례 전체 보기</a></article>')
     desc = summary or f"{title} · {d['patient']} · {d['appliance']} · {dur}"
