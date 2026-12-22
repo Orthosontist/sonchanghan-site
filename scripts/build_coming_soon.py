@@ -17,6 +17,18 @@ CAT_CONSULT = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postLis
 CAT_CASES = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=20'
 NAVER_VERIFY = ('<meta name="naver-site-verification" content="d9e45db5972881e3cb7b0c9acb448e6ab2b5d44b">'
                 '<meta name="google-site-verification" content="ktSUqbYjz_Q_yDZkvAcou-wnkS4qIbIwVmAgq5QKFhI">')
+GA_ID = 'G-5HWXPPXWYS'
+# GA4: loads only on the real domain (preview / pages.dev visits are not counted). Labeled click events.
+GA = ('<script>(function(){if(!/(^|\\.)seoulclear-gm\\.com$/.test(location.hostname))return;'
+      'var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '";document.head.appendChild(s);'
+      'window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","' + GA_ID + '");'
+      'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"",ev=null,p={};'
+      'if(a.classList.contains("gal-item")){ev="case_card_click";var t=a.querySelector("h2");p.case_title=t?t.textContent.trim():h;p.where=document.querySelector(".lc")?"home":"case_list"}'
+      'else if(a.classList.contains("rec-c")){ev="blog_click";var k=a.querySelector("strong");p.blog_menu=k?k.textContent.trim():""}'
+      'else if(a.classList.contains("rec-all")&&/blog\\.naver/.test(h)){ev="blog_click";p.blog_menu="블로그 홈"}'
+      'else if(/map\\.naver|naver\\.me/.test(h)){ev="map_click"}'
+      'else if(/^tel:/.test(h)){ev="phone_click"}'
+      'if(ev)gtag("event",ev,p)},true)})();</script>')
 CAT_DIARY = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=21'
 
 s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
@@ -85,12 +97,17 @@ CONF = [('2026', 'APOC 2026 싱가포르 · Scientific Poster Competition 결선
 extra = ('<div class="dm-sec"><h4>논문</h4><ul class="dm-pubs">' + ''.join(_paper(p) for p in PAPERS) + '</ul></div>'
          '<div class="dm-sec"><h4>학회 발표</h4><ul class="dm-pubs">' + ''.join(f'<li><span class="dm-tag">{y}</span><b>{t}</b><small>{d}</small></li>' for y, d, t in CONF) + '</ul></div>')
 for a in s.select('.dm-more'): a.replace_with(BeautifulSoup(extra, 'html.parser'))
+def _privacy_link(doc):
+    f = doc.select_one('.site-footer > div')
+    if f and not f.select_one('.ft-privacy'):
+        f.append(BeautifulSoup('<p class="ft-privacy"><a href="/privacy/"><b>개인정보처리방침</b></a></p>', 'html.parser'))
 ft = s.select_one('.site-footer')
 for a in ft.select(':scope > a'):
     if a['href'].startswith('/'): a.decompose()
 for p in ft.select('p'):
     if '대표전화' in p.text: p.decompose()
 ft.select_one('strong').string = '서울클리어치과교정과의원'
+_privacy_link(s)
 for a in s.select('a[href="/"]'): a['href'] = '/'
 
 # meta
@@ -170,7 +187,7 @@ css = '''<style>
 </style>'''
 s.head.append(BeautifulSoup(css, 'html.parser'))
 for m in s.select('meta[name$=site-verification]'): m.decompose()
-s.head.append(BeautifulSoup(NAVER_VERIFY, 'html.parser'))
+s.head.append(BeautifulSoup(NAVER_VERIFY + GA, 'html.parser'))
 s.body.append(BeautifulSoup('''<script>(function(){var e=document.querySelector('.cd');if(!e)return;var t=new Date(e.dataset.open).getTime(),q=function(k){return e.querySelector('[data-k='+k+']')};function f(){var d=Math.max(0,t-Date.now()),s=Math.floor(d/1e3);q('d').textContent=Math.floor(s/86400);q('h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');q('m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');q('s').textContent=String(s%60).padStart(2,'0')}f();setInterval(f,1000)})();</script>''', 'html.parser'))
 
 s.body.append(BeautifulSoup('<script src="/ba.js" defer></script>', 'html.parser'))
@@ -193,10 +210,28 @@ def clean_page(path):
     f.select_one('strong').string = '서울클리어치과교정과의원'
     p.head.append(BeautifulSoup('<style>.site-header .site-header-inner{display:flex!important;padding-bottom:12px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}.cs-open-badge{display:none;font-size:13px;font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}@media(min-width:520px){.cs-open-badge{display:inline-block}}</style>', 'html.parser'))
     for m in p.select('meta[name$=site-verification]'): m.decompose()
-    p.head.append(BeautifulSoup(NAVER_VERIFY, 'html.parser'))
+    p.head.append(BeautifulSoup(NAVER_VERIFY + GA, 'html.parser'))
+    _privacy_link(p)
     out = str(p).replace(PERSONAL, LIVE)
     return re.sub(r'\s*<!--.*?-->', '', out, flags=re.S)
 case_pages = {'cases/index.html': clean_page(ROOT/'cases/index.html')}
+PRIVACY = '''<article class="cs content-width pv-doc"><h1>개인정보처리방침</h1>
+<p>서울클리어치과교정과의원(이하 "치과")은 이 홈페이지에서 이름, 연락처 등 개인을 직접 알아볼 수 있는 정보를 입력받지 않습니다. 다만 홈페이지 이용 현황을 파악하기 위해 아래와 같이 방문 기록을 자동으로 수집합니다.</p>
+<h2>1. 자동으로 수집하는 정보</h2><p>방문 일시, 방문한 페이지와 누른 링크, 유입 경로(검색어·이전 사이트), 브라우저와 기기 종류, 대략적인 지역(시·도 수준), 쿠키 식별값</p>
+<h2>2. 수집 방법과 이용 목적</h2><p>Google LLC가 제공하는 웹 분석 도구 Google Analytics를 통해 수집하며, 방문자 수와 많이 보는 콘텐츠를 파악해 홈페이지를 개선하는 데에만 이용합니다. 수집된 정보로 특정 개인을 식별하지 않습니다.</p>
+<h2>3. 보유 기간</h2><p>Google Analytics에 수집일로부터 14개월 동안 보관된 뒤 자동 삭제됩니다.</p>
+<h2>4. 처리 위탁 및 국외 이전</h2><p>수탁자: Google LLC (미국) · 위탁 업무: 홈페이지 방문 통계 분석 · 이전 방법: 홈페이지 방문 시 네트워크를 통해 전송 · 보유 기간: 위 3항과 같음</p>
+<h2>5. 수집을 거부하는 방법</h2><p>브라우저 설정에서 쿠키 저장을 거부하거나, Google에서 제공하는 <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener">Google 애널리틱스 차단 브라우저 부가기능</a>을 설치하면 수집되지 않습니다. 거부하셔도 홈페이지 이용에는 제한이 없습니다.</p>
+<h2>6. 개인정보 보호책임자</h2><p>성명: 손창한 (대표원장) · 연락처: 02-2612-2828</p>
+<h2>7. 시행일</h2><p>이 방침은 2026년 12월 23일부터 적용됩니다.</p></article>'''
+_pv = BeautifulSoup(case_pages['cases/index.html'], 'html.parser')
+_pv.select_one('main').clear(); _pv.select_one('main').append(BeautifulSoup(PRIVACY, 'html.parser'))
+for sc in _pv.select('main ~ script, script[src="/ba.js"]'): sc.decompose()
+_pv.title.string = '개인정보처리방침 · 서울클리어치과교정과의원'
+for m in _pv.select('link[rel=canonical]'): m['href'] = LIVE + '/privacy/'
+for m in _pv.select('meta[name=description], meta[property^="og:"], script[type="application/ld+json"]'): m.decompose()
+_pv.head.append(BeautifulSoup('<style>.pv-doc{padding-top:32px;padding-bottom:56px;max-width:760px}.pv-doc h1{font-size:28px;margin:0 0 16px}.pv-doc h2{font-size:17px;margin:28px 0 6px}.pv-doc p{font-size:15px;line-height:1.75;color:#3a424c;margin:0;word-break:keep-all}.pv-doc a{color:#2f7290}</style>', 'html.parser'))
+case_pages['privacy/index.html'] = str(_pv)
 for d in sorted((ROOT/'cases').iterdir()):
     if d.is_dir() and (d/'index.html').exists(): case_pages[f'cases/{d.name}/index.html'] = clean_page(d/'index.html')
 # keep only files the page references
