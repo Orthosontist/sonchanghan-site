@@ -118,7 +118,7 @@ def case_gallery(rows, case_titles):
     items = ''
     for row in rows:
         label, short = case_titles.get(row['id'], ('치료 증례', row['title']))
-        img = f'/images/case-grid/{row["id"]}.webp'
+        img = f'/images/case-ba/{row["id"]}-b.webp' if (_PathForRoot(__file__).resolve().parents[1]/f'images/case-ba/{row["id"]}-b.webp').exists() else f'/images/case-grid/{row["id"]}.webp'
         # Case photos stay hidden until high-quality originals are supplied (set SHOW_CASE_PHOTOS = True).
         has_img = SHOW_CASE_PHOTOS and (root/img.lstrip('/')).exists()
         pic = f'<img src="{img}" alt="{E(short)} 치료 전 사진" loading="lazy" decoding="async">' if has_img else f'<span class="gal-ph-label">{E(label)}</span>'
