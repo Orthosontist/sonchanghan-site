@@ -11,7 +11,7 @@ h2{margin:0 0 10px;font-size:16px}
 @media(max-width:700px){.pair{grid-template-columns:1fr}}
 .pv{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:12px;background:#111;touch-action:none;cursor:grab;user-select:none;outline:3px solid transparent;outline-offset:-3px}
 .pv.on{outline-color:#ffb300}
-.pv img{position:absolute;max-width:none;pointer-events:none}
+.pv img{position:absolute;max-width:none;pointer-events:none;transform-origin:50% 50%}
 .pv .ghost{opacity:0}
 .pv span{position:absolute;left:8px;top:8px;font-size:12px;color:#fff;background:#0009;padding:3px 9px;border-radius:99px;z-index:3}
 .g{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:linear-gradient(#ffe60099 1px,transparent 1px);background-size:100% 25%}
@@ -35,16 +35,17 @@ textarea{width:100%;height:100px;font:12px monospace}
 <button onclick="blink()">치료 후 칸 깜빡이며 비교</button>
 <label>치료 전 크기 <span id="bv"></span><input type="range" id="bsc" min="70" max="140" step="0.2"></label>
 <label>치료 후 크기 <span id="sv"></span><input type="range" id="sc" min="70" max="140" step="0.2"></label>
+<label>회전 (선택한 사진) <span id="rv"></span><input type="range" id="rot" min="-15" max="15" step="0.1"></label>
 <label>둘 다 확대 <span id="zv"></span><input type="range" id="zm" min="60" max="180" step="0.2"></label>
-<p class="hint">방향키 1px, Shift+방향키 10px. 칸에 검은 여백이 보이면 사진이 모자란 것이니 위치나 확대를 조정하세요. 조정값은 자동 저장됩니다.</p>
+<p class="hint">Ctrl+스크롤: 마우스가 있는 칸의 사진 확대·축소(둘 다 모드면 함께). Alt+스크롤: 회전. 방향키 1px, Shift+방향키 10px. 칸에 검은 여백이 보이면 사진이 모자란 것이니 위치나 확대를 조정하세요. 조정값은 자동 저장됩니다.</p>
 <textarea id="out" readonly placeholder="다 끝나면 위의 전체 결과 복사"></textarea>
 </aside></main>
 <script>
 const CASES=[{"n": 1, "id": "224512337746", "t": "인비절라인 퍼스트, 7살 반대교합·송곳니 자리 7개월", "W": 1600.0, "H": 1073.0, "s": 0.9082, "ax": -21.8566, "ay": 66.8058, "cx": 715.6278, "cy": 553.5984, "cw": 1431.2556}, {"n": 2, "id": "224502716966", "t": "대학 신입생의 투명교정 16개월, 나비 치아·덧니 비발치 교정", "W": 736.0, "H": 494.0, "s": 0.8918, "ax": 27.5064, "ay": -4.0451, "cx": 355.6969, "cy": 218.2574, "cw": 654.7723}, {"n": 3, "id": "224491607359", "t": "안면비대칭, 교정만으로 개선할 수 있나요? 양악수술 교정 증례", "W": 736.0, "H": 494.0, "s": 1.0666, "ax": -74.7464, "ay": 31.8131, "cx": 355.1266, "cy": 262.9065, "cw": 693.2804}, {"n": 4, "id": "224484715402", "t": "앞니만 교정해도 될까요? 2×6 부분교정 증례", "W": 736.0, "H": 494.0, "s": 0.9885, "ax": 12.1371, "ay": 48.1487, "cx": 374.0685, "cy": 271.0744, "cw": 668.7769}, {"n": 5, "id": "224449557010", "t": "앞니와 어금니가 닿지 않던 개방교합을 개선한 교정 치료", "W": 736.0, "H": 494.0, "s": 1.0735, "ax": 19.4834, "ay": -41.2136, "cx": 377.7417, "cy": 244.5584, "cw": 716.5166}, {"n": 6, "id": "224420749586", "t": "벌어진 앞니와 과개교합, 작은 앞니의 크기까지 고려한 교정 치료", "W": 736.0, "H": 494.0, "s": 0.9889, "ax": 13.0508, "ay": -5.4012, "cx": 374.5254, "cy": 241.5643, "cw": 722.9492}, {"n": 7, "id": "224406063417", "t": "송곳니 발치와 작은어금니 대체를 통한 돌출입 교정", "W": 736.0, "H": 494.0, "s": 0.9347, "ax": 2.1337, "ay": 18.062, "cx": 346.0921, "cy": 248.9254, "cw": 687.9168}, {"n": 8, "id": "224389591858", "t": "앞니 공간과 정중선 교정", "W": 736.0, "H": 494.0, "s": 0.8176, "ax": 67.9775, "ay": 36.3785, "cx": 368.8708, "cy": 238.3367, "cw": 601.7866}, {"n": 9, "id": "224379790553", "t": "주걱턱 수술 교정", "W": 736.0, "H": 494.0, "s": 1.1073, "ax": -11.239, "ay": -13.7191, "cx": 368.0, "cy": 247.0, "cw": 736.0}, {"n": 10, "id": "224367766837", "t": "수평 매복 영구치 견인", "W": 736.0, "H": 494.0, "s": 0.8983, "ax": 28.2471, "ay": 61.5615, "cx": 358.8379, "cy": 277.7808, "cw": 648.6577}, {"n": 11, "id": "224363724085", "t": "앞니 결손과 임플란트를 위한 교정", "W": 736.0, "H": 494.0, "s": 0.984, "ax": 48.4449, "ay": 34.5235, "cx": 392.2225, "cy": 264.2617, "cw": 687.5551}, {"n": 12, "id": "224353239670", "t": "짧은 치근을 고려한 배열 개선", "W": 736.0, "H": 494.0, "s": 0.9417, "ax": 3.3516, "ay": 62.16, "cx": 349.8876, "cy": 278.08, "cw": 647.7599}, {"n": 13, "id": "224348849201", "t": "나비 앞니 전체교정", "W": 736.0, "H": 494.0, "s": 0.9596, "ax": -7.9867, "ay": 72.6278, "cx": 349.1578, "cy": 283.3139, "cw": 632.0582}, {"n": 14, "id": "224347421988", "t": "총생과 정중선 교정", "W": 736.0, "H": 491.0, "s": 1.1796, "ax": -36.079, "ay": -45.4811, "cx": 368.0, "cy": 245.5, "cw": 736.0}, {"n": 15, "id": "224342451500", "t": "심한 총생과 덧니 교정", "W": 736.0, "H": 491.0, "s": 0.9506, "ax": -39.1162, "ay": 70.3892, "cx": 330.2795, "cy": 280.6946, "cw": 630.9162}, {"n": 16, "id": "224341965456", "t": "임플란트 전 어금니 함입", "W": 737.0, "H": 494.0, "s": 0.9911, "ax": -10.058, "ay": -2.9961, "cx": 360.1839, "cy": 243.2986, "cw": 720.3677}, {"n": 17, "id": "224298737298", "t": "매복 어금니 자연 맹출", "W": 736.0, "H": 491.0, "s": 1.0023, "ax": 4.9572, "ay": -3.4028, "cx": 370.4786, "cy": 244.3679, "cw": 731.0428}];
-const K='case-align-v4';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const K='case-align-v5';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 let i=0,tgt='a';const $=id=>document.getElementById(id);
-function base(c){return {bs:1,bx:0,by:0,s:c.s,ax:c.ax,ay:c.ay,cx:c.cx,cy:c.cy,cw:c.cw}}
-function cur(){const c=CASES[i];return S[c.id]||(S[c.id]=base(c))}
+function base(c){return {br:0,ar:0,bs:1,bx:0,by:0,s:c.s,ax:c.ax,ay:c.ay,cx:c.cx,cy:c.cy,cw:c.cw}}
+function cur(){const c=CASES[i],v=S[c.id]||(S[c.id]=base(c));v.br=v.br||0;v.ar=v.ar||0;return v}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};$('saved').textContent='저장됨 ✓';clearTimeout(save.t);save.t=setTimeout(()=>$('saved').textContent='',1200)}
 function px(e,v){e.style.left=v[0]+'px';e.style.top=v[1]+'px';e.style.width=v[2]+'px'}
 let loaded='';
@@ -52,15 +53,18 @@ function render(){const c=CASES[i],v=cur();
  if(loaded!==c.id){loaded=c.id;const b='orig/'+c.id+'-b.jpg',a='orig/'+c.id+'-a.jpg';$('pB').src=b;$('gB').src=b;$('pA').src=a;$('ttl').textContent=c.n+'번 · '+c.t;$('sel').value=i}
  const kp=$('vB').clientWidth/v.cw,ox=v.cx-v.cw/2,oy=v.cy-v.cw/3;
  const pb=[(v.bx-ox)*kp,(v.by-oy)*kp,c.W*v.bs*kp];px($('pB'),pb);px($('gB'),pb);px($('pA'),[(v.ax-ox)*kp,(v.ay-oy)*kp,c.W*v.s*kp]);
+ $('pB').style.transform=$('gB').style.transform='rotate('+v.br+'deg)';$('pA').style.transform='rotate('+v.ar+'deg)';
+ const rr=tgt=='a'?v.ar:v.br;$('rot').value=rr;$('rv').textContent=(+rr).toFixed(1)+'°';
  $('gB').style.opacity=$('gh').checked?$('op').value/100:0;
  $('bsc').value=v.bs*100;$('bv').textContent=(v.bs*100).toFixed(1)+'%';$('sc').value=v.s*100;$('sv').textContent=(v.s*100).toFixed(1)+'%';$('zm').value=c.W/v.cw*100;$('zv').textContent=(c.W/v.cw*100).toFixed(1)+'%'}
-function setT(t){tgt=t;['B','A','F'].forEach(x=>$('k'+x).classList.toggle('on',t==x.toLowerCase()));$('vB').classList.toggle('on',t!='a');$('vA').classList.toggle('on',t!='b')}
+function setT(t){tgt=t;['B','A','F'].forEach(x=>$('k'+x).classList.toggle('on',t==x.toLowerCase()));$('vB').classList.toggle('on',t!='a');$('vA').classList.toggle('on',t!='b');render()}
 function go(d){i=(i+d+CASES.length)%CASES.length;render()}
 function resetCase(){S[CASES[i].id]=base(CASES[i]);save();render()}
 function blink(){let n=0;const g=$('gB'),t=setInterval(()=>{g.style.opacity=n%2?0:1;if(++n>7){clearInterval(t);render()}},450)}
 $('gh').onchange=render;$('op').oninput=()=>{$('gh').checked=true;render()};
 $('bsc').oninput=e=>{const v=cur(),ns=e.target.value/100;v.bx=v.cx-(v.cx-v.bx)*ns/v.bs;v.by=v.cy-(v.cy-v.by)*ns/v.bs;v.bs=ns;save();render()};
 $('sc').oninput=e=>{const v=cur(),ns=e.target.value/100;v.ax=v.cx-(v.cx-v.ax)*ns/v.s;v.ay=v.cy-(v.cy-v.ay)*ns/v.s;v.s=ns;save();render()};
+$('rot').oninput=e=>{const v=cur(),r=+e.target.value;if(tgt!='b')v.ar=r;if(tgt!='a')v.br=r;save();render()};
 $('zm').oninput=e=>{cur().cw=CASES[i].W/(e.target.value/100);save();render()};
 CASES.forEach((c,k)=>{const o=document.createElement('option');o.value=k;o.textContent=c.n+'번';$('sel').append(o)});$('sel').onchange=e=>{i=+e.target.value;render()};
 function move(t,dx,dy){const v=cur(),kp=$('vB').clientWidth/v.cw,ux=dx/kp,uy=dy/kp;
@@ -68,9 +72,15 @@ function move(t,dx,dy){const v=cur(),kp=$('vB').clientWidth/v.cw,ux=dx/kp,uy=dy/
 ['vB','vA'].forEach(id=>{const el=$(id);let d=null;
  el.onpointerdown=e=>{d={x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId);setT(tgt=='f'?'f':el.dataset.t)};
  el.onpointermove=e=>{if(!d)return;move(tgt=='f'?'f':el.dataset.t,e.clientX-d.x,e.clientY-d.y);d={x:e.clientX,y:e.clientY}};
- el.onpointerup=()=>d=null});
+ el.onpointerup=()=>d=null;
+ el.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.altKey)return;e.preventDefault();const v=cur(),c=CASES[i],kp=$('vB').clientWidth/v.cw,r=el.getBoundingClientRect();
+  const t=tgt=='f'?'f':el.dataset.t;if(tgt!='f')setT(t);
+  if(e.altKey){const dd=(e.deltaY>0?0.1:-0.1)*(e.shiftKey?5:1);if(t!='b')v.ar=+(v.ar+dd).toFixed(2);if(t!='a')v.br=+(v.br+dd).toFixed(2);save();render();return}
+  const f=Math.exp(-e.deltaY*0.0015),Px=v.cx-v.cw/2+(e.clientX-r.left)/kp,Py=v.cy-v.cw/3+(e.clientY-r.top)/kp;
+  if(t=='b'){v.bx=Px-(Px-v.bx)*f;v.by=Py-(Py-v.by)*f;v.bs*=f}else if(t=='a'){v.ax=Px-(Px-v.ax)*f;v.ay=Py-(Py-v.ay)*f;v.s*=f}else{v.cw/=f;v.cx=Px+(v.cx-Px)/f;v.cy=Py+(v.cy-Py)/f}
+  save();render()},{passive:false})});
 document.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m||e.target.tagName=='SELECT')return;e.preventDefault();const k=e.shiftKey?10:1;move(tgt,m[0]*k,m[1]*k)};
 window.onresize=render;$('pB').onload=render;
-function exportAll(){const o={};CASES.forEach(c=>{const v=S[c.id];if(v)o[c.n]=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,+(+x).toFixed(2)]))});const t=JSON.stringify(o);$('out').value=t;try{navigator.clipboard.writeText(t)}catch(e){};$('saved').textContent='복사됨 — 채팅에 붙여 주세요'}
+function exportAll(){const o={};CASES.forEach(c=>{const v=S[c.id];if(v)o[c.n]=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,+(+x).toFixed(2)]))});const t=JSON.stringify(o);$('out').value=t;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){};$('saved').textContent='복사됨 — 채팅에 붙여 주세요'}
 render();
 </script></body></html>
