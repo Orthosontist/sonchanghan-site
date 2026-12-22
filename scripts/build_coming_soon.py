@@ -39,6 +39,14 @@ rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직
 <a class="rec-c" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
 </div><a class="rec-all" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a></section>''', 'html.parser'))
 
+# cases section: 6 picks from the built gallery, compare-by-drag cards
+CASE_PICKS = ['224491607359', '224379790553', '224512337746', '224406063417', '224342451500', '224348849201']
+_gal = BeautifulSoup((ROOT/'cases/index.html').read_text(), 'html.parser')
+_cards = ''.join(str(_gal.select_one(f'a.gal-item[href="/cases/{cid}/"]')) for cid in CASE_PICKS)
+_cases = BeautifulSoup(f'''<section class="mf-sec lc"><h2>치료 증례🦷</h2><p class="rec-lead">손창한 대표원장이 직접 진단 · 치료한 증례입니다.<br>사진을 좌우로 끌어 치료 전후를 비교해 보세요.</p>
+<div class="gal-grid lc-grid">{_cards}</div><a class="rec-all" href="/cases/">증례 전체 보기 →</a>
+<p class="gal-note lc-note">치료 전후 사진은 동일 환자의 기록으로 동의를 받아 게시했습니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>''', 'html.parser').select_one('section')
+
 # space progress replaces the tour section
 PROGRESS = [  # (날짜, 한 줄 설명, 사진) 최신이 마지막
     ('2026.12.22', '공사 전 · 비어 있는 6층', 'images/progress/2026-12-22.webp'),
@@ -55,11 +63,11 @@ _tour_new = BeautifulSoup(f'''<section class="mf-sec mf-tour pg"><div class="mf-
 {("<div class=\"pg-log\">" + _log + "</div>") if len(PROGRESS) > 1 else ""}</section>''', 'html.parser')
 s.select_one('.mf-tour').replace_with(_tour_new)
 for h in s.select('.mf-visit h2'): h.string = '오시는 길📍'
-# order: hero -> blog -> visit -> tour
+# order: hero -> cases -> blog -> visit -> tour
 _mf = s.select_one('.mf'); _rec = s.select_one('.rec'); _visit = s.select_one('.mf-visit'); _tour = s.select_one('.mf-tour')
 for el in (_rec, _visit, _tour): el.extract()
 _hero = s.select_one('.mf-hero'); _dlg = s.select_one('#doc-modal')
-(_dlg or _hero).insert_after(_rec); _rec.insert_after(_visit); _visit.insert_after(_tour)
+(_dlg or _hero).insert_after(_cases); _cases.insert_after(_rec); _rec.insert_after(_visit); _visit.insert_after(_tour)
 # visit: drop hours / phone / internal links
 for el in s.select('.mf-hours'): el.decompose()
 for a in s.select('.mf-visit-links a'):
@@ -101,7 +109,12 @@ css = '''<style>
 .site-header .site-header-inner{display:flex!important;padding-bottom:12px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap}
 .cs-open-badge{display:none;font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
 .mf-hero .mf-sub{margin-bottom:22px!important;word-break:keep-all!important;font-size:var(--t4)!important}
-.rec h2{margin-bottom:10px}
+.rec h2,.lc h2{margin-bottom:10px}
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:4px}
+@media(min-width:720px){.lc-grid{grid-template-columns:repeat(3,1fr);gap:24px 16px}}
+.lc .gal-item{text-decoration:none;color:inherit}.lc .gal-item h2{font-size:var(--t4)!important;font-weight:700!important;letter-spacing:-.01em;margin:10px 0 2px!important;line-height:1.4;word-break:keep-all}
+.lc .gal-item p{font-size:var(--t5);color:#6b747e;margin:0}.lc .gal-img{aspect-ratio:3/2}
+.lc-note{font-size:var(--t5)!important;color:#8b939c;line-height:1.6;margin:14px 0 0}
 .cd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 30px;padding:16px 20px;border-radius:20px;background:linear-gradient(100deg,#1d3a4e,#2f7290 55%,#4c9fbd);color:#fff;box-shadow:0 14px 30px -16px #24465caa;position:relative;overflow:hidden}
 .cd::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(#ffffff26,#fff0 70%);pointer-events:none}
 .cd-l{display:grid;gap:2px;font-size:var(--t4);font-weight:600;line-height:1.3}
@@ -156,17 +169,44 @@ css = '''<style>
 s.head.append(BeautifulSoup(css, 'html.parser'))
 s.body.append(BeautifulSoup('''<script>(function(){var e=document.querySelector('.cd');if(!e)return;var t=new Date(e.dataset.open).getTime(),q=function(k){return e.querySelector('[data-k='+k+']')};function f(){var d=Math.max(0,t-Date.now()),s=Math.floor(d/1e3);q('d').textContent=Math.floor(s/86400);q('h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');q('m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');q('s').textContent=String(s%60).padStart(2,'0')}f();setInterval(f,1000)})();</script>''', 'html.parser'))
 
+s.body.append(BeautifulSoup('<script src="/ba.js" defer></script>', 'html.parser'))
 html = str(s)
 html = re.sub(r'\s*<!--.*?-->', '', html, flags=re.S)
+
+LIVE = 'https://seoulclear-gm.com'
+def clean_page(path):
+    p = BeautifulSoup(path.read_text(), 'html.parser')
+    for sel in ['.site-nav', '.mega-menu', '.talk-card', 'script[data-clarity]']:
+        for el in p.select(sel): el.decompose()
+    for sc in p.select('script'):
+        if 'mega-grid' in (sc.string or ''): sc.decompose()
+    p.select_one('.site-header-inner').append(BeautifulSoup(f'<span class="cs-open-badge">{OPEN_LABEL}</span>', 'html.parser'))
+    f = p.select_one('.site-footer')
+    for a in f.select(':scope > a'):
+        if a['href'].startswith('/'): a.decompose()
+    for q in f.select('p'):
+        if '대표전화' in q.text: q.decompose()
+    f.select_one('strong').string = '서울클리어치과교정과의원'
+    p.head.append(BeautifulSoup('<style>.site-header .site-header-inner{display:flex!important;padding-bottom:12px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}.cs-open-badge{display:none;font-size:13px;font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}@media(min-width:520px){.cs-open-badge{display:inline-block}}</style>', 'html.parser'))
+    out = str(p).replace(PERSONAL, LIVE)
+    return re.sub(r'\s*<!--.*?-->', '', out, flags=re.S)
+case_pages = {'cases/index.html': clean_page(ROOT/'cases/index.html')}
+for d in sorted((ROOT/'cases').iterdir()):
+    if d.is_dir() and (d/'index.html').exists(): case_pages[f'cases/{d.name}/index.html'] = clean_page(d/'index.html')
 # keep only files the page references
 keep = {'index.html', 'robots.txt'}
 for d in list(OUT.iterdir()):
     if d.name in ('.git',) : continue
     shutil.rmtree(d) if d.is_dir() else d.unlink()
 (OUT/'index.html').write_text(html)
-(OUT/'robots.txt').write_text('User-agent: *\nAllow: /\n')
+for rel, page in case_pages.items():
+    (OUT/rel).parent.mkdir(parents=True, exist_ok=True); (OUT/rel).write_text(page)
+shutil.copy(ROOT/'ba.js', OUT/'ba.js')
+urls = ['/'] + ['/' + r[:-len('index.html')] for r in case_pages]
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{LIVE}{u}</loc></url>' for u in urls) + '</urlset>')
+(OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {LIVE}/sitemap.xml\n')
 shutil.copy(ROOT/'site.css', OUT/'site.css')
-for ref in set(re.findall(r'(?:src|href)="/(images/[^"]+)"', html)) | set(re.findall(r'url\(/?(images/[^)]+)\)', (ROOT/'site.css').read_text())):
+for ref in set(re.findall(r'(?:src|href)="/(images/[^"]+)"', html + ''.join(case_pages.values()))) | set(re.findall(r'url\(/?(images/[^)]+)\)', (ROOT/'site.css').read_text())):
     src = ROOT/ref
     if src.exists():
         (OUT/ref).parent.mkdir(parents=True, exist_ok=True); shutil.copy(src, OUT/ref)
