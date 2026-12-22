@@ -28,6 +28,6 @@
   });
   var lb=document.getElementById('csLb');
   if(lb){var li=lb.querySelectorAll('img');
-    document.querySelectorAll('.cs-full').forEach(function(f){f.addEventListener('click',function(){var u=f.dataset.full.split('|');li[0].src=u[0];li[1].src=u[1];lb.showModal()})});
+    document.querySelectorAll('.cs-full,.cs-zoom').forEach(function(f){f.addEventListener('click',function(){var u=f.dataset.full.split('|');li[0].src=u[0];li[1].src=u[1];lb.showModal()})});
     lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.cs-lbx'))lb.close()});}
 })();

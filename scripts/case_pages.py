@@ -27,7 +27,7 @@ def slider(b, a, alt='', asp='3/2', box_id='', lazy=True):
 
 def _pair(cid, b, a, cls=''):
     dt = SUMMARY.get(cid, {}).get('photo_dates') or ['', '']
-    cap = lambda k, x: k + (f' · {x}' if x else '')
+    cap = lambda k, x: k
     return (f'<div class="cs-ba{cls}"><figure><img src="/images/case-ba/{cid}-{b}.webp" alt="치료 전" loading="lazy"><figcaption>{cap("치료 전", dt[0])}</figcaption></figure>'
             f'<figure><img src="/images/case-ba/{cid}-{a}.webp" alt="치료 후" loading="lazy"><figcaption>{cap("치료 후", dt[1])}</figcaption></figure></div>')
 
@@ -42,16 +42,16 @@ def render(cid, tag, title, dur, url, out, summary=''):
     if phs:
         u = lambda k, t: f'/images/case-ba/{cid}-{k}-{t}.webp'
         full = lambda ph: (u(ph['full'], 'b') + '|' + u(ph['full'], 'a')) if ph.get('full') else ''
-        p0 = phs[0]
         dt = d.get('photo_dates') or ['', '']
-        when = f'<p class="cs-when">촬영 {dt[0]} – {dt[1]} · 손창한 대표원장 진료</p>' if dt[0] else ''
-        photos = when + slider(u(p0['k'], 'b'), u(p0['k'], 'a'), p0['label'], ASP.get(p0['k'], '3/2'), 'csBx', lazy=False)
-        if len(phs) > 1:
-            photos += '<div class="cs-tabs" role="tablist" data-for="csBx">' + ''.join(
-                f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}"{" class=on" if i == 0 else ""} data-b="{u(ph["k"], "b")}" data-a="{u(ph["k"], "a")}" data-asp="{ASP.get(ph["k"], "3/2")}" data-full="{full(ph)}">{E(ph["label"])}</button>'
-                for i, ph in enumerate(phs)) + '</div>'
-        if any(ph.get('full') for ph in phs):
-            photos += f'<button type="button" class="cs-full" data-full="{full(p0)}"{"" if p0.get("full") else " hidden"}>파노라마 전체 보기</button>' + LB
+        photos = f'<p class="cs-when">촬영 {dt[0]} – {dt[1]} · 손창한 대표원장 진료</p>' if dt[0] else ''
+        for ph in phs:
+            k = ph['k']
+            pair = _pair(cid, f'{k}-b', f'{k}-a', f' cs-{k}')
+            if ph.get('full'):
+                pair = pair.replace('<div class="cs-ba', f'<div data-full="{full(ph)}" class="cs-zoom cs-ba', 1)
+                pair = pair.replace('</div>', '<span class="cs-zhint">눌러서 전체 보기</span></div>', 1)
+            photos += (f'<p class="cs-cap">{E(ph["label"])}</p>' if len(phs) > 1 or k != 'io' else '') + pair
+        if any(ph.get('full') for ph in phs): photos += LB
     if not photos: photos = '<div class="cs-nophoto">치료 전후 사진 준비 중</div>'
     acc = ''
     if d.get('dx_text'):
