@@ -1,0 +1,70 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>증례 사진 맞추기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3f5f7;color:#16202a}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3e7eb;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:16px}select,button{font:inherit;padding:7px 12px;border-radius:9px;border:1px solid #cfd6dc;background:#fff;cursor:pointer}
+button.p{background:#24465c;color:#fff;border-color:#24465c}.saved{font-size:13px;color:#2f7290}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.stage{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:14px;background:#111;touch-action:none;cursor:grab}
+.stage img{position:absolute;left:50%;top:50%;width:100%;transform-origin:center;user-select:none;pointer-events:none}
+.grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffe60080 1px,transparent 1px),linear-gradient(90deg,#ffe60060 1px,transparent 1px);background-size:100% 25%,33.333% 100%}
+.mid{position:absolute;left:0;right:0;top:50%;height:2px;background:#00e5ff;pointer-events:none}.vmid{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#00e5ff;pointer-events:none}
+.tabs{display:flex;gap:6px;margin:0 0 10px}.tabs button.on{background:#24465c;color:#fff}
+.panel{background:#fff;border-radius:14px;padding:16px;display:grid;gap:14px;align-content:start}
+.panel h3{margin:0;font-size:15px}.panel label{display:grid;gap:4px;font-size:13px;color:#4b5560}
+.panel input[type=range]{width:100%}.row{display:flex;gap:6px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:#6b7580;line-height:1.6}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pair div{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:10px;background:#111}.pair img{position:absolute;left:50%;top:50%;width:100%;transform-origin:center}
+.pair span{position:absolute;left:8px;top:8px;font-size:12px;color:#fff;background:#0008;padding:2px 8px;border-radius:99px;z-index:2}
+textarea{width:100%;height:120px;font:12px monospace}
+</style></head><body>
+<header><b>증례 사진 맞추기</b><select id="sel"></select><button onclick="go(-1)">◀ 이전</button><button onclick="go(1)">다음 ▶</button><button onclick="resetCase()">이 증례 초기화</button><span class="saved" id="saved"></span><span style="flex:1"></span><button class="p" onclick="exportAll()">전체 결과 복사</button></header>
+<main><section>
+<div class="tabs"><button id="tA" onclick="setMode('after')" class="on">① 치료 후 맞추기 (겹쳐 보기)</button><button id="tF" onclick="setMode('frame')">② 두 사진 함께 프레이밍</button></div>
+<div class="stage" id="stage"><img id="iB"><img id="iA"><div class="grid"></div><div class="mid"></div><div class="vmid"></div></div>
+<div class="pair"><div><span>치료 전</span><img id="pB"></div><div><span>치료 후</span><img id="pA"></div></div>
+</section>
+<aside class="panel">
+<h3 id="ttl"></h3>
+<div id="ctlA"><label>치료 후 투명도 <input type="range" id="op" min="0" max="100" value="50"></label>
+<div class="row"><button onclick="blink()">깜빡이며 비교</button></div>
+<label>치료 후 크기 <span id="sv"></span><input type="range" id="sc" min="80" max="125" step="0.5" value="100"></label>
+<p class="hint">사진을 드래그하면 <b>치료 후</b> 사진이 움직입니다. 윗앞니 끝·교합선이 겹치도록 맞추세요. 키보드 방향키로 1px씩 미세 조정, Shift+방향키는 10px.</p></div>
+<div id="ctlF" style="display:none"><label>확대 (두 사진 같이) <span id="zv"></span><input type="range" id="zm" min="100" max="160" step="0.5" value="100"></label>
+<p class="hint">드래그하면 <b>두 사진이 함께</b> 움직입니다. 홈페이지에 보일 구도(위아래 여백, 좌우 어금니가 어디까지 보일지)를 정하세요.</p></div>
+<p class="hint">조정은 이 브라우저에 자동 저장됩니다. 다 끝나면 위의 <b>전체 결과 복사</b>를 눌러 채팅에 붙여 주세요.</p>
+<textarea id="out" readonly placeholder="전체 결과 복사를 누르면 여기에 나옵니다"></textarea>
+</aside></main>
+<script>
+const CASES=[{"n": 1, "id": "224512337746", "t": "인비절라인 퍼스트, 7살 반대교합·송곳니 자리 7개월"}, {"n": 2, "id": "224502716966", "t": "대학 신입생의 투명교정 16개월, 나비 치아·덧니 비발치 교정"}, {"n": 3, "id": "224491607359", "t": "안면비대칭, 교정만으로 개선할 수 있나요? 양악수술 교정 증례"}, {"n": 4, "id": "224484715402", "t": "앞니만 교정해도 될까요? 2×6 부분교정 증례"}, {"n": 5, "id": "224449557010", "t": "앞니와 어금니가 닿지 않던 개방교합을 개선한 교정 치료"}, {"n": 6, "id": "224420749586", "t": "벌어진 앞니와 과개교합, 작은 앞니의 크기까지 고려한 교정 치료"}, {"n": 7, "id": "224406063417", "t": "송곳니 발치와 작은어금니 대체를 통한 돌출입 교정"}, {"n": 8, "id": "224389591858", "t": "앞니 공간과 정중선 교정"}, {"n": 9, "id": "224379790553", "t": "주걱턱 수술 교정"}, {"n": 10, "id": "224367766837", "t": "수평 매복 영구치 견인"}, {"n": 11, "id": "224363724085", "t": "앞니 결손과 임플란트를 위한 교정"}, {"n": 12, "id": "224353239670", "t": "짧은 치근을 고려한 배열 개선"}, {"n": 13, "id": "224348849201", "t": "나비 앞니 전체교정"}, {"n": 14, "id": "224347421988", "t": "총생과 정중선 교정"}, {"n": 15, "id": "224342451500", "t": "심한 총생과 덧니 교정"}, {"n": 16, "id": "224341965456", "t": "임플란트 전 어금니 함입"}, {"n": 17, "id": "224298737298", "t": "매복 어금니 자연 맹출"}];
+const K='case-align-v1';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+let i=0,mode='after';const $=id=>document.getElementById(id);
+const def=()=>({ax:0,ay:0,as:1,fx:0,fy:0,fz:1});
+function cur(){const c=CASES[i];return S[c.id]||(S[c.id]=def())}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};$('saved').textContent='저장됨 ✓';clearTimeout(save.t);save.t=setTimeout(()=>$('saved').textContent='',1200)}
+function tf(x,y,s){return `translate(calc(-50% + ${x}%),calc(-50% + ${y}%)) scale(${s})`}
+function render(){const c=CASES[i],v=cur();
+ $('ttl').textContent=c.n+'번 · '+c.t;$('sel').value=i;
+ const b='/images/case-ba/'+c.id+'-b.webp',a='/images/case-ba/'+c.id+'-a.webp';
+ [$('iB'),$('pB')].forEach(e=>e.src=b);[$('iA'),$('pA')].forEach(e=>e.src=a);
+ $('iB').style.transform=tf(v.fx,v.fy,v.fz);$('iA').style.transform=tf(v.fx+v.ax*v.fz,v.fy+v.ay*v.fz,v.fz*v.as);
+ $('pB').style.transform=$('iB').style.transform;$('pA').style.transform=$('iA').style.transform;
+ $('iA').style.opacity=mode=='after'?$('op').value/100:0;
+ $('sc').value=v.as*100;$('sv').textContent=(v.as*100).toFixed(1)+'%';$('zm').value=v.fz*100;$('zv').textContent=(v.fz*100).toFixed(1)+'%'}
+function setMode(m){mode=m;$('tA').classList.toggle('on',m=='after');$('tF').classList.toggle('on',m=='frame');$('ctlA').style.display=m=='after'?'':'none';$('ctlF').style.display=m=='frame'?'':'none';render()}
+function go(d){i=(i+d+CASES.length)%CASES.length;render()}
+function resetCase(){S[CASES[i].id]=def();save();render()}
+function blink(){let n=0;const t=setInterval(()=>{$('iA').style.opacity=n%2?1:0;if(++n>7){clearInterval(t);render()}},450)}
+$('op').oninput=render;$('sc').oninput=e=>{cur().as=e.target.value/100;save();render()};$('zm').oninput=e=>{cur().fz=e.target.value/100;save();render()};
+CASES.forEach((c,k)=>{const o=document.createElement('option');o.value=k;o.textContent=c.n+'번';$('sel').append(o)});$('sel').onchange=e=>{i=+e.target.value;render()};
+let drag=null;const st=$('stage');
+st.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};st.setPointerCapture(e.pointerId)};
+st.onpointermove=e=>{if(!drag)return;const r=st.getBoundingClientRect(),v=cur();const dx=(e.clientX-drag.x)/r.width*100,dy=(e.clientY-drag.y)/r.height*100;drag={x:e.clientX,y:e.clientY};
+ if(mode=='after'){v.ax+=dx/v.fz;v.ay+=dy/v.fz}else{v.fx+=dx;v.fy+=dy}save();render()};
+st.onpointerup=()=>drag=null;
+document.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.preventDefault();const r=st.getBoundingClientRect(),v=cur(),k=e.shiftKey?10:1,dx=m[0]*k/r.width*100,dy=m[1]*k/r.height*100;
+ if(mode=='after'){v.ax+=dx/v.fz;v.ay+=dy/v.fz}else{v.fx+=dx;v.fy+=dy}save();render()};
+function exportAll(){const o={};CASES.forEach(c=>{const v=S[c.id];if(v)o[c.n]=Object.fromEntries(Object.entries(v).map(([k,x])=>[k,+x.toFixed(4)]))});const t=JSON.stringify(o);$('out').value=t;try{navigator.clipboard.writeText(t)}catch(e){};$('saved').textContent='복사됨 — 채팅에 붙여 주세요'}
+render();
+</script></body></html>
