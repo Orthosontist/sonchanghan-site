@@ -47,7 +47,7 @@ for el in s.select('.mf-concerns'): el.decompose()
 
 # records section replaces consult list
 rec = s.select_one('.mf-consult')
-rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그 놀러가기😄</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
+rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그✍️</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
 <a class="rec-c" href="{CAT_CONSULT}" target="_blank" rel="noopener"><span class="rec-k">Q&amp;A</span><strong>상담 일기</strong><small>자주 받는 질문에 직접 답합니다</small><i>→</i></a>
 <a class="rec-c" href="{CAT_CASES}" target="_blank" rel="noopener"><span class="rec-k">Cases</span><strong>치료 증례</strong><small>직접 진단하고 치료한 기록</small><i>→</i></a>
 <a class="rec-c" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
