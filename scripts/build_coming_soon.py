@@ -168,6 +168,7 @@ css = '''<style>
 @media(min-width:720px){.rec-grid{grid-template-columns:repeat(3,1fr)}.rec-c{padding:22px 22px 52px}.rec-c i{top:auto;bottom:18px;transform:none}}
 </style>'''
 s.head.append(BeautifulSoup(css, 'html.parser'))
+for m in s.select('meta[name$=site-verification]'): m.decompose()
 s.head.append(BeautifulSoup(NAVER_VERIFY, 'html.parser'))
 s.body.append(BeautifulSoup('''<script>(function(){var e=document.querySelector('.cd');if(!e)return;var t=new Date(e.dataset.open).getTime(),q=function(k){return e.querySelector('[data-k='+k+']')};function f(){var d=Math.max(0,t-Date.now()),s=Math.floor(d/1e3);q('d').textContent=Math.floor(s/86400);q('h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');q('m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');q('s').textContent=String(s%60).padStart(2,'0')}f();setInterval(f,1000)})();</script>''', 'html.parser'))
 
@@ -190,6 +191,7 @@ def clean_page(path):
         if '대표전화' in q.text: q.decompose()
     f.select_one('strong').string = '서울클리어치과교정과의원'
     p.head.append(BeautifulSoup('<style>.site-header .site-header-inner{display:flex!important;padding-bottom:12px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}.cs-open-badge{display:none;font-size:13px;font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}@media(min-width:520px){.cs-open-badge{display:inline-block}}</style>', 'html.parser'))
+    for m in p.select('meta[name$=site-verification]'): m.decompose()
     p.head.append(BeautifulSoup(NAVER_VERIFY, 'html.parser'))
     out = str(p).replace(PERSONAL, LIVE)
     return re.sub(r'\s*<!--.*?-->', '', out, flags=re.S)
