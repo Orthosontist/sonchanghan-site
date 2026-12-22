@@ -39,6 +39,8 @@ for sc in s.select('header ~ script'):
 hdr = s.select_one('.site-header-inner')
 hdr.append(BeautifulSoup(f'<span class="cs-open-badge">{OPEN_LABEL}</span>', 'html.parser'))
 
+_hello = s.select_one('.mf-hero .mf-hello')
+_hello.insert_before(BeautifulSoup('<p class="lc-eyebrow">광명사거리역 교정치과</p>', 'html.parser'))
 # countdown under hero copy
 sub = s.select_one('.mf-sub')
 sub.insert_after(BeautifulSoup(f'''<div class="cd" data-open="{OPEN_AT}"><div class="cd-l"><span class="cd-dot"></span><span>개원까지</span><small>2027. 3. 8 (월)</small></div><div class="cd-n"><b data-k="d">--</b><em>일</em><b data-k="h">--</b><i>:</i><b data-k="m">--</b><i>:</i><b data-k="s">--</b></div></div>''', 'html.parser'))
@@ -111,13 +113,23 @@ _privacy_link(s)
 for a in s.select('a[href="/"]'): a['href'] = '/'
 
 # meta
-s.title.string = '서울클리어치과교정과 광명 · 2027년 3월 8일 개원 예정'
-for m in s.select('meta[name=description], meta[property="og:description"]'): m['content'] = '광명사거리역 3번 출구 해솔빌딩 6층. 치과교정과 전문의 손창한 원장이 2027년 3월 개원합니다.'
+s.title.string = '광명 교정치과 서울클리어치과교정과 · 2027년 3월 8일 개원'
+for m in s.select('meta[name=description], meta[property="og:description"]'): m['content'] = '광명사거리역 3번 출구 해솔빌딩 6층. 치과교정과 전문의 손창한 대표원장이 진료하는 교정치과입니다. 2027년 3월 8일 개원합니다.'
 for m in s.select('link[rel=canonical]'): m['href'] = 'https://seoulclear-gm.com/'
 for m in s.select('meta[property="og:url"]'): m['content'] = 'https://seoulclear-gm.com/'
 for m in s.select('meta[property="og:title"]'): m['content'] = s.title.string
 ld = s.select_one('script[type="application/ld+json"]')
-ld.string = '{"@context":"https://schema.org","@type":"Dentist","name":"서울클리어치과교정과의원","url":"https://seoulclear-gm.com/","image":"https://seoulclear-gm.com/images/interior-01.webp","medicalSpecialty":"Orthodontic","address":{"@type":"PostalAddress","streetAddress":"광명로 896 해솔빌딩 6층","addressLocality":"광명시","addressRegion":"경기도","addressCountry":"KR"},"founder":{"@type":"Person","name":"손창한","jobTitle":"치과교정과 전문의","url":"https://drsonchanghan.com/","sameAs":["https://blog.naver.com/ckdtgks"]}}'
+import json as _json
+ld.string = _json.dumps({"@context":"https://schema.org","@type":"Dentist","name":"서울클리어치과교정과의원","alternateName":["서울클리어치과교정과 광명점","광명 교정치과 서울클리어"],
+  "description":"광명사거리역 3번 출구 해솔빌딩 6층. 치과교정과 전문의 손창한 대표원장이 진료하는 교정치과. 2027년 3월 8일 개원.",
+  "url":"https://seoulclear-gm.com/","image":"https://seoulclear-gm.com/images/interior-01.webp","telephone":"+82-2-2612-2828",
+  "medicalSpecialty":"Orthodontic","areaServed":{"@type":"City","name":"광명시"},
+  "hasMap":"https://map.naver.com/p/search/광명로%20896%20해솔빌딩",
+  "address":{"@type":"PostalAddress","streetAddress":"광명로 896 해솔빌딩 6층","addressLocality":"광명시","addressRegion":"경기도","addressCountry":"KR"},
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday"],"opens":"14:00","closes":"21:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Friday"],"opens":"10:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:30"}],
+  "founder":{"@type":"Person","name":"손창한","jobTitle":"치과교정과 전문의","url":"https://drsonchanghan.com/","sameAs":["https://blog.naver.com/ckdtgks"]}}, ensure_ascii=False)
 
 css = '''<style>
 :root{--t1:36px;--t2:28px;--t3:18px;--t4:16px;--t5:13px}
@@ -129,6 +141,7 @@ css = '''<style>
 .cs-open-badge{display:none;font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
 .mf-hero .mf-sub{margin-bottom:22px!important;word-break:keep-all!important;font-size:var(--t4)!important}
 .rec h2,.lc h2{margin-bottom:10px}
+.lc-eyebrow{display:inline-block;margin:0 0 10px;font-size:var(--t5);font-weight:700;color:#2f7290;letter-spacing:.02em}
 .lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:4px}
 @media(min-width:720px){.lc-grid{grid-template-columns:repeat(3,1fr);gap:24px 16px}}
 .lc .gal-item{text-decoration:none;color:inherit}.lc .gal-item h2{font-size:var(--t4)!important;font-weight:700!important;letter-spacing:-.01em;margin:10px 0 2px!important;line-height:1.4;word-break:keep-all}
@@ -212,6 +225,9 @@ def clean_page(path):
     for m in p.select('meta[name$=site-verification]'): m.decompose()
     p.head.append(BeautifulSoup(NAVER_VERIFY + GA, 'html.parser'))
     _privacy_link(p)
+    if p.title and p.title.string:
+        p.title.string = p.title.string.replace(' | 서울클리어치과교정과 광명점', ' · 광명 교정치과 서울클리어')
+        for m in p.select('meta[property="og:title"]'): m['content'] = p.title.string
     out = str(p).replace(PERSONAL, LIVE)
     return re.sub(r'\s*<!--.*?-->', '', out, flags=re.S)
 case_pages = {'cases/index.html': clean_page(ROOT/'cases/index.html')}
