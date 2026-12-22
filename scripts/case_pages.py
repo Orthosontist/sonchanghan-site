@@ -14,6 +14,12 @@ def duration(row):
     y, mo = divmod(int(m), 12)
     return ((f'{y}년 ' if y else '') + (f'{mo}개월' if mo else '')).strip()
 
+LB = ('<dialog class="cs-lb" id="csLb"><button class="cs-lbx" aria-label="닫기">×</button>'
+      '<figure><img alt="치료 전 파노라마"><figcaption>치료 전</figcaption></figure><figure><img alt="치료 후 파노라마"><figcaption>치료 후</figcaption></figure></dialog>'
+      '<script>(()=>{const d=document.getElementById("csLb");if(!d)return;const im=d.querySelectorAll("img");'
+      'document.querySelectorAll(".cs-zoom").forEach(z=>z.addEventListener("click",()=>{const u=z.dataset.full.split("|");im[0].src=u[0];im[1].src=u[1];d.showModal()}));'
+      'd.addEventListener("click",e=>{if(e.target===d||e.target.closest(".cs-lbx"))d.close()})})()</script>')
+
 def _pair(cid, b, a, cls=''):
     dt = SUMMARY.get(cid, {}).get('photo_dates') or ['', '']
     cap = lambda k, x: k + (f' · {x}' if x else '')
@@ -30,10 +36,15 @@ def render(cid, tag, title, dur, url, out, summary=''):
     for ph in d.get('photos', [{'k': 'io', 'label': '구내 정면'}]):
         k = ph['k']
         if not (ROOT/f'images/case-ba/{cid}-{k}-b.webp').exists(): continue
-        photos += f'<p class="cs-cap">{E(ph["label"])}</p>' + _pair(cid, f'{k}-b', f'{k}-a', f' cs-{k}')
+        pair = _pair(cid, f'{k}-b', f'{k}-a', f' cs-{k}')
+        if ph.get('full'):
+            f = ph['full']
+            pair = pair.replace('<div class="cs-ba', f'<div data-full="/images/case-ba/{cid}-{f}-b.webp|/images/case-ba/{cid}-{f}-a.webp" class="cs-zoom cs-ba', 1)
+            pair = pair.replace('</div>', '<span class="cs-zhint">눌러서 전체 보기</span></div>', 1)
+        photos += f'<p class="cs-cap">{E(ph["label"])}</p>' + pair
     if not photos: photos = '<div class="cs-nophoto">치료 전후 사진 준비 중</div>'
     content = (f'<article class="cs content-width"><p class="cs-tag">{E(tag)}</p><h1>{E(title)}</h1>{photos}'
-               f'<dl class="cs-dl">{dl}</dl><p class="cs-note">{NOTE}</p><a class="cs-back" href="/cases/">← 치료 증례 전체 보기</a></article>')
+               f'<dl class="cs-dl">{dl}</dl>{LB if "cs-zoom" in photos else ""}<p class="cs-note">{NOTE}</p><a class="cs-back" href="/cases/">← 치료 증례 전체 보기</a></article>')
     desc = summary or f"{title} · {d['patient']} · {d['appliance']} · {dur}"
     data = {'@type': 'MedicalWebPage', 'name': title, 'url': S.BASE+url, 'description': desc, 'inLanguage': 'ko-KR',
             'about': {'@type': 'MedicalCondition', 'name': d['diagnosis']},

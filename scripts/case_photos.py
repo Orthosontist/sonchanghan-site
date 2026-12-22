@@ -19,8 +19,8 @@ def affine(x, y, sc, rot, w0, h0, W, ox, oy, kp):
     return A
 
 def render(key, p, outw):
-    cid, k = key.split(':')
-    B = cv2.imread(str(O/f'{cid}-{k}-b.jpg')); A = cv2.imread(str(O/f'{cid}-{k}-a.jpg'))
+    cid, k = key.split(':'); src = p.get('src', k)
+    B = cv2.imread(str(O/f'{cid}-{src}-b.jpg')); A = cv2.imread(str(O/f'{cid}-{src}-a.jpg'))
     W = p['W']; asp = p.get('asp', 1.5); cw = p['cw']; ch = cw/asp
     ox, oy = p['cx'] - cw/2, p['cy'] - ch/2; kp = outw/cw; size = (outw, int(round(outw/asp)))
     res = []
@@ -37,7 +37,7 @@ def main():
     for key, p in init.items():
         p = {**p, **adj.get(key, {})}
         cid, k = key.split(':')
-        outw = 1600 if k == 'pano' else 1200
+        outw = 1800 if k == 'pano' else 1200
         b, a = render(key, p, outw)
         for t, im in (('b', b), ('a', a)):
             cv2.imwrite(str(OUT/f'{cid}-{k}-{t}.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 86])
@@ -45,7 +45,7 @@ def main():
     summ = json.loads((ROOT/'content/case_summary.json').read_text())
     for cid, d in summ.items():
         ks = [ph['k'] for ph in d.get('photos', [])]
-        pick = 'io' if 'io' in ks else next((k for k in ks if k not in ('pano', 'face', 'prof')), None)
+        pick = 'io' if 'io' in ks else next((k for k in ks if k not in ('face', 'prof')), None)
         if pick:
             for t in 'ba':
                 (OUT/f'{cid}-{t}.webp').write_bytes((OUT/f'{cid}-{pick}-{t}.webp').read_bytes())

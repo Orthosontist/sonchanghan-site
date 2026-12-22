@@ -204,8 +204,9 @@
   ],
   "photos": [
    {
-    "k": "pano",
-    "label": "파노라마"
+    "k": "pz",
+    "label": "파노라마",
+    "full": "pano"
    },
    {
     "k": "uo",
@@ -322,12 +323,14 @@
   ],
   "photos": [
    {
-    "k": "pano",
-    "label": "파노라마"
+    "k": "pzr",
+    "label": "파노라마 · 우측",
+    "full": "pano"
    },
    {
-    "k": "lb",
-    "label": "좌측 측방"
+    "k": "pzl",
+    "label": "파노라마 · 좌측",
+    "full": "pano"
    }
   ]
  },
@@ -345,8 +348,9 @@
   ],
   "photos": [
    {
-    "k": "pano",
-    "label": "파노라마"
+    "k": "pz",
+    "label": "파노라마",
+    "full": "pano"
    },
    {
     "k": "lo",

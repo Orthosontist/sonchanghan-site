@@ -811,3 +811,10 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .cs-ba.cs-prof img{aspect-ratio:4/3}
 .cs-ba.cs-face img{aspect-ratio:3/2}
 .cs-ba.cs-pano{grid-template-columns:1fr!important}
+.cs-zoom{position:relative;cursor:zoom-in}
+.cs-zhint{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:999px;pointer-events:none}
+.cs-lb{border:0;padding:16px;border-radius:14px;max-width:min(96vw,1100px);width:100%;background:#fff}
+.cs-lb::backdrop{background:rgba(0,0,0,.7)}
+.cs-lb figure{margin:0 0 12px}.cs-lb img{width:100%;display:block;border-radius:8px}
+.cs-lb figcaption{font-size:13px;color:#5b6470;margin-top:4px}
+.cs-lbx{position:sticky;top:0;float:right;font-size:24px;line-height:1;border:0;background:#fff;cursor:pointer;padding:2px 8px}
