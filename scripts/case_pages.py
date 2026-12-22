@@ -15,10 +15,15 @@ def duration(row):
     return ((f'{y}년 ' if y else '') + (f'{mo}개월' if mo else '')).strip()
 
 LB = ('<dialog class="cs-lb" id="csLb"><button class="cs-lbx" aria-label="닫기">×</button>'
-      '<figure><img alt="치료 전 파노라마"><figcaption>치료 전</figcaption></figure><figure><img alt="치료 후 파노라마"><figcaption>치료 후</figcaption></figure></dialog>'
-      '<script>(()=>{const d=document.getElementById("csLb");if(!d)return;const im=d.querySelectorAll("img");'
-      'document.querySelectorAll(".cs-zoom").forEach(z=>z.addEventListener("click",()=>{const u=z.dataset.full.split("|");im[0].src=u[0];im[1].src=u[1];d.showModal()}));'
-      'd.addEventListener("click",e=>{if(e.target===d||e.target.closest(".cs-lbx"))d.close()})})()</script>')
+      '<figure><img alt="치료 전 파노라마 전체"><figcaption>치료 전</figcaption></figure><figure><img alt="치료 후 파노라마 전체"><figcaption>치료 후</figcaption></figure></dialog>')
+ASP = {'prof': '4/3'}
+
+def slider(b, a, alt='', asp='3/2', box_id='', lazy=True):
+    ld = ' loading="lazy"' if lazy else ''
+    return (f'<div class="bx"{f" id={chr(34)}{box_id}{chr(34)}" if box_id else ""} style="aspect-ratio:{asp}" role="slider" tabindex="0" '
+            f'aria-label="치료 전 · 후 비교 (좌우로 끌어서 보기)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">'
+            f'<img class="bx-a" src="{a}" alt="{E(alt)} 치료 후"{ld} decoding="async"><img class="bx-b" src="{b}" alt="{E(alt)} 치료 전"{ld} decoding="async">'
+            f'<span class="bx-line" aria-hidden="true"><span class="bx-h"></span></span><span class="bx-t is-b">치료 전</span><span class="bx-t is-a">치료 후</span></div>')
 
 def _pair(cid, b, a, cls=''):
     dt = SUMMARY.get(cid, {}).get('photo_dates') or ['', '']
@@ -33,18 +38,27 @@ def render(cid, tag, title, dur, url, out, summary=''):
     if d['extra']: rows.append(('추가 치료', d['extra']))
     dl = ''.join(f'<div class="cs-r"><dt>{k}</dt><dd>{E(v)}</dd></div>' for k, v in rows if v)
     photos = ''
-    for ph in d.get('photos', [{'k': 'io', 'label': '구내 정면'}]):
-        k = ph['k']
-        if not (ROOT/f'images/case-ba/{cid}-{k}-b.webp').exists(): continue
-        pair = _pair(cid, f'{k}-b', f'{k}-a', f' cs-{k}')
-        if ph.get('full'):
-            f = ph['full']
-            pair = pair.replace('<div class="cs-ba', f'<div data-full="/images/case-ba/{cid}-{f}-b.webp|/images/case-ba/{cid}-{f}-a.webp" class="cs-zoom cs-ba', 1)
-            pair = pair.replace('</div>', '<span class="cs-zhint">눌러서 전체 보기</span></div>', 1)
-        photos += f'<p class="cs-cap">{E(ph["label"])}</p>' + pair
+    phs = [ph for ph in d.get('photos', [{'k': 'io', 'label': '구내 정면'}]) if (ROOT/f'images/case-ba/{cid}-{ph["k"]}-b.webp').exists()]
+    if phs:
+        u = lambda k, t: f'/images/case-ba/{cid}-{k}-{t}.webp'
+        full = lambda ph: (u(ph['full'], 'b') + '|' + u(ph['full'], 'a')) if ph.get('full') else ''
+        p0 = phs[0]
+        dt = d.get('photo_dates') or ['', '']
+        when = f'<p class="cs-when">촬영 {dt[0]} – {dt[1]} · 손창한 대표원장 진료</p>' if dt[0] else ''
+        photos = when + slider(u(p0['k'], 'b'), u(p0['k'], 'a'), p0['label'], ASP.get(p0['k'], '3/2'), 'csBx', lazy=False)
+        if len(phs) > 1:
+            photos += '<div class="cs-tabs" role="tablist" data-for="csBx">' + ''.join(
+                f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}"{" class=on" if i == 0 else ""} data-b="{u(ph["k"], "b")}" data-a="{u(ph["k"], "a")}" data-asp="{ASP.get(ph["k"], "3/2")}" data-full="{full(ph)}">{E(ph["label"])}</button>'
+                for i, ph in enumerate(phs)) + '</div>'
+        if any(ph.get('full') for ph in phs):
+            photos += f'<button type="button" class="cs-full" data-full="{full(p0)}"{"" if p0.get("full") else " hidden"}>파노라마 전체 보기</button>' + LB
     if not photos: photos = '<div class="cs-nophoto">치료 전후 사진 준비 중</div>'
+    acc = ''
+    if d.get('dx_text'):
+        acc = (f'<details class="cs-acc"><summary>진단 내용 보기<i aria-hidden="true"></i></summary><div class="cs-acc-b">'
+               f'<h3>진단</h3><p>{E(d["dx_text"])}</p><h3>치료 계획</h3><p>{E(d["plan_text"])}</p></div></details>')
     content = (f'<article class="cs content-width"><p class="cs-tag">{E(tag)}</p><h1>{E(title)}</h1>{photos}'
-               f'<dl class="cs-dl">{dl}</dl>{LB if "cs-zoom" in photos else ""}<p class="cs-note">{NOTE}</p><a class="cs-back" href="/cases/">← 치료 증례 전체 보기</a></article>')
+               f'<dl class="cs-dl">{dl}</dl>{acc}<p class="cs-note">{NOTE}</p><a class="cs-back" href="/cases/">← 치료 증례 전체 보기</a></article><script src="/ba.js" defer></script>')
     desc = summary or f"{title} · {d['patient']} · {d['appliance']} · {dur}"
     data = {'@type': 'MedicalWebPage', 'name': title, 'url': S.BASE+url, 'description': desc, 'inLanguage': 'ko-KR',
             'about': {'@type': 'MedicalCondition', 'name': d['diagnosis']},
