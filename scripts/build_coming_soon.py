@@ -40,7 +40,7 @@ rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직
 </div><a class="rec-all" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a></section>''', 'html.parser'))
 
 # cases section: 6 picks from the built gallery, compare-by-drag cards
-CASE_PICKS = ['224491607359', '224379790553', '224512337746', '224406063417', '224342451500', '224348849201']
+CASE_PICKS = ['224449557010', '224420749586', '224406063417', '224363724085', '224512337746', '224491607359']
 _gal = BeautifulSoup((ROOT/'cases/index.html').read_text(), 'html.parser')
 _cards = ''.join(str(_gal.select_one(f'a.gal-item[href="/cases/{cid}/"]')) for cid in CASE_PICKS)
 _cases = BeautifulSoup(f'''<section class="mf-sec lc"><h2>치료 증례🦷</h2><p class="rec-lead">손창한 대표원장이 직접 진단 · 치료한 증례입니다.<br>사진을 좌우로 끌어 치료 전후를 비교해 보세요.</p>
