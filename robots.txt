@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://seoulclear-gm.com/sitemap.xml
