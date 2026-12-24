@@ -96,7 +96,6 @@ _hero = s.select_one('.mf-hero'); _dlg = s.select_one('#doc-modal')
 (_dlg or _hero).insert_after(_cases); _cases.insert_after(_rec); _rec.insert_after(_visit); _visit.insert_after(_tour)
 # visit: intro + hours as text; phone (개통 후 추가) / internal links dropped
 for el in s.select('.mf-hours'): el.decompose()
-_visit.select_one('h2').insert_after(BeautifulSoup(f'<p class="mf-intro">{INTRO_SHORT}</p>', 'html.parser'))
 _visit.select_one('.mf-visit-links').insert_after(BeautifulSoup('<h3 class="mf-hh">진료시간</h3><dl class="mf-hours">' + ''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d, h in HOURS) + '</dl>', 'html.parser'))
 _brand(s)
 for a in s.select('.mf-visit-links a'):
@@ -122,6 +121,8 @@ for a in ft.select(':scope > a'):
 for p in ft.select('p'):
     if '대표전화' in p.text: p.decompose()
 ft.select_one('strong').string = LEGAL_NAME
+# 공식 소개 문단: 하단 정식 명칭 바로 아래 (AI·검색이 치과 정보와 함께 읽도록)
+ft.select_one('strong').insert_after(BeautifulSoup(f'<p class="ft-intro">{INTRO_SHORT}</p>', 'html.parser'))
 _privacy_link(s)
 for a in s.select('a[href="/"]'): a['href'] = '/'
 
@@ -145,6 +146,7 @@ ld.string = _json.dumps({"@context":"https://schema.org","@type":"Dentist","name
   "founder":{"@type":"Person","name":"손창한","jobTitle":"치과교정과 전문의","url":"https://drsonchanghan.com/","sameAs":["https://blog.naver.com/ckdtgks"]}}, ensure_ascii=False)
 
 css = '''<style>
+.site-footer p.ft-intro{font-size:14px!important;line-height:1.7;color:#6b7782;margin:6px 0 10px;word-break:keep-all;max-width:560px}
 .mf-intro{font-size:var(--t4);line-height:1.75;color:#4a525c;margin:14px 0 0;word-break:keep-all}
 .mf-hh{font-size:var(--t3);font-weight:700;margin:28px 0 6px}
 .mf-visit .mf-hours{border:0;margin:0}.mf-visit .mf-hours div{border:0;padding:5px 0;grid-template-columns:104px 1fr;font-size:var(--t4)!important}
