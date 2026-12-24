@@ -141,6 +141,32 @@ css = '''<style>
 .cs-open-badge{display:none;font-size:var(--t5);font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}
 .mf-hero .mf-sub{margin-bottom:22px!important;word-break:keep-all!important;font-size:var(--t4)!important}
 .rec h2,.lc h2{margin-bottom:10px}
+.dm-more2{margin-top:28px}.dm-more2 summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:16px;font-weight:700;cursor:pointer;color:#1c2833}.dm-more2 summary::-webkit-details-marker{display:none}.dm-more2 summary i{position:relative;width:14px;height:14px}.dm-more2 summary i::before,.dm-more2 summary i::after{content:'';position:absolute;left:0;top:6px;width:14px;height:2px;background:#1c2833}.dm-more2 summary i::after{transform:rotate(90deg)}.dm-more2 .dm-sec{margin-top:8px}
+/* 시부이: 강조색은 카운트다운 하나에만 */
+.cb-branch{background:none!important;color:#6b747e!important;border:1px solid #d3d8dd!important}
+.lc-eyebrow{color:#6b747e!important}
+.mf-hero h1 strong{background:none!important;color:#13283a!important;padding:0!important;font-weight:800!important}
+.rec-c{background:#f4f6f8!important;color:#1c2833!important;box-shadow:none!important}
+.rec-c *{color:inherit!important}.rec-c .rec-k,.rec-c small{color:#8b939c!important}
+.rec-all,.mf-visit a{color:#1c2833!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c5cbd1}
+.pg-tr{background:#121a2299!important}
+.pg-steps li.done::before{background:#c9cfd5!important}
+.pg-steps li.on{color:#1c2833!important}
+.pg-steps li.on::before{background:#1c2833!important}
+.cs-open-badge{background:none!important;color:#6b747e!important;border:1px solid #d3d8dd}
+.mf-hero h1 strong{box-shadow:none!important}
+
+/* 시젠: 테두리·그림자 빼고 여백으로 구분 */
+.site-header{border-bottom:0!important;box-shadow:none!important}
+.cb-branch{border:0!important;padding-left:0!important}
+.cd{box-shadow:none!important}
+.mf-map,.location-map{border:0!important;box-shadow:none!important}
+html body footer.site-footer,html body .site-footer{border-top:0!important;background:#fff!important;background-image:none!important;margin-top:40px}
+.mf-sec,.rec,.mf-visit,.mf-tour,.lc{margin-top:28px!important}
+.rec-c+.rec-c{margin-top:14px!important}
+.lc-grid{gap:28px 14px!important}
+.cs-open-badge{border:0!important}
+
 .lc-eyebrow{display:inline-block;margin:0 0 10px;font-size:var(--t5);font-weight:700;color:#2f7290;letter-spacing:.02em}
 .lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:4px}
 @media(min-width:720px){.lc-grid{grid-template-columns:repeat(3,1fr);gap:24px 16px}}
@@ -203,6 +229,12 @@ for m in s.select('meta[name$=site-verification]'): m.decompose()
 s.head.append(BeautifulSoup(NAVER_VERIFY + GA, 'html.parser'))
 s.body.append(BeautifulSoup('''<script>(function(){var e=document.querySelector('.cd');if(!e)return;var t=new Date(e.dataset.open).getTime(),q=function(k){return e.querySelector('[data-k='+k+']')};function f(){var d=Math.max(0,t-Date.now()),s=Math.floor(d/1e3);q('d').textContent=Math.floor(s/86400);q('h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');q('m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');q('s').textContent=String(s%60).padStart(2,'0')}f();setInterval(f,1000)})();</script>''', 'html.parser'))
 
+# doctor modal: papers & talks folded (yugen)
+_secs = s.select('#doc-modal .dm-sec')
+if _secs:
+    _det = BeautifulSoup('<details class="dm-more2"><summary>논문 · 학회 발표 보기<i></i></summary></details>', 'html.parser').details
+    _secs[0].insert_before(_det)
+    for _x in _secs: _det.append(_x.extract())
 s.body.append(BeautifulSoup('<script src="/ba.js" defer></script>', 'html.parser'))
 html = str(s)
 html = re.sub(r'\s*<!--.*?-->', '', html, flags=re.S)
