@@ -12,13 +12,16 @@ NAV = [('/', '홈'), ('/doctor/', '의사'), ('/consultation/', '상담 일기')
 
 # Clinic opening facts shared by the homepage section and /opening/.
 OPENING_MONTH = '2027년 3월'
+CLINIC_URL = 'https://seoulclear-gm.com'
+CLINIC_NAME = '서울클리어치과교정과'
+CLINIC_LEGAL = '서울클리어치과교정과의원 광명점'
 OPENING_PLACE = '광명사거리역(7호선) 3번 출구 · 해솔빌딩 6층'
 # Change '현' to '전' when the fellowship ends (before the March 2027 opening).
 CAREER_LINE = '현 서울대학교치과병원 치과교정과 임상강사'
 OPENING_ADDRESS = '경기도 광명시 광명로 896, 해솔빌딩 6층'
 OPENING_WALK = '광명사거리역(7호선) 3번 출구에서 도보 1분'
 OPENING_MAP_QUERY = '광명로 896 해솔빌딩'
-OPENING_HOURS = [('월 · 수', '14:00 – 20:30 (야간진료)'), ('화 · 금', '10:00 – 19:00 (점심시간 13:00 – 14:00)'), ('토', '09:00 – 14:00 (점심시간 없음)'), ('휴진', '목요일 · 일요일 · 공휴일')]
+OPENING_HOURS = [('월 · 수', '14:00 – 21:00 (야간진료)'), ('화 · 금', '10:00 – 19:00 (점심시간 13:00 – 14:00)'), ('토', '09:00 – 14:30 (점심시간 없음)'), ('휴진', '목요일 · 일요일 · 공휴일')]
 CARE_AREAS = [
     ('6–12세', '소아 교정', '유치와 영구치가 섞여 있는 시기에 턱 성장 조절, 영구치가 나올 공간 확보, 구강 습관 개선을 위한 치료를 합니다. 검진 결과에 따라 바로 치료하거나 경과를 관찰합니다.'),
     ('12–19세', '청소년 교정', '영구치가 모두 난 뒤 치아 배열과 위아래 물림을 바로잡습니다. 발치 여부는 공간 부족량, 앞니 돌출 정도, 입술 위치를 보고 정합니다.'),
@@ -51,11 +54,11 @@ def navigation(active):
 
 
 def footer():
-    return '<footer class="site-footer"><div><strong>Dr. Son Chang Han</strong><p>교정과 전문의 손창한의 진료 철학과 기록</p><p class="footer-opening">'+OPENING_MONTH+' 광명사거리역 3번 출구 개원 예정 · <a href="/opening/">개원 안내</a></p></div><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="/admin/" rel="nofollow">관리자</a></footer>'
+    return '<footer class="site-footer"><div><strong>Dr. Son Chang Han</strong><p>교정과 전문의 손창한의 진료 철학과 기록</p><p class="footer-opening">2027년 3월 8일 광명사거리역 3번 출구 '+CLINIC_NAME+' 개원 · <a href="'+CLINIC_URL+'" target="_blank" rel="noopener">치과 홈페이지 →</a></p></div><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="/admin/" rel="nofollow">관리자</a></footer>'
 
 
 def person():
-    return {'@type':'Person','@id':BASE+'/#author','name':'손창한','alternateName':'Son Chang Han','url':BASE+'/doctor/','jobTitle':'치과교정과 전문의 · 서울대학교치과병원 임상강사','sameAs':['https://blog.naver.com/ckdtgks'],'worksFor':{'@type':'Organization','name':'서울대학교치과병원'}}
+    return {'@type':'Person','@id':BASE+'/#author','name':'손창한','alternateName':'Son Chang Han','url':BASE+'/doctor/','jobTitle':'치과교정과 전문의 · 서울대학교치과병원 임상강사','sameAs':['https://blog.naver.com/ckdtgks'],'worksFor':[{'@type':'Organization','name':'서울대학교치과병원'},{'@type':'Dentist','name':CLINIC_LEGAL,'alternateName':CLINIC_NAME,'url':CLINIC_URL+'/'}]}
 
 
 def page(path, title, description, content, data):
@@ -160,7 +163,7 @@ def archive(kind, rows, case_titles, page_number=1):
 
 
 def home(consultations, cases, case_titles):
-    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">'''+OPENING_MONTH+''' 개원 예정</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br>광명사거리에서 이어갑니다.</h1><p class="hero-career">교정과 전문의 손창한 · '''+CAREER_LINE+'''</p><p class="lead">대학병원에서 하던 대로 진단에 충분한 시간을 들이고, <br>치료 계획은 설명을 들으신 뒤 함께 정합니다. <br>상담부터 유지관리까지 직접 진료합니다.</p><p class="hero-location">'''+OPENING_ADDRESS+'''</p><div class="hero-actions"><a class="primary-link" href="/opening/">개원 안내</a><a class="secondary-link" href="/doctor/">의사 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구 도보 1분</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
+    content = '''<section class="home-hero"><div class="content-width hero-layout"><div class="hero-copy"><p class="eyebrow hero-eyebrow">2027년 3월 8일 개원 · '''+CLINIC_NAME+'''</p><h1 class="opening-hero-title"><strong>서울대학교치과병원 교정과</strong>에서 하던 진료,<br>광명사거리에서 이어갑니다.</h1><p class="hero-career">교정과 전문의 손창한 · '''+CAREER_LINE+'''</p><p class="lead">대학병원에서 하던 대로 진단에 충분한 시간을 들이고, <br>치료 계획은 설명을 들으신 뒤 함께 정합니다. <br>상담부터 유지관리까지 직접 진료합니다.</p><p class="hero-location">'''+OPENING_ADDRESS+'''</p><div class="hero-actions"><a class="primary-link" href="'''+CLINIC_URL+'''" target="_blank" rel="noopener">치과 홈페이지</a><a class="secondary-link" href="/doctor/">의사 소개</a></div></div><div class="hero-portrait"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></div></div><div class="hero-bar"><div class="content-width hero-bar-grid"><div><small>개원</small><strong>'''+OPENING_MONTH+''' 예정</strong></div><div><small>위치</small><strong>광명사거리역 3번 출구 도보 1분</strong></div><div><small>진료 시간 (예정)</small><strong>월·수 야간진료 · 토요일 진료</strong></div><a class="read-link" href="/opening/#hours">진료 시간 자세히 →</a></div></div></section>'''+''''''
     from case_duration import markup as _dur
     cards = ''.join(f'<a class="big-case" href="/{E(row["path"])}"><span class="big-case-no">{i:02}</span><h3>{E(row["title"])}</h3>{_dur(row)}<span class="big-case-go">증례 보기 →</span></a>' for i, row in enumerate(cases[:3], 1))
     rows = ''.join(f'<li><a href="/{E(r["path"])}"><span class="big-list-title">{E(r["title"])}</span><time datetime="{E(r["date"])}">{E(r["date"][:10].replace("-", "."))}</time></a></li>' for r in consultations[:4])
@@ -180,8 +183,8 @@ def location_block(heading_tag='h2'):
 def opening():
     hours = '<br>'.join(f'<span class="hours-day">{d}</span> {h}' for d, h in OPENING_HOURS)
     areas = ''.join(f'<div><span>{a}</span><h3>{t}</h3><p>{d}</p></div>' for a, t, d in CARE_AREAS)
-    content = f'''<section class="gal-head"><div class="content-width"><h1>개원 안내</h1><p>{OPENING_MONTH}, 광명사거리역 3번 출구 앞에 교정 진료만 하는 치과를 엽니다. 교정과 전문의 손창한이 직접 진료합니다.</p></div></section><section class="content-width credentials-section opening-facts-section doc-page"><h2 class="big-heading">진료 안내</h2><dl class="profile-facts"><div><dt>개원</dt><dd>{OPENING_MONTH} 개원 예정</dd></div><div><dt>위치</dt><dd>{OPENING_ADDRESS}<br>{OPENING_WALK}</dd></div><div><dt>진료</dt><dd>치과교정과 전문의 손창한 원장 직접 진료</dd></div><div id="hours"><dt>진료 시간 (예정)</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>예약 방법과 전화번호는 개원 전에 이 페이지에서 안내해 드리겠습니다.</dd></div></dl></section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width care-areas doc-page" id="care"><h2 class="big-heading">진료 분야</h2><p class="care-areas-lead">교정 진료만 합니다.</p><div class="care-grid">{areas}</div></section><section class="principles doc-page"><div class="content-width"><h2 class="big-heading">진료 방식</h2><div class="principle-grid"><div><span>01</span><h3>치료 전 설명</h3><p>치료를 시작하기 전에 진단 결과, 치료 방법, 예상 기간과 비용, 부작용 가능성을 설명합니다.</p></div><div><span>02</span><h3>치료 계획 결정</h3><p>발치와 비발치처럼 선택지가 있으면 각 치료 계획을 비교해 설명하고, 환자와 상의해 정합니다.</p></div><div><span>03</span><h3>유지관리</h3><p>장치를 뗀 뒤에도 정기적으로 내원해 유지장치와 치열 상태를 확인합니다.</p></div></div></div></section><section class="content-width opening-note"><p class="case-note">개원 일정과 세부 정보는 준비 상황에 따라 바뀔 수 있으며, 확정되는 대로 이 페이지에 안내하겠습니다.</p></section>'''
-    return page('/opening/','개원 안내',f'교정과 전문의 손창한, {OPENING_MONTH} 광명사거리역 3번 출구 앞 교정 전문 치과 개원 예정. 위치와 진료 안내.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'개원 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
+    content = f'''<section class="gal-head"><div class="content-width"><h1>개원 안내</h1><p>2027년 3월 8일, 광명사거리역 3번 출구 앞 해솔빌딩 6층에 {CLINIC_LEGAL}을 엽니다. 치과교정과 전문의 손창한이 직접 진료합니다. 치아교정을 중심으로 스케일링·구강검진 등 기본 진료도 함께 합니다. <a href="{CLINIC_URL}" target="_blank" rel="noopener">치과 홈페이지 →</a></p></div></section><section class="content-width credentials-section opening-facts-section doc-page"><h2 class="big-heading">진료 안내</h2><dl class="profile-facts"><div><dt>개원</dt><dd>2027년 3월 8일 개원 예정</dd></div><div><dt>위치</dt><dd>{OPENING_ADDRESS}<br>{OPENING_WALK}</dd></div><div><dt>진료</dt><dd>치과교정과 전문의 손창한 원장 직접 진료</dd></div><div id="hours"><dt>진료 시간 (예정)</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>예약 방법과 전화번호는 개원 전에 이 페이지에서 안내해 드리겠습니다.</dd></div></dl></section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width care-areas doc-page" id="care"><h2 class="big-heading">진료 분야</h2><p class="care-areas-lead">교정 진료만 합니다.</p><div class="care-grid">{areas}</div></section><section class="principles doc-page"><div class="content-width"><h2 class="big-heading">진료 방식</h2><div class="principle-grid"><div><span>01</span><h3>치료 전 설명</h3><p>치료를 시작하기 전에 진단 결과, 치료 방법, 예상 기간과 비용, 부작용 가능성을 설명합니다.</p></div><div><span>02</span><h3>치료 계획 결정</h3><p>발치와 비발치처럼 선택지가 있으면 각 치료 계획을 비교해 설명하고, 환자와 상의해 정합니다.</p></div><div><span>03</span><h3>유지관리</h3><p>장치를 뗀 뒤에도 정기적으로 내원해 유지장치와 치열 상태를 확인합니다.</p></div></div></div></section><section class="content-width opening-note"><p class="case-note">개원 일정과 세부 정보는 준비 상황에 따라 바뀔 수 있으며, 확정되는 대로 이 페이지에 안내하겠습니다.</p></section>'''
+    return page('/opening/','개원 안내',f'교정과 전문의 손창한, 2027년 3월 8일 광명사거리역 3번 출구 앞 {CLINIC_NAME} 개원. 위치와 진료 안내.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'개원 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
 
 
 def doctor():
