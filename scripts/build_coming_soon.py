@@ -295,6 +295,11 @@ for rel, page in case_pages.items():
     (OUT/rel).parent.mkdir(parents=True, exist_ok=True); (OUT/rel).write_text(page)
 shutil.copy(ROOT/'ba.js', OUT/'ba.js')
 urls = ['/'] + ['/' + r[:-len('index.html')] for r in case_pages]
+import hashlib as _hl
+CSS_VER = _hl.md5((ROOT/'site.css').read_bytes() + (ROOT/'ba.js').read_bytes()).hexdigest()[:8]
+for _f in OUT.rglob('*.html'):
+    _t = _f.read_text(); _t2 = _t.replace('href="/site.css"', f'href="/site.css?v={CSS_VER}"').replace('src="/ba.js"', f'src="/ba.js?v={CSS_VER}"')
+    if _t2 != _t: _f.write_text(_t2)
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{LIVE}{u}</loc></url>' for u in urls) + '</urlset>')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {LIVE}/sitemap.xml\n')
 shutil.copy(ROOT/'site.css', OUT/'site.css')
