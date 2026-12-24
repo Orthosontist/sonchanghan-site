@@ -66,7 +66,7 @@ def navigation(active):
 
 
 def footer():
-    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어 교정치과 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/about/">치과 기본 정보</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
+    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어치과 치아교정 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/about/">치과 기본 정보</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
 
 
 def person():
@@ -318,7 +318,7 @@ def about(n_consult, n_case):
         ('논문', f'<ul class="fx-papers">{papers}</ul>'),
         ('학회 활동', '대한치과교정학회 교육위원회 위원, 임상저널편집위원회 위원, 정회원<br><br>APOC 2026(15th Asian Pacific Orthodontic Congress, 싱가포르) Scientific Poster Competition 결선 진출 — <cite>Non-surgical Orthodontic Treatment of Open Bite Using Two Types of Absolute Anchorage: A Case Report</cite><br><br>2024 TAO APOC Taipei(제37회 대만교정학회 연차대회·제14회 APOC, 2024.12.03–05) 전자포스터 R007 발표 — <cite>Differences in Bone Mineral Density at Buccal Interradicular Sites: A Quantitative Computed Tomography Study</cite>'),
         ('진단 장비', '저선량 CT — RAYQuantum SC 5D (촬영 범위 16×10cm, 세팔로 겸용)<br>구강 스캐너 — iTero Lumina<br>측면 두부 방사선 AI 계측 — WebCeph<br>골연령 분석 — VUNO Med-BoneAge'),
-        ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어 교정치과 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
+        ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어치과 치아교정 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
         ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">교정 고민</a>'),
         ('연락처', f'{LEGAL_NAME} · 대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
     ]
@@ -333,7 +333,7 @@ def about(n_consult, n_case):
               'subjectOf': [{'@type': 'ScholarlyArticle', 'headline': p[2], 'isPartOf': p[3], 'datePublished': p[4], 'url': p[5]} for p in PAPERS]}
     clinic = {'@type': 'Dentist', 'name': SITE_NAME, 'url': BASE + '/', 'telephone': CLINIC_PHONE, 'medicalSpecialty': 'Orthodontic',
               'address': {'@type': 'PostalAddress', 'streetAddress': '광명로 896, 해솔빌딩 6층', 'addressLocality': '광명시', 'addressRegion': '경기도', 'addressCountry': 'KR'},
-              'founder': {'@id': BASE + '/#author'}, 'parentOrganization': {'@type': 'Organization', 'name': '서울클리어 교정치과 네트워크', 'url': 'https://seoulclear.com'}}
+              'founder': {'@id': BASE + '/#author'}, 'parentOrganization': {'@type': 'Organization', 'name': '서울클리어치과 치아교정 네트워크', 'url': 'https://seoulclear.com'}}
     data = {'@type': 'AboutPage', 'url': BASE + '/about/', 'name': '치과 기본 정보', 'inLanguage': 'ko-KR', 'dateModified': '2026-12-21', 'mainEntity': [clinic, person]}
     return page('/about/', '치과 기본 정보', f'{SITE_NAME} 위치, 개원, 진료시간과 대표원장 손창한의 자격·논문·학회 활동을 {FACTS_AS_OF} 기준으로 정리했습니다.', content, data)
 
