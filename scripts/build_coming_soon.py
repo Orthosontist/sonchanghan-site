@@ -97,6 +97,14 @@ _hero = s.select_one('.mf-hero'); _dlg = s.select_one('#doc-modal')
 # visit: intro + hours as text; phone (개통 후 추가) / internal links dropped
 for el in s.select('.mf-hours'): el.decompose()
 _visit.select_one('.mf-visit-links').insert_after(BeautifulSoup('<h3 class="mf-hh">진료시간</h3><dl class="mf-hours">' + ''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d, h in HOURS) + '</dl>', 'html.parser'))
+# 대중교통 (2026-12-24 카카오맵 정류장 기준, 개원 직전 재확인)
+TRANSIT = [('지하철', '7호선 광명사거리역 3번 출구 (철산역에서 한 정거장)'),
+           ('하안동·소하동', '2 · 22 · 101번'),
+           ('개봉역', '1 · 11 · 22 · 39번'),
+           ('목동·오목교', '6637 · 6638번'),
+           ('여의도', '11-1 · 301 · 320 · 530번')]
+TRANSIT_NOTE = '버스는 광명시장, 한진아파트, 광명사거리역 1번·8번출구 정류장에서 내리시면 됩니다.'
+_visit.select_one('.mf-visit-links').insert_after(BeautifulSoup('<h3 class="mf-hh">대중교통</h3><dl class="mf-hours mf-transit">' + ''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d, h in TRANSIT) + f'</dl><p class="mf-tnote">{TRANSIT_NOTE}</p>', 'html.parser'))
 _brand(s)
 for a in s.select('.mf-visit-links a'):
     if not a['href'].startswith('https://map.naver'): a.decompose()
@@ -148,6 +156,7 @@ ld.string = _json.dumps({"@context":"https://schema.org","@type":"Dentist","name
 css = '''<style>
 .site-footer p.ft-intro{font-size:14px!important;line-height:1.7;color:#6b7782;margin:6px 0 10px;word-break:keep-all;max-width:560px}
 .mf-intro{font-size:var(--t4);line-height:1.75;color:#4a525c;margin:14px 0 0;word-break:keep-all}
+.mf-transit div{grid-template-columns:120px 1fr!important}.mf-tnote{font-size:var(--t5);color:#6b7782;margin:6px 0 0;word-break:keep-all}
 .mf-hh{font-size:var(--t3);font-weight:700;margin:28px 0 6px}
 .mf-visit .mf-hours{border:0;margin:0}.mf-visit .mf-hours div{border:0;padding:5px 0;grid-template-columns:104px 1fr;font-size:var(--t4)!important}
 .dm-site{margin:20px 0 0;font-size:16px}.dm-site a{color:#1c2833;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c5cbd1}
