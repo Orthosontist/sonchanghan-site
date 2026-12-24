@@ -11,6 +11,14 @@ OUT = Path(sys.argv[1])
 OPEN_AT = '2027-03-08T09:00:00+09:00'   # 개원 일시 (확정되면 수정)
 OPEN_LABEL = '3월 8일 개원'
 PERSONAL = 'https://drsonchanghan.com'
+NAME = '서울클리어치과교정과'               # 본문·제목 표기
+LEGAL_NAME = '서울클리어치과교정과의원 광명점'  # 사업자 정식 명칭 (하단·개인정보처리방침)
+INTRO_SHORT = f'{NAME}는 교정 진료 치과입니다. 치과교정과 전문의 손창한 원장이 브라켓교정과 투명교정을 진료합니다.'
+INTRO = f'{NAME}는 광명사거리역 3번 출구에서 도보 1분 거리에 있는 교정 진료 치과입니다. 치과교정과 전문의 손창한 원장이 브라켓교정과 투명교정을 진료합니다. 2027년 3월 8일 개원 예정입니다.'
+HOURS = [('월·수', '14:00–21:00'), ('화·금', '10:00–19:00 (점심 13:00–14:00)'), ('토', '09:00–14:30'), ('목·일·공휴일', '휴무')]
+def _brand(doc):
+    for a in doc.select('.clinic-brand'): a['aria-label'] = NAME + ' 홈'
+    for i in doc.select('.cb-logo'): i['alt'] = NAME
 BLOG = 'https://blog.naver.com/ckdtgks'
 # 네이버 블로그 카테고리 주소
 CAT_CONSULT = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=15'
@@ -84,8 +92,11 @@ _mf = s.select_one('.mf'); _rec = s.select_one('.rec'); _visit = s.select_one('.
 for el in (_rec, _visit, _tour): el.extract()
 _hero = s.select_one('.mf-hero'); _dlg = s.select_one('#doc-modal')
 (_dlg or _hero).insert_after(_cases); _cases.insert_after(_rec); _rec.insert_after(_visit); _visit.insert_after(_tour)
-# visit: drop hours / phone / internal links
+# visit: intro + hours as text; phone (개통 후 추가) / internal links dropped
 for el in s.select('.mf-hours'): el.decompose()
+_visit.select_one('h2').insert_after(BeautifulSoup(f'<p class="mf-intro">{INTRO_SHORT}</p>', 'html.parser'))
+_visit.select_one('.mf-visit-links').insert_after(BeautifulSoup('<h3 class="mf-hh">진료시간</h3><dl class="mf-hours">' + ''.join(f'<div><dt>{d}</dt><dd>{h}</dd></div>' for d, h in HOURS) + '</dl>', 'html.parser'))
+_brand(s)
 for a in s.select('.mf-visit-links a'):
     if not a['href'].startswith('https://map.naver'): a.decompose()
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -108,20 +119,20 @@ for a in ft.select(':scope > a'):
     if a['href'].startswith('/'): a.decompose()
 for p in ft.select('p'):
     if '대표전화' in p.text: p.decompose()
-ft.select_one('strong').string = '서울클리어치과교정과의원'
+ft.select_one('strong').string = LEGAL_NAME
 _privacy_link(s)
 for a in s.select('a[href="/"]'): a['href'] = '/'
 
 # meta
 s.title.string = '광명 교정치과 서울클리어치과교정과 · 2027년 3월 8일 개원'
-for m in s.select('meta[name=description], meta[property="og:description"]'): m['content'] = '광명사거리역 3번 출구 해솔빌딩 6층. 치과교정과 전문의 손창한 대표원장이 진료하는 교정치과입니다. 2027년 3월 8일 개원합니다.'
+for m in s.select('meta[name=description], meta[property="og:description"]'): m['content'] = INTRO
 for m in s.select('link[rel=canonical]'): m['href'] = 'https://seoulclear-gm.com/'
 for m in s.select('meta[property="og:url"]'): m['content'] = 'https://seoulclear-gm.com/'
 for m in s.select('meta[property="og:title"]'): m['content'] = s.title.string
 ld = s.select_one('script[type="application/ld+json"]')
 import json as _json
-ld.string = _json.dumps({"@context":"https://schema.org","@type":"Dentist","name":"서울클리어치과교정과의원","alternateName":["서울클리어치과교정과 광명점","광명 교정치과 서울클리어"],
-  "description":"광명사거리역 3번 출구 해솔빌딩 6층. 치과교정과 전문의 손창한 대표원장이 진료하는 교정치과. 2027년 3월 8일 개원.",
+ld.string = _json.dumps({"@context":"https://schema.org","@type":"Dentist","name":LEGAL_NAME,"alternateName":[NAME],
+  "description":INTRO,
   "url":"https://seoulclear-gm.com/","image":"https://seoulclear-gm.com/images/interior-01.webp","telephone":"+82-2-2612-2828",
   "medicalSpecialty":"Orthodontic","areaServed":{"@type":"City","name":"광명시"},
   "hasMap":"https://map.naver.com/p/search/광명로%20896%20해솔빌딩",
@@ -132,6 +143,10 @@ ld.string = _json.dumps({"@context":"https://schema.org","@type":"Dentist","name
   "founder":{"@type":"Person","name":"손창한","jobTitle":"치과교정과 전문의","url":"https://drsonchanghan.com/","sameAs":["https://blog.naver.com/ckdtgks"]}}, ensure_ascii=False)
 
 css = '''<style>
+.mf-intro{font-size:var(--t4);line-height:1.75;color:#4a525c;margin:14px 0 0;word-break:keep-all}
+.mf-hh{font-size:var(--t3);font-weight:700;margin:28px 0 6px}
+.mf-visit .mf-hours{border:0;margin:0}.mf-visit .mf-hours div{border:0;padding:5px 0;grid-template-columns:104px 1fr;font-size:var(--t4)!important}
+.dm-site{margin:20px 0 0;font-size:16px}.dm-site a{color:#1c2833;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c5cbd1}
 :root{--t1:36px;--t2:28px;--t3:18px;--t4:16px;--t5:13px}
 @media(min-width:520px){.cs-open-badge{display:inline-block}}
 @media(min-width:720px){:root{--t1:46px;--t2:32px;--t3:19px;--t4:16px;--t5:13px}}
@@ -238,6 +253,7 @@ if _secs:
     _det = BeautifulSoup('<details class="dm-more2"><summary>논문 · 학회 발표 보기<i></i></summary></details>', 'html.parser').details
     _secs[0].insert_before(_det)
     for _x in _secs: _det.append(_x.extract())
+s.select_one('#doc-modal .dm-body').append(BeautifulSoup(f'<p class="dm-site"><a href="{PERSONAL}/" target="_blank" rel="noopener">손창한 원장 홈페이지 →</a></p>', 'html.parser'))
 s.body.append(BeautifulSoup('<script src="/ba.js" defer></script>', 'html.parser'))
 html = str(s)
 html = re.sub(r'\s*<!--.*?-->', '', html, flags=re.S)
@@ -255,19 +271,20 @@ def clean_page(path):
         if a['href'].startswith('/'): a.decompose()
     for q in f.select('p'):
         if '대표전화' in q.text: q.decompose()
-    f.select_one('strong').string = '서울클리어치과교정과의원'
+    f.select_one('strong').string = LEGAL_NAME
+    _brand(p)
     p.head.append(BeautifulSoup('<style>.site-header .site-header-inner{display:flex!important;padding-bottom:12px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}.cs-open-badge{display:none;font-size:13px;font-weight:700;color:#2f7290;background:#e3eff4;padding:6px 12px;border-radius:99px;white-space:nowrap}@media(min-width:520px){.cs-open-badge{display:inline-block}}</style>', 'html.parser'))
     for m in p.select('meta[name$=site-verification]'): m.decompose()
     p.head.append(BeautifulSoup(NAVER_VERIFY + GA, 'html.parser'))
     _privacy_link(p)
     if p.title and p.title.string:
-        p.title.string = p.title.string.replace(' | 서울클리어치과교정과 광명점', ' · 광명 교정치과 서울클리어')
+        p.title.string = p.title.string.replace(' | 서울클리어치과교정과 광명점', ' · 광명 교정치과 ' + NAME)
         for m in p.select('meta[property="og:title"]'): m['content'] = p.title.string
     out = str(p).replace(PERSONAL, LIVE)
     return re.sub(r'\s*<!--.*?-->', '', out, flags=re.S)
 case_pages = {'cases/index.html': clean_page(ROOT/'cases/index.html')}
 PRIVACY = '''<article class="cs content-width pv-doc"><h1>개인정보처리방침</h1>
-<p>서울클리어치과교정과의원(이하 "치과")은 이 홈페이지에서 이름, 연락처 등 개인을 직접 알아볼 수 있는 정보를 입력받지 않습니다. 다만 홈페이지 이용 현황을 파악하기 위해 아래와 같이 방문 기록을 자동으로 수집합니다.</p>
+<p>서울클리어치과교정과의원 광명점(이하 "치과")은 이 홈페이지에서 이름, 연락처 등 개인을 직접 알아볼 수 있는 정보를 입력받지 않습니다. 다만 홈페이지 이용 현황을 파악하기 위해 아래와 같이 방문 기록을 자동으로 수집합니다.</p>
 <h2>1. 자동으로 수집하는 정보</h2><p>방문 일시, 방문한 페이지와 누른 링크, 유입 경로(검색어·이전 사이트), 브라우저와 기기 종류, 대략적인 지역(시·도 수준), 쿠키 식별값</p>
 <h2>2. 수집 방법과 이용 목적</h2><p>Google LLC가 제공하는 웹 분석 도구 Google Analytics를 통해 수집하며, 방문자 수와 많이 보는 콘텐츠를 파악해 홈페이지를 개선하는 데에만 이용합니다. 수집된 정보로 특정 개인을 식별하지 않습니다.</p>
 <h2>3. 보유 기간</h2><p>Google Analytics에 수집일로부터 14개월 동안 보관된 뒤 자동 삭제됩니다.</p>
@@ -278,7 +295,7 @@ PRIVACY = '''<article class="cs content-width pv-doc"><h1>개인정보처리방�
 _pv = BeautifulSoup(case_pages['cases/index.html'], 'html.parser')
 _pv.select_one('main').clear(); _pv.select_one('main').append(BeautifulSoup(PRIVACY, 'html.parser'))
 for sc in _pv.select('main ~ script, script[src="/ba.js"]'): sc.decompose()
-_pv.title.string = '개인정보처리방침 · 서울클리어치과교정과의원'
+_pv.title.string = '개인정보처리방침 · ' + LEGAL_NAME
 for m in _pv.select('link[rel=canonical]'): m['href'] = LIVE + '/privacy/'
 for m in _pv.select('meta[name=description], meta[property^="og:"], script[type="application/ld+json"]'): m.decompose()
 _pv.head.append(BeautifulSoup('<style>.pv-doc{padding-top:32px;padding-bottom:56px;max-width:760px}.pv-doc h1{font-size:28px;margin:0 0 16px}.pv-doc h2{font-size:17px;margin:28px 0 6px}.pv-doc p{font-size:15px;line-height:1.75;color:#3a424c;margin:0;word-break:keep-all}.pv-doc a{color:#2f7290}</style>', 'html.parser'))
