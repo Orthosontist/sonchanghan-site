@@ -848,3 +848,24 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .cs-acc p{margin:0;font-size:16px;line-height:1.65}
 .gal-img .bx-t{top:7px;font-size:11px;padding:3px 7px}.gal-img .bx-t.is-b{left:7px}.gal-img .bx-t.is-a{right:7px}
 .gal-img .bx-h{width:28px;height:28px;margin:-14px 0 0 -14px}.gal-img .bx-h::before{left:3px}.gal-img .bx-h::after{right:3px}
+/* credentials block (doctor modal / doctor page) */
+.cred{margin:6px 0 0}
+.cred-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.cred-name h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0;font-size:16px;font-weight:500;color:#4a535d;letter-spacing:-.01em}
+.cred-name h2 b{font-size:28px;font-weight:800;color:#13283a;letter-spacing:.06em;margin-right:2px}
+.cred-name h2 .cr-sep{color:#b9c0c7}
+.cred-en{margin:6px 0 0;font-size:13px;color:#6b747e;letter-spacing:.01em}
+.cred-badge{display:flex;align-items:center;gap:4px;color:#8a7346;text-align:center}
+.cred-badge img{width:22px;height:44px}.cred-badge img.r{transform:scaleX(-1)}
+.cred-badge small{display:block;font-size:11px;color:#6b5a36;line-height:1.3}.cred-badge b{display:block;font-size:16px;font-weight:800;color:#9a7f45;letter-spacing:.04em}
+.cred-main{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cred-main li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#1c2833;line-height:1.45;word-break:keep-all}
+.cred-main img{width:26px;height:26px;flex:none;object-fit:contain}
+.cred-sub{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid #e6e9ec;display:grid;gap:7px}
+.cred-sub li{font-size:14px;color:#4f5862;line-height:1.55;padding-left:12px;position:relative;word-break:keep-all}
+.cred-sub li::before{content:"-";position:absolute;left:0;color:#9aa2ab}
+@media(min-width:720px){.cred-name h2 b{font-size:32px}.cred-badge img{width:26px;height:52px}.cred-badge b{font-size:18px}.cred-badge small{font-size:12px}}
+.cred .cred-name h2{font-size:15px!important;line-height:1.3!important;margin:0!important;gap:4px 8px!important}
+.cred .cred-name h2 span{font-size:15px!important;font-weight:500!important}
+.cred .cred-name h2 b{font-size:28px!important;font-weight:800!important;line-height:1.1!important;display:inline!important}
+@media(min-width:720px){.cred .cred-name h2,.cred .cred-name h2 span{font-size:16px!important}.cred .cred-name h2 b{font-size:32px!important}}

@@ -23,7 +23,7 @@ for name in paths:
             target=ROOT/unquote(url.path.lstrip('/')) if url.path.startswith('/') else path.parent/unquote(url.path)
             if target.is_dir():target=target/'index.html'
             if not target.is_file():errors.append((name,'missing '+value));continue
-            if tag=='img':
+            if tag=='img' and not target.suffix=='.svg':
                 with Image.open(target) as image:image.verify()
                 images+=1
 for row in rows:
