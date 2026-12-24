@@ -16,6 +16,10 @@ OPENING_PLACE = '광명사거리역(7호선) 3번 출구 · 해솔빌딩 6층'
 # Change '현' to '전' when the fellowship ends (before the March 2027 opening).
 CAREER_LINE = '현 서울대학교치과병원 치과교정과 임상강사'
 SITE_NAME = '서울클리어치과교정과 광명점'
+LEGAL_NAME = '서울클리어치과교정과의원 광명점'  # 사업자 정식 명칭
+PARKING = '건물 지하 주차장(자주식 · 기계식) 무료'
+# 공식 소개 한 문단 (개원 안내 페이지와 동일, 개원 후 마지막 문장 삭제)
+INTRO_OFFICIAL = '서울클리어치과교정과의원 광명점은 광명사거리역 3번 출구 앞 해솔빌딩 6층에 있는 교정치과입니다. 서울대학교치과병원에서 수련한 치과교정과 전문의 손창한 대표원장이 성장기 아이부터 성인까지 치아교정을 진료하고, 스케일링·구강검진 등 기본 진료도 함께 합니다. 2027년 3월 8일 개원합니다.'
 CLINIC_PHONE = '02-2612-2828'
 CLINIC_FAX = '02-2612-2829'
 NAVER_BOOKING = '#'  # 네이버 예약 링크 (개원 시 입력)
@@ -26,10 +30,12 @@ OPENING_WALK = '광명사거리역(7호선) 3번 출구에서 도보 1분'
 OPENING_MAP_QUERY = '광명로 896 해솔빌딩'
 OPENING_HOURS = [('월 · 수', '14:00 – 21:00 (야간진료)'), ('화 · 금', '10:00 – 19:00 (점심시간 13:00 – 14:00)'), ('토', '09:00 – 14:30 (점심시간 없음)'), ('휴진', '목요일 · 일요일 · 공휴일')]
 CARE_AREAS = [
-    ('6–12세', '소아 교정', '턱 성장 조절, 영구치 나올 공간 확보'),
+    ('6–12세', '성장기 교정', '턱 성장 조절, 영구치 나올 공간 확보'),
     ('12–19세', '청소년 교정', '치아 배열과 위아래 물림'),
-    ('20세 이상', '성인 교정 · 재교정', '잇몸과 뼈 상태 확인 후 전체 · 부분 교정'),
-    ('전 연령', '투명 · 심미 교정', '투명교정, 세라믹 · 설측 장치'),
+    ('20세 이상', '성인 · 시니어 교정', '잇몸과 뼈 상태 확인 후 전체 · 부분 교정, 재교정'),
+    ('전 연령', '브라켓 · 투명교정', '브라켓 교정, 투명교정(인비절라인 등)'),
+    ('성인', '수술 · 비수술 교정', '원인이 턱뼈인지 치아인지 진단 후 결정'),
+    ('전 연령', '기본 진료', '스케일링, 구강검진, 미백, 턱관절 치료, 간단한 충치 치료, 실런트'),
 ]
 # Kakao Map embed ('지도 퍼가기') for 광명로 896, labelled 해솔빌딩 6층. Regenerate on map.kakao.com if the location changes.
 KAKAO_MAP = {'timestamp': '1796307885299', 'key': '648zypwyhvb'}
@@ -272,7 +278,7 @@ def opening():
         return f'<div class="hr-row{b}"><span class="hr-d">{d}</span><span class="hr-t">{t}' + (f'<small>{note}</small>' if note else '') + '</span></div>'
     hours = '<div class="hrs">' + ''.join(_hr(d, h) for d, h in OPENING_HOURS) + '</div>'
     areas = ''.join(f'<div><span>{a}</span><h3>{t}</h3><p>{d}</p></div>' for a, t, d in CARE_AREAS)
-    content = f'''<section class="gal-head"><div class="content-width"><h1>진료 안내</h1><p>진료 시간, 오시는 길, 첫 방문 순서와 진단 장비를 안내합니다.</p></div></section><section class="content-width credentials-section opening-facts-section doc-page" id="hours"><h2 class="big-heading">진료 시간</h2><dl class="profile-facts"><div><dt>진료 시간</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>전화 {CLINIC_PHONE} · <a href="{NAVER_BOOKING}">네이버 예약</a></dd></div><div><dt>주차</dt><dd>[주차 안내]</dd></div></dl></section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width big-section doc-page" id="first-visit">{first_visit()}</section>{equipment_block()}<section class="content-width care-areas doc-page big-section-last" id="care"><h2 class="big-heading">진료 분야</h2><div class="care-grid">{areas}</div></section>'''
+    content = f'''<section class="gal-head"><div class="content-width"><h1>진료 안내</h1><p>진료 시간, 오시는 길, 첫 방문 순서와 진단 장비를 안내합니다.</p></div></section><section class="content-width credentials-section opening-facts-section doc-page" id="hours"><h2 class="big-heading">진료 시간</h2><dl class="profile-facts"><div><dt>진료 시간</dt><dd>{hours}</dd></div><div><dt>예약</dt><dd>전화 {CLINIC_PHONE} · <a href="{NAVER_BOOKING}">네이버 예약</a></dd></div><div><dt>주차</dt><dd>{PARKING}</dd></div></dl></section><section class="content-width location-section opening-location" id="location">{location_block()}</section><section class="content-width big-section doc-page" id="first-visit">{first_visit()}</section>{equipment_block()}<section class="content-width care-areas doc-page big-section-last" id="care"><h2 class="big-heading">진료 분야</h2><div class="care-grid">{areas}</div></section>'''
     return page('/opening/','진료 안내',f'{SITE_NAME} 진료 시간, 예약 방법, 주차, 첫 방문 안내와 오시는 길. 광명사거리역 3번 출구 도보 1분.',content,{'@type':'WebPage','url':BASE+'/opening/','name':'진료 안내','inLanguage':'ko-KR','about':{'@id':BASE+'/#author'}})
 
 
@@ -304,7 +310,8 @@ def about(n_consult, n_case):
     papers = ''.join(paper(p) for p in PAPERS)
     rows = [
         ('위치', f'{OPENING_ADDRESS} — {OPENING_WALK} (<a href="https://map.naver.com/p/search/{OPENING_MAP_QUERY.replace(" ", "%20")}" target="_blank" rel="noopener noreferrer">네이버 지도</a>)'),
-        ('개원·진료', '2027년 3월 개원 · 치아교정 중심 진료 (스케일링·구강검진·미백·턱관절 치료·간단한 충치 치료·실런트 포함)'),
+        ('주차', PARKING),
+        ('개원·진료', '2027년 3월 8일 개원 · 치아교정 중심 진료 (스케일링·구강검진·미백·턱관절 치료·간단한 충치 치료·실런트 포함)'),
         ('진료시간', hours),
         ('대표원장', '손창한 — 보건복지부 인증 치과교정과 전문의 · 대한치과교정학회 인정의 (<a href="/doctor/">주치의 손창한</a>)'),
         ('학력·수련', '서울대학교 통계학과 졸업<br>서울대학교 치의학대학원 수석 졸업 (서울대학교 총장상)<br>서울대학교 치의학대학원 치과교정학 박사<br>서울대학교치과병원 인턴 수료<br>서울대학교치과병원 치과교정과 전공의(레지던트)·전임의(펠로우) 수료'),
@@ -313,10 +320,10 @@ def about(n_consult, n_case):
         ('진단 장비', '저선량 CT — RAYQuantum SC 5D (촬영 범위 16×10cm, 세팔로 겸용)<br>구강 스캐너 — iTero Lumina<br>측면 두부 방사선 AI 계측 — WebCeph<br>골연령 분석 — VUNO Med-BoneAge'),
         ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어 교정치과 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
         ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">교정 고민</a>'),
-        ('연락처', f'대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
+        ('연락처', f'{LEGAL_NAME} · 대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
     ]
     dl = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
-    content = f'''<section class="gal-head"><div class="content-width"><h1>치과 기본 정보 <small class="fx-asof">({FACTS_AS_OF} 기준)</small></h1><p>{SITE_NAME}과 대표원장에 관한 확인 가능한 사실을 정리했습니다.</p></div></section>
+    content = f'''<section class="gal-head"><div class="content-width"><h1>치과 기본 정보 <small class="fx-asof">({FACTS_AS_OF} 기준)</small></h1><p>{INTRO_OFFICIAL}</p></div></section>
 <section class="content-width doc-page fx-page"><dl class="fx-list">{dl}</dl><p class="case-note">논문과 학회 기록은 대표원장의 연구·발표 이력이며, 개별 환자의 치료 결과를 보장하지 않습니다. 내용이 바뀌면 기준 날짜와 함께 고칩니다.</p></section>'''
     person = {'@type': 'Person', '@id': BASE + '/#author', 'name': '손창한', 'alternateName': 'Chang-Han Son', 'jobTitle': '대표원장, 치과교정과 전문의',
               'alumniOf': {'@type': 'CollegeOrUniversity', 'name': '서울대학교 치의학대학원'},
