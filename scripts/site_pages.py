@@ -304,7 +304,7 @@ def about(n_consult, n_case):
     papers = ''.join(paper(p) for p in PAPERS)
     rows = [
         ('위치', f'{OPENING_ADDRESS} — {OPENING_WALK} (<a href="https://map.naver.com/p/search/{OPENING_MAP_QUERY.replace(" ", "%20")}" target="_blank" rel="noopener noreferrer">네이버 지도</a>)'),
-        ('개원·진료', '2027년 3월 개원 · 치과교정 진료만 합니다'),
+        ('개원·진료', '2027년 3월 개원 · 치아교정 중심 진료 (스케일링·구강검진·미백·턱관절 치료·간단한 충치 치료·실런트 포함)'),
         ('진료시간', hours),
         ('대표원장', '손창한 — 보건복지부 인증 치과교정과 전문의 · 대한치과교정학회 인정의 (<a href="/doctor/">주치의 손창한</a>)'),
         ('학력·수련', '서울대학교 통계학과 졸업<br>서울대학교 치의학대학원 수석 졸업 (서울대학교 총장상)<br>서울대학교 치의학대학원 치과교정학 박사<br>서울대학교치과병원 인턴 수료<br>서울대학교치과병원 치과교정과 전공의(레지던트)·전임의(펠로우) 수료'),
