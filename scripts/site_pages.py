@@ -96,6 +96,13 @@ def tile(row, case_titles):
 SHOW_CASE_PHOTOS = True
 
 
+# 홈의 상담 일기 4개: 앞의 3개는 고정, 마지막 자리는 항상 가장 최근 글 (개원전·개원후 홈피 공통)
+CONSULT_FIXED = ['224413505279', '224412518452', '224303524267']
+def consult_picks(posts):
+    ids = {p['id']: p for p in posts}
+    new = [p for p in sorted(posts, key=lambda p: p['date'], reverse=True) if p.get('category') == 'consultation' and p['id'] not in CONSULT_FIXED]
+    return [ids[i] for i in CONSULT_FIXED if i in ids] + new[:1]
+
 def consultation_list(rows):
     import json as _json
     groups = _json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
@@ -198,7 +205,6 @@ def concerns():
     return f'<section class="content-width big-section concern-section" id="concerns"><div class="big-bar"><h2 class="big-heading">어떤 고민이 있으세요?</h2><a class="big-more" href="/guide/">교정 고민 전체 →</a></div><div class="concern-grid">{tiles}</div><div class="concern-more"><span>다른 고민도 찾아보세요</span>{chips}</div></section>'
 
 
-HOME_CONSULTS = ['224413505279', '224412518452', '224477407880', '224244031894', '224254639310', '224317625460']
 HOME_HERO_CASES = ['224342451500', '224353239670', '224348849201', '224363724085']
 HOME_BA = ['224342451500', '224379790553', '224353239670', '224348849201', '224363724085', '224347421988', '224367766837']
 HOME_CASES = ['224491607359', '224367766837', '224342451500']
@@ -211,7 +217,7 @@ HOME_CONCERNS = [('/guide/clear-aligner/','투명교정','투명교정으로 충
 def home(consultations, cases, case_titles):
     by_id = {r['id']: r for r in consultations + cases}
     names = dict(CONSULT_GROUPS); groups = json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
-    picks = [by_id[i] for i in HOME_CONSULTS if i in by_id][:4]
+    picks = consult_picks(list(by_id.values()))
     rows = ''.join(f'<li><a href="/{E(r["path"])}">{E(r["title"])}</a></li>' for r in picks)
     def _ba(r):
         label, short = case_titles.get(r['id'], ('치료 증례', r['title']))
