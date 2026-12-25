@@ -65,7 +65,10 @@ rec = s.select_one('.mf-consult')
 import json as _pj
 _posts = _pj.loads((ROOT/'journal/posts.json').read_text())
 # 개원 일기는 posts.json 에 없다. (제목, 주소)를 최신순으로 적으면 폴더로 바뀐다. 비어 있으면 바로가기 카드.
-DIARY_POSTS = []
+DIARY_POSTS = [
+    ('NO.2 개원 입지, 닭강정 먹다 정한 건 아닙니다.', 'https://blog.naver.com/ckdtgks/224527303135'),
+    ('NO.1 왜 개원을 하냐 물으신다면... (아무도 묻지 않았지만)', 'https://blog.naver.com/ckdtgks/224522330515'),
+]
 def _latest(cat): return [(p['title'], p['source']) for p in sorted(_posts, key=lambda p: p['date'], reverse=True) if p['category'] == cat][:4]
 def _folder(n, key, title, desc, url, posts):
     if not posts:
