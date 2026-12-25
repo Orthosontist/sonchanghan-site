@@ -1019,3 +1019,25 @@ html body footer.site-footer,html body .site-footer{border-top:0!important;backg
 .fd.on .fd-all{height:44px;visibility:visible}
 @media(min-width:720px){.fd-grid{grid-template-columns:repeat(3,1fr)}.fd-h,.rec-c.fd-link{padding:22px 40px 22px 22px;min-height:140px;box-sizing:border-box}.fd.on li{height:84px!important}.rec-c.fd-link i{bottom:auto;top:50%;transform:translateY(-50%)}}
 @media(prefers-reduced-motion:reduce){.fd li,.fd-a span,.fd-all,.fd-h i::before,.fd-h i::after{transition:none}}
+
+/* ===== 안쪽 페이지 공통 (2026-12-26) ===== */
+.site-page{--blue:#1c2833;--line:#eef0f2}
+.gal-head,.page-heading{background:none!important}
+.gal-head{padding:64px 0 24px!important;margin-bottom:16px!important}
+.site-page .gal-head h1{font-size:clamp(34px,5vw,56px)!important;margin-bottom:12px!important}
+.gal-head p{font-size:var(--t4)!important;color:#4a535d!important;line-height:1.7!important;word-break:keep-all;margin-bottom:24px!important}
+.gal-head .gal-note{font-size:var(--t5)!important;color:#5f6973!important}
+@media(max-width:620px){.gal-head{padding:36px 0 12px!important}}
+.site-page .big-heading{font-size:var(--t2)!important}
+.gal-chips button{border:0!important;background:#f0f6f9!important;color:#1c2833!important;box-shadow:none!important}
+.gal-chips button[aria-pressed=true],.gal-chips button.on,.gal-chips button.is-on,.gal-chips button.active{background:#13283a!important;color:#fff!important}
+.hr-b .hr-t small,.cs-tag,.eq-item small,.eq-card small,.fx-tag{color:#5b6670!important}
+.fx-tag{border:0!important;background:#f0f6f9}.eq-icon svg{stroke:#13283a}
+.site-nav a[aria-current],.site-nav a.active{color:#13283a!important}
+.fv-flow{background:#f0f6f9!important;border:0!important}
+.principles{background:#f0f6f9!important}
+.concern-tile{border:0!important;background:#f0f6f9!important;box-shadow:none!important}
+.big-case,.care-grid>div{background:#f0f6f9!important}
+.location-map{background:#f4f6f8!important}
+.answer-box{background:#f0f6f9!important;border-left:0!important;border-radius:16px!important}
+.cs-note{color:#5f6973!important}
