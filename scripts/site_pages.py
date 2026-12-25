@@ -271,7 +271,7 @@ def equipment_block():
         key, name, head, desc, spec = e
         st = f'<p class="eq-spec">{spec}</p>' if spec else ''
         if key == 'scan':
-            return f'<div class="eq-card eq-it"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img class="eq-it-img" src="/images/equip-itero.webp" alt="iTero Lumina Pro 구강 스캐너" loading="lazy" decoding="async"></div>'
+            return f'<div class="eq-card eq-it"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img class="eq-it-img" src="/images/equip-itero.webp" alt="iTero Lumina 구강 스캐너" loading="lazy" decoding="async"></div>'
         if key == 'ct':
             return f'<div class="eq-card eq-ct"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img src="/images/equip-ct.webp" alt="RAYQuantum CT 장비" loading="lazy" decoding="async"></div>'
         return f'<div class="eq-card"><span class="eq-icon">{EQUIP_ICONS[key]}</span><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div>'
