@@ -35,6 +35,7 @@ GA = ('<script>(function(){if(!/(^|\\.)seoulclear-gm\\.com$/.test(location.hostn
       'window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","' + GA_ID + '");'
       'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"",ev=null,p={};'
       'if(a.classList.contains("gal-item")){ev="case_card_click";var t=a.querySelector("h2");p.case_title=t?t.textContent.trim():h;p.where=document.querySelector(".lc")?"home":"case_list"}'
+      'else if(a.dataset.menu){ev="blog_click";p.blog_menu=a.dataset.menu;if(a.classList.contains("fd-a"))p.post_title=a.textContent.trim()}'
       'else if(a.classList.contains("rec-c")){ev="blog_click";var k=a.querySelector("strong");p.blog_menu=k?k.textContent.trim():""}'
       'else if(a.classList.contains("rec-all")&&/blog\\.naver/.test(h)){ev="blog_click";p.blog_menu="블로그 홈"}'
       'else if(/map\\.naver|naver\\.me/.test(h)){ev="map_click"}'
@@ -60,11 +61,24 @@ for el in s.select('.mf-concerns'): el.decompose()
 
 # records section replaces consult list
 rec = s.select_one('.mf-consult')
-rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그✍️</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="rec-grid">
-<a class="rec-c" href="{CAT_CONSULT}" target="_blank" rel="noopener"><span class="rec-k">Q&amp;A</span><strong>상담 일기</strong><small>자주 받는 질문에 직접 답합니다</small><i>→</i></a>
-<a class="rec-c" href="{CAT_CASES}" target="_blank" rel="noopener"><span class="rec-k">Cases</span><strong>치료 증례</strong><small>직접 진단하고 치료한 기록</small><i>→</i></a>
-<a class="rec-c" href="{CAT_DIARY}" target="_blank" rel="noopener"><span class="rec-k">Diary</span><strong>개원 일기</strong><small>광명에서 치과를 준비하는 과정</small><i>→</i></a>
-</div><a class="rec-all" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a></section>''', 'html.parser'))
+# 블로그 폴더: 누르면 최신 글 제목 4개가 차례로 나온다. 글 목록은 journal/posts.json (제목은 접혀 있어도 HTML에 있음)
+import json as _pj
+_posts = _pj.loads((ROOT/'journal/posts.json').read_text())
+# 개원 일기는 posts.json 에 없다. (제목, 주소)를 최신순으로 적으면 폴더로 바뀐다. 비어 있으면 바로가기 카드.
+DIARY_POSTS = []
+def _latest(cat): return [(p['title'], p['source']) for p in sorted(_posts, key=lambda p: p['date'], reverse=True) if p['category'] == cat][:4]
+def _folder(n, key, title, desc, url, posts):
+    if not posts:
+        return f'<a class="rec-c fd-link fd-c{n}" href="{url}" target="_blank" rel="noopener"><span class="rec-k">{key}</span><strong>{title}</strong><small>{desc}</small><i>→</i></a>'
+    li = ''.join(f'<li style="--k:{i}"><a class="fd-a" data-menu="{title}" href="{u}" target="_blank" rel="noopener"><span>{t}</span></a></li>' for i, (t, u) in enumerate(posts))
+    return (f'<div class="fd fd-c{n}"><button type="button" class="fd-h" aria-expanded="false"><span class="rec-k">{key}</span><strong>{title}</strong><small>{desc}</small><i aria-hidden="true"></i></button>'
+            f'<div class="fd-b"><ul>{li}</ul><a class="fd-all" data-menu="{title}" href="{url}" target="_blank" rel="noopener">{title} 전체 보기 →</a></div></div>')
+_folders = (_folder(1, 'Q&amp;A', '상담 일기', '자주 받는 질문에 직접 답합니다', CAT_CONSULT, _latest('consultation'))
+            + _folder(2, 'Cases', '치료 증례', '직접 진단하고 치료한 기록', CAT_CASES, _latest('case'))
+            + _folder(3, 'Diary', '개원 일기', '광명에서 치과를 준비하는 과정', CAT_DIARY, DIARY_POSTS))
+_fdjs = '<script>(function(){var L=[].slice.call(document.querySelectorAll(".fd"));function set(d,on){d.classList.toggle("on",on);d.querySelector(".fd-h").setAttribute("aria-expanded",on)}L.forEach(function(d){d.querySelector(".fd-h").addEventListener("click",function(){var on=!d.classList.contains("on");L.forEach(function(o){if(o!==d)set(o,false)});set(d,on)})})})();</script>'
+rec.replace_with(BeautifulSoup(f'''<section class="mf-sec rec"><h2>원장이 직접 쓰는 블로그✍️</h2><p class="rec-lead">진료실에서 나눈 이야기와 치료 과정,<br>개원을 준비하는 하루하루를 적고 있습니다.</p><div class="fd-grid">{_folders}</div><a class="rec-all" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a>
+{_fdjs}</section>''', 'html.parser'))
 
 # space progress replaces the tour section
 PROGRESS = [  # (날짜, 한 줄 설명, 사진) 최신이 마지막
