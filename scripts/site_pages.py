@@ -103,6 +103,9 @@ def consult_picks(posts):
     new = [p for p in sorted(posts, key=lambda p: p['date'], reverse=True) if p.get('category') == 'consultation' and p['id'] not in CONSULT_FIXED]
     return [ids[i] for i in CONSULT_FIXED if i in ids] + new[:1]
 
+def latest_attr(p):  # functions/index.js 가 이 표시를 보고 최신 글로 바꾼다
+    return '' if p['id'] in CONSULT_FIXED else f' data-latest="{",".join(CONSULT_FIXED)}" data-id="{p["id"]}"'
+
 def consultation_list(rows):
     import json as _json
     groups = _json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
@@ -218,7 +221,7 @@ def home(consultations, cases, case_titles):
     by_id = {r['id']: r for r in consultations + cases}
     names = dict(CONSULT_GROUPS); groups = json.loads((_ROOT/'scripts/consultation_groups.json').read_text())
     picks = consult_picks(list(by_id.values()))
-    rows = ''.join(f'<li><a href="/{E(r["path"])}">{E(r["title"])}</a></li>' for r in picks)
+    rows = ''.join(f'<li><a{latest_attr(r)} href="/{E(r["path"])}"><span>{E(r["title"])}</span></a></li>' for r in picks)
     def _ba(r):
         label, short = case_titles.get(r['id'], ('치료 증례', r['title']))
         return f'<a class="ba-item" href="/{E(r["path"])}"><div class="ba-pair"><figure><img src="/images/case-ba/{r["id"]}-b.webp" alt="{E(short)} 치료 전" loading="lazy" decoding="async"><figcaption>전</figcaption></figure><figure><img src="/images/case-ba/{r["id"]}-a.webp" alt="{E(short)} 치료 후" loading="lazy" decoding="async"><figcaption>후</figcaption></figure></div><span>{E(short)}</span></a>'

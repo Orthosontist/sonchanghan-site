@@ -64,7 +64,7 @@ rec = s.select_one('.mf-consult')
 # 블로그 폴더: 누르면 최신 글 제목 4개가 차례로 나온다. 글 목록은 journal/posts.json (제목은 접혀 있어도 HTML에 있음)
 import json as _pj
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_pages import consult_picks
+from site_pages import consult_picks, latest_attr
 _posts = _pj.loads((ROOT/'journal/posts.json').read_text())
 # 개원 일기는 posts.json 에 없다. (제목, 주소)를 최신순으로 적으면 폴더로 바뀐다. 비어 있으면 바로가기 카드.
 DIARY_POSTS = [
@@ -75,10 +75,10 @@ def _latest(cat): return [(p['title'], p['source']) for p in sorted(_posts, key=
 def _folder(n, key, title, desc, url, posts):
     if not posts:
         return f'<a class="rec-c fd-link fd-c{n}" href="{url}" target="_blank" rel="noopener"><span class="rec-k">{key}</span><strong>{title}</strong><small>{desc}</small><i>→</i></a>'
-    li = ''.join(f'<li style="--k:{i}"><a class="fd-a" data-menu="{title}" href="{u}" target="_blank" rel="noopener"><span>{t}</span></a></li>' for i, (t, u) in enumerate(posts))
+    li = ''.join(f'<li style="--k:{i}"><a class="fd-a"{x[0] if x else ""} data-menu="{title}" href="{u}" target="_blank" rel="noopener"><span>{t}</span></a></li>' for i, (t, u, *x) in enumerate(posts))
     return (f'<div class="fd fd-c{n}"><button type="button" class="fd-h" aria-expanded="false"><span class="rec-k">{key}</span><strong>{title}</strong><small>{desc}</small><i aria-hidden="true"></i></button>'
             f'<div class="fd-b"><ul>{li}</ul><a class="fd-all" data-menu="{title}" href="{url}" target="_blank" rel="noopener">{title} 전체 보기 →</a></div></div>')
-_folders = (_folder(1, 'Q&amp;A', '상담 일기', '자주 받는 질문에 직접 답합니다', CAT_CONSULT, [(p['title'], p['source']) for p in consult_picks(_posts)])
+_folders = (_folder(1, 'Q&amp;A', '상담 일기', '자주 받는 질문에 직접 답합니다', CAT_CONSULT, [(p['title'], p['source'], latest_attr(p)) for p in consult_picks(_posts)])
             + _folder(2, 'Cases', '치료 증례', '직접 진단하고 치료한 기록', CAT_CASES, _latest('case'))
             + _folder(3, 'Diary', '개원 일기', '광명에서 치과를 준비하는 과정', CAT_DIARY, DIARY_POSTS))
 _fdjs = '<script>(function(){var L=[].slice.call(document.querySelectorAll(".fd"));function set(d,on){d.classList.toggle("on",on);d.querySelector(".fd-h").setAttribute("aria-expanded",on)}L.forEach(function(d){d.querySelector(".fd-h").addEventListener("click",function(){var on=!d.classList.contains("on");L.forEach(function(o){if(o!==d)set(o,false)});set(d,on)})})})();</script>'
@@ -210,6 +210,7 @@ for _f in OUT.rglob('*.html'):
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{LIVE}{u}</loc></url>' for u in urls) + '</urlset>')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {LIVE}/sitemap.xml\n')
 shutil.copy(ROOT/'site.css', OUT/'site.css')
+shutil.copytree(ROOT/'functions', OUT/'functions')
 for ref in set(re.findall(r'(?:src|href)="/(images/[^"]+)"', html + ''.join(case_pages.values()))) | set(re.findall(r'url\(/?(images/[^)]+)\)', (ROOT/'site.css').read_text())):
     src = ROOT/ref
     if src.exists():
