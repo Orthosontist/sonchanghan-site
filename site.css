@@ -877,3 +877,7 @@ mask-image:linear-gradient(to right,transparent 0,#000 24%,#000 76%,transparent 
 .cred-badge img{width:40px!important;height:80px!important}
 .cred-badge small{font-size:14px!important;letter-spacing:.02em}
 .cred-badge b{font-size:25px!important;letter-spacing:.08em!important;line-height:1.25}
+/* 가독성·누르는 영역 (2026-12-26, 애플 HIG 기준: 대비 4.5:1, 누르는 높이 44) */
+.gal-note,.gal-head .gal-note,.lc-note,.site-footer .ft-network{color:#5f6973!important}
+.rec-all,.mf-visit-links a,.dm-site a,.site-footer .ft-privacy a,.site-footer>a{position:relative}
+.rec-all::after,.mf-visit-links a::after,.dm-site a::after,.site-footer .ft-privacy a::after,.site-footer>a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
