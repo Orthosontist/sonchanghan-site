@@ -317,6 +317,8 @@ def main(include_homepage=True):
     if include_homepage:
         update_home(consultations,cases)
     build_four_pages(ROOT, consultations, cases, CASE_CARD, include_homepage=include_homepage)
+    if include_homepage:
+        import home_shared; home_shared.apply(ROOT)
     (ROOT/'journal/index.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+BASE+'/consultation/"><meta http-equiv="refresh" content="0;url=/consultation/"><title>상담일기 | 손창한</title></head><body><a href="/consultation/">상담일기로 이동</a></body></html>')
     urls=[(BASE+'/',site_updated),(BASE+'/doctor/',site_updated),(BASE+'/consultation/',site_updated),(BASE+'/cases/',site_updated),(BASE+'/opening/',site_updated)]+[(BASE+'/guide/',site_updated),(BASE+'/medical-info/',site_updated),(BASE+'/about/',site_updated)]+[(BASE+'/guide/'+g['slug']+'/',site_updated) for g in __import__('guide_pages').GUIDES]+[(BASE+'/'+row['path'],row['updated']) for row in public]; seen=set(); unique=[]
     for url,lastmod in urls:

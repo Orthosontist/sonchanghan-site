@@ -66,7 +66,7 @@ def navigation(active):
 
 
 def footer():
-    return '<footer class="site-footer"><div><strong>'+SITE_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어치과 치아교정 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/about/">치과 기본 정보</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
+    return '<footer class="site-footer"><div><strong>'+LEGAL_NAME+'</strong><p>대표 손창한 · 사업자등록번호 '+BIZ_NO+'</p><p>'+OPENING_ADDRESS+'</p><p>대표전화 '+CLINIC_PHONE+' <span class="ft-fax">· 팩스 '+CLINIC_FAX+'</span></p><p class="ft-network">서울클리어치과 치아교정 네트워크 · 전국 '+str(len(NETWORK_BRANCHES))+'곳 · 모든 원장 서울대 교정과 출신</p></div><a href="/opening/">진료 안내</a><a href="/about/">치과 기본 정보</a><a href="/medical-info/">의료정보 이용 안내</a><a href="https://blog.naver.com/ckdtgks" target="_blank" rel="noopener noreferrer">원장 블로그</a></footer>'
 
 
 def person():
