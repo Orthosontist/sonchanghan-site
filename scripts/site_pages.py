@@ -59,6 +59,11 @@ def navigation(active):
     links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if url == active else '') + f'>{label}</a>' for url, label in NAV)
     mega = ''.join('<div>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in SUBMENU.get(url, [])) + '</div>' for url, _ in NAV)
     fab = '<a class="talk-card" href="'+NAVER_TALK+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M9 8v3M15 8v3"/></svg><strong>간편 1:1 상담</strong></a>'
+    # 휴대폰 하단 바 (강조색은 예약 하나에만)
+    ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    fab += ('<nav class="bottom-bar" aria-label="빠른 메뉴"><a href="tel:'+CLINIC_PHONE.replace('-','')+'">'+ic('M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z')+'전화</a>'
+            '<a href="/opening/#location">'+ic('M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z')+'오시는 길</a>'
+            '<a href="'+NAVER_TALK+'">'+ic('M4 5h16v11H11l-5 4v-4H4z')+'문의</a><a class="bb-book" href="'+NAVER_BOOKING+'">예약</a></nav>')
     # Side emblems (licensed SNU emblem). Rendered only when the approved file is present.
     emblem_file = next((f for f in ('snu-emblem.svg', 'snu-emblem.png') if (_ROOT/'images'/f).exists()), None)
     side = f'<div class="side-emblems" aria-hidden="true"><img src="/images/{emblem_file}" alt=""><img src="/images/{emblem_file}" alt=""></div>' if emblem_file else ''
@@ -231,7 +236,7 @@ def home(consultations, cases, case_titles):
 <section class="mf-hero"><p class="mf-hello">언제 오시든,</p><h1>나의 <strong>교정 주치의</strong></h1><p class="mf-sub">아이 교정은 언제가 좋은지, 어른도 늦지 않았는지<br>광명에서, 서울대 교정과의 기준으로 답해 드립니다.</p>
 <button type="button" class="mf-doccard" onclick="document.getElementById('doc-modal').showModal()" aria-haspopup="dialog"><figure class="mf-doc"><img src="/images/hero-photo.jpg" alt="교정과 전문의 손창한" fetchpriority="high"></figure><span class="mf-docname"><small>Dr. Son Changhan</small><strong><b>손창한</b> 대표원장</strong><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></i></span><span class="mf-docline">서울대학교 치의학대학원 수석 졸업 · 서울대학교치과병원 수련</span></button></section>
 <dialog id="doc-modal" class="doc-modal" onclick="if(event.target===this)this.close()"><div class="dm-inner"><button type="button" class="dm-close" onclick="this.closest('dialog').close()" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="dm-body"><div class="dm-quote" tabindex="-1" autofocus><p>시작할 때는 충분히 이해하고,<br>마칠 때는 서로 납득할 수 있는 것.</p><p>그것이 제가 생각하는<br><strong>\'좋은\' 교정 치료입니다.</strong></p></div><div class="cred"><div class="cred-top"><div class="cred-name"><h2><b>손창한</b><span class="cr-role">대표원장</span><span class="cr-sep">|</span><span>치과교정과 전문의</span><span class="cr-sep">|</span><span>치의학 박사</span></h2><p class="cred-en">Son Changhan, D.D.S., Ph.D., Board-Certified Orthodontist</p></div><div class="cred-badge" aria-label="서울대학교 치의학대학원 수석 졸업"><img src="/images/cred/laurel.svg" alt=""><div><small>서울대학교 치의학대학원</small><b>수석 졸업</b></div><img class="r" src="/images/cred/laurel.svg" alt=""></div></div><ul class="cred-main"><li><img src="/images/cred/mohw.svg" alt="">보건복지부 인증 치과교정과 전문의</li><li class="grp"><img src="/images/cred/snu.svg" alt=""><div><b>서울대학교</b><span>치의학대학원 졸업 (총장상)</span><span>치의학대학원 치과교정학 박사</span><span>치과병원 인턴 · 치과교정과 전공의 · 전임의 수료</span><span>통계학과 졸업</span></div></li><li><img src="/images/cred/kao.png" alt="">대한치과교정학회 인정의 · 정회원</li></ul><ul class="cred-sub"><li>현) 서울대학교치과병원 치과교정과 임상강사</li><li>현) 대한치과교정학회 교육위원회 위원</li><li>현) 대한치과교정학회 임상저널편집위원회 위원</li><li>AJODO · The Angle Orthodontist 등 SCIE급 국제학술지 논문 게재</li><li>APOC 2026 (싱가포르) Scientific Poster Competition 결선 진출</li></ul></div><a class="dm-more" href="/about/">논문·학회 활동 자세히 →</a></div><div class="dm-photo"><img src="/images/doctor-cutout.webp" alt="" loading="lazy"></div></div></dialog>
-<section class="mf-sec mf-cases"><div class="mf-bar"><h2>치료 증례</h2><a href="/cases/">전체 보기 →</a></div><div class="ba-marquee"><div class="ba-track">{ba}{ba.replace('<a class="ba-item"','<a aria-hidden="true" tabindex="-1" class="ba-item"')}</div></div><p class="mf-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>
+<section class="mf-sec mf-cases"><div class="mf-bar"><h2>치료 증례</h2><a href="/cases/">전체 보기 →</a></div><div class="ba-marquee"><div class="ba-track">{ba}{ba.replace('<a class="ba-item"','<a aria-hidden="true" tabindex="-1" class="ba-item"')}</div></div><p class="mf-note">치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>
 <section class="mf-sec mf-tour"><div class="mf-bar"><h2>공간 둘러보기</h2></div><figure class="mf-tour-img"><img src="/images/interior-01.webp" alt="서울클리어치과교정과 광명점 입구와 대기실" loading="lazy" decoding="async"><figcaption>인테리어 시안 이미지 · 개원 후 실제 사진으로 바뀝니다</figcaption></figure></section>
 <section class="mf-sec mf-concerns"><h2>어떤 고민이 있으세요?</h2><div class="mf-tiles">{tiles}</div><a class="mf-more" href="/guide/"><span>다른 고민이<br>있다면?</span><i>→</i></a></section>
 <section class="mf-sec mf-consult"><div class="mf-bar"><h2>상담 일기</h2><a href="/consultation/">전체 보기 →</a></div><ol>{rows}</ol></section>
@@ -274,7 +279,8 @@ def equipment_block():
             return f'<div class="eq-card eq-it"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img class="eq-it-img" src="/images/equip-itero.webp" alt="iTero Lumina 구강 스캐너" loading="lazy" decoding="async"></div>'
         if key == 'ct':
             return f'<div class="eq-card eq-ct"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img src="/images/equip-ct.webp" alt="RAYQuantum CT 장비" loading="lazy" decoding="async"></div>'
-        return f'<div class="eq-card"><span class="eq-icon">{EQUIP_ICONS[key]}</span><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div>'
+        img, alt = ('webceph', '측면 두부 방사선 사진 위에 턱과 치아, 옆모습 선을 그린 분석 화면') if 'WebCeph' in name else ('boneage', '성장기 아이의 손과 손목 뼈, 성장판 위치를 표시한 그림')
+        return f'<div class="eq-card eq-x"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img src="/images/equip-{img}.webp" alt="{alt}" loading="lazy" decoding="async"></div>'
     cards = ''.join(card(e) for e in EQUIPMENT)
     return f'<section class="content-width big-section doc-page" id="equipment"><h2 class="big-heading">진단 장비</h2><div class="eq-grid4">{cards}</div></section>'
 
@@ -328,7 +334,7 @@ def about(n_consult, n_case):
         ('학회 활동', '대한치과교정학회 교육위원회 위원, 임상저널편집위원회 위원, 정회원<br><br>APOC 2026(15th Asian Pacific Orthodontic Congress, 싱가포르) Scientific Poster Competition 결선 진출 — <cite>Non-surgical Orthodontic Treatment of Open Bite Using Two Types of Absolute Anchorage: A Case Report</cite><br><br>2024 TAO APOC Taipei(제37회 대만교정학회 연차대회·제14회 APOC, 2024.12.03–05) 전자포스터 R007 발표 — <cite>Differences in Bone Mineral Density at Buccal Interradicular Sites: A Quantitative Computed Tomography Study</cite>'),
         ('진단 장비', '저선량 CT — RAYQuantum SC 5D (촬영 범위 16×10cm, 세팔로 겸용)<br>구강 스캐너 — iTero Lumina<br>측면 두부 방사선 AI 계측 — WebCeph<br>골연령 분석 — VUNO Med-BoneAge'),
         ('네트워크', f'<a href="https://seoulclear.com" target="_blank" rel="noopener noreferrer">서울클리어치과 치아교정 네트워크</a> 전국 {len(NETWORK_BRANCHES)}곳 · 모든 대표원장이 서울대학교 치의학과 졸업, 서울대학교치과병원 교정과 정규 수련'),
-        ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> (서울대학교치과병원에서 진료한 증례) · <a href="/guide/">교정 고민</a>'),
+        ('공개 자료', f'<a href="/consultation/">상담 일기 {n_consult}편</a> · <a href="/cases/">치료 증례 {n_case}건</a> · <a href="/guide/">교정 고민</a>'),
         ('연락처', f'{LEGAL_NAME} · 대표전화 {CLINIC_PHONE} · 사업자등록번호 {BIZ_NO} · 대표 손창한'),
     ]
     dl = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
@@ -352,7 +358,7 @@ def medical_info():
 <section class="content-width big-section doc-page medical-info"><h2 class="big-heading">누가 쓰고 검토하나요</h2><p>상담 일기, 치료 증례, 교정 고민 안내는 치과교정과 전문의 손창한이 직접 쓰고 검토합니다. 교정 고민 안내에는 최종 확인 시점을 함께 적고, 내용이 바뀌면 날짜를 고칩니다.</p>
 <h2 class="big-heading">어떤 근거로 쓰나요</h2><p>교정학 교과서와 학술 문헌, 학회 권고, 진료 경험을 바탕으로 씁니다. 근거가 분명하지 않은 내용은 단정하지 않고, 개인에 따라 달라질 수 있는 부분은 그렇다고 적습니다.</p>
 <h2 class="big-heading">일반 정보이며 진단을 대신하지 않습니다</h2><p>이 사이트의 글은 이해를 돕기 위한 일반적인 정보입니다. 치료가 필요한지, 어떤 방법이 맞는지, 기간과 비용은 직접 검사한 뒤에 정해집니다.</p>
-<h2 class="big-heading">치료 증례에 대해</h2><p>치료 증례는 서울대학교치과병원에서 진료한 증례입니다. 개인을 알아볼 수 있는 정보는 가렸으며, 같은 결과를 보장하지 않습니다. 교정치료는 치근흡수, 잇몸퇴축, 충치, 재발 등의 부작용이 생길 수 있습니다.</p>
+<h2 class="big-heading">치료 증례에 대해</h2><p>치료 증례에서 개인을 알아볼 수 있는 정보는 가렸으며, 같은 결과를 보장하지 않습니다. 교정치료는 치근흡수, 잇몸퇴축, 충치, 재발 등의 부작용이 생길 수 있습니다.</p>
 <h2 class="big-heading">틀린 내용을 발견하셨다면</h2><p>잘못된 정보나 바뀐 내용을 발견하시면 <a href="https://pf.kakao.com/_dvxkeX/chat" target="_blank" rel="noopener noreferrer">카카오톡</a>으로 알려주세요. 확인 후 고치겠습니다. 개인 진료 기록이나 사진은 공개된 곳에 올리지 말아 주세요.</p>
 <p class="case-note">최종 확인 2026년 12월</p></section>'''
     data = {'@type': 'WebPage', 'url': BASE + '/medical-info/', 'name': '의료정보 이용 안내', 'inLanguage': 'ko-KR', 'dateModified': '2026-12-15'}
@@ -404,6 +410,10 @@ def decorate_article(text, active, row=None, consultations=None):
     text = re.sub(r'<div[^>]*class="side-emblems"[^>]*>.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<div class="m-cta">.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<a class="talk-card".*?</a>', '', text, flags=re.S)
+    text = re.sub(r'<nav[^>]*class="bottom-bar"[^>]*>.*?</nav>', '', text, flags=re.S)
+    text = re.sub(r'<footer[^>]*class="site-footer"[^>]*>.*?</footer>', '', text, flags=re.S)
+    text = re.sub(r'<p class="eyebrow">[^<]*손창한의 기록</p>', '<p class="eyebrow">'+('치료 증례' if active == '/cases/' else '상담 일기')+'</p>', text)
+    text = text.replace('</body>', footer()+'</body>', 1)
     text = re.sub(r'<div[^>]*class="fab"[^>]*>.*?</div>', '', text, flags=re.S)
     text = re.sub(r'<script>\(function\(\)\{var n=document\.querySelectorAll\("\.site-nav a"\).*?</script>', '', text, flags=re.S)
     text = re.sub(r'<body[^>]*>', '<body class="article-page">'+navigation(active), text, count=1)

@@ -308,7 +308,7 @@ def build(root, rows, case_titles, page, E, BASE):
     for g in GUIDES:
         path = f'/guide/{g["slug"]}/'
         crit = ''.join(f'<div><span>{n:02}</span><h3>{E(h)}</h3><p>{E(t)}</p></div>' for n, (h, t) in enumerate(g['criteria'], 1))
-        cases_section = (f'<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">증례 전체 →</a></div>{case_cards(g["cases"])}<p class="case-note">서울대학교치과병원에서 진료한 증례입니다. 치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>') if g['cases'] else ''
+        cases_section = (f'<section class="content-width big-section"><div class="big-bar"><h2 class="big-heading">치료 증례</h2><a class="big-more" href="/cases/">증례 전체 →</a></div>{case_cards(g["cases"])}<p class="case-note">치료 결과와 기간은 개인에 따라 다르며, 치근흡수·잇몸퇴축·충치·재발 등 부작용이 생길 수 있습니다.</p></section>') if g['cases'] else ''
         qa = FAQ.get(g['slug'], [])
         faq = ('<section class="content-width big-section guide-faq"><div class="big-bar"><h2 class="big-heading">자주 묻는 질문</h2></div>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(t)}</p></details>' for q, t in qa) + '</section>') if qa else ''
         tb = TABLES.get(g['slug'])

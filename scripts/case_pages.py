@@ -33,7 +33,7 @@ def _pair(cid, b, a, cls=''):
 
 def render(cid, tag, title, dur, url, out, summary=''):
     d = SUMMARY[cid]
-    rows = [('주소', '“'+d['complaint']+'”'), ('환자', d['patient']), ('진단', d['diagnosis']), ('장치', d['appliance']), ('발치', d['extraction']), ('기간', dur)]
+    rows = [('고민', '“'+d['complaint']+'”'), ('환자', d['patient']), ('진단', d['diagnosis']), ('장치', d['appliance']), ('발치', d['extraction']), ('기간', dur)]
     if d['aux']: rows.append(('보조장치', d['aux']))
     if d['extra']: rows.append(('추가 치료', d['extra']))
     dl = ''.join(f'<div class="cs-r"><dt>{k}</dt><dd>{E(v)}</dd></div>' for k, v in rows if v)

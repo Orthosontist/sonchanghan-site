@@ -44,7 +44,7 @@ GA = ('<script>(function(){if(!/(^|\\.)seoulclear-gm\\.com$/.test(location.hostn
 CAT_DIARY = 'https://blog.naver.com/PostList.naver?blogId=ckdtgks&from=postList&categoryNo=21'
 
 s = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
-for sel in ['.site-nav', '.mega-menu', '.talk-card', '.side-emblems ~ script', 'script[data-clarity]']:
+for sel in ['.site-nav', '.mega-menu', '.talk-card', '.bottom-bar', '.side-emblems ~ script', 'script[data-clarity]']:
     for el in s.select(sel): el.decompose()
 for sc in s.select('header ~ script'):
     if 'mega-grid' in (sc.string or ''): sc.decompose()
@@ -151,7 +151,7 @@ html = re.sub(r'\s*<!--.*?-->', '', html, flags=re.S)
 LIVE = 'https://seoulclear-gm.com'
 def clean_page(path):
     p = BeautifulSoup(path.read_text(), 'html.parser')
-    for sel in ['.site-nav', '.mega-menu', '.talk-card', 'script[data-clarity]']:
+    for sel in ['.site-nav', '.mega-menu', '.talk-card', '.bottom-bar', 'script[data-clarity]']:
         for el in p.select(sel): el.decompose()
     for sc in p.select('script'):
         if 'mega-grid' in (sc.string or ''): sc.decompose()
