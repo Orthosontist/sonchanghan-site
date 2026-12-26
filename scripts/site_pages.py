@@ -279,8 +279,7 @@ def equipment_block():
             return f'<div class="eq-card eq-it"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img class="eq-it-img" src="/images/equip-itero.webp" alt="iTero Lumina 구강 스캐너" loading="lazy" decoding="async"></div>'
         if key == 'ct':
             return f'<div class="eq-card eq-ct"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img src="/images/equip-ct.webp" alt="RAYQuantum CT 장비" loading="lazy" decoding="async"></div>'
-        img, alt = ('webceph', '측면 두부 방사선 사진에 계측점과 분석선을 표시한 모습') if 'WebCeph' in name else ('boneage', '손과 손목 뼈에서 뼈 나이를 판단하는 부위를 색으로 표시한 그림')
-        return f'<div class="eq-card eq-x"><div class="eq-ct-copy"><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div><img src="/images/equip-{img}.webp" alt="{alt}" loading="lazy" decoding="async"></div>'
+        return f'<div class="eq-card"><span class="eq-icon">{EQUIP_ICONS[key]}</span><small>{name}</small><strong>{head}</strong><p>{desc}</p>{st}</div>'
     cards = ''.join(card(e) for e in EQUIPMENT)
     return f'<section class="content-width big-section doc-page" id="equipment"><h2 class="big-heading">진단 장비</h2><div class="eq-grid4">{cards}</div></section>'
 
